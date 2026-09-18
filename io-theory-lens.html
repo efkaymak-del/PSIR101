@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<title>PSIR 101 – The IO Theory Lens Analyzer</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:Georgia,'Times New Roman',serif;background:#f0f7fa;color:#1a1a1a;min-height:100vh;}
+.container{max-width:52rem;margin:0 auto;padding:1.5rem 1.2rem 3rem;}
+h1{font-size:clamp(1.5rem,3.5vw,2.2rem);text-align:center;color:#1a3a5c;margin-bottom:0.3rem;}
+h2{font-size:clamp(1.15rem,2.5vw,1.6rem);color:#1a3a5c;margin-bottom:0.8rem;}
+h3{font-size:clamp(1rem,2vw,1.3rem);color:#1a1a1a;margin-bottom:0.5rem;}
+.subtitle{text-align:center;color:#555;font-size:clamp(0.85rem,1.5vw,1.05rem);margin-bottom:1.8rem;}
+p,.desc{font-size:clamp(0.95rem,1.8vw,1.15rem);line-height:1.7;margin-bottom:0.8rem;}
+.screen{display:none;}
+.screen.active{display:block;}
+label{display:block;font-size:clamp(0.95rem,1.6vw,1.1rem);margin-bottom:0.3rem;font-weight:600;}
+input[type="text"]{width:100%;padding:0.7rem;font-size:1rem;border:2px solid #a7c7dc;border-radius:8px;font-family:inherit;margin-bottom:1rem;background:#fff;}
+input[type="text"]:focus{outline:none;border-color:#1a3a5c;}
+button{background:#1a3a5c;color:#fff;border:none;padding:0.75rem 1.8rem;font-size:clamp(0.95rem,1.6vw,1.1rem);border-radius:8px;cursor:pointer;font-family:inherit;margin:0.3rem 0.3rem 0.3rem 0;transition:background 0.2s;}
+button:hover{background:#0f2840;}
+button.secondary{background:#2980b9;}
+button.secondary:hover{background:#1f6da0;}
+button.outline{background:transparent;color:#1a3a5c;border:2px solid #1a3a5c;}
+button.outline:hover{background:#e8f1f8;}
+.scenario-card{background:#fff;border:2px solid #c5dde8;border-radius:12px;padding:1.3rem 1.5rem;margin-bottom:1rem;cursor:pointer;transition:border-color 0.2s,box-shadow 0.2s;}
+.scenario-card:hover{border-color:#2980b9;box-shadow:0 2px 12px rgba(26,58,92,0.1);}
+.scenario-card.selected{border-color:#1a3a5c;box-shadow:0 2px 16px rgba(26,58,92,0.18);}
+.scenario-card h3{margin-bottom:0.3rem;color:#1a3a5c;}
+.scenario-card p{margin-bottom:0;font-size:clamp(0.88rem,1.5vw,1.05rem);color:#444;}
+.lens-panel{background:#fff;border-left:4px solid #c5dde8;border-radius:0 10px 10px 0;padding:1.2rem 1.4rem;margin-bottom:1rem;}
+.lens-panel h3{margin-bottom:0.4rem;}
+.lens-panel .diagnosis{font-style:italic;color:#555;margin-bottom:0.5rem;}
+.lens-panel .prescription{margin-bottom:0;}
+.lens-panel.realism{border-left-color:#c0392b;}
+.lens-panel.realism h3{color:#c0392b;}
+.lens-panel.liberalism{border-left-color:#2980b9;}
+.lens-panel.liberalism h3{color:#2980b9;}
+.lens-panel.constructivism{border-left-color:#27ae60;}
+.lens-panel.constructivism h3{color:#27ae60;}
+.lens-panel.critical{border-left-color:#8e44ad;}
+.lens-panel.critical h3{color:#8e44ad;}
+.choice-row{display:flex;flex-wrap:wrap;gap:0.5rem;margin:1.2rem 0;}
+.choice-btn{background:#e8f1f8;color:#1a3a5c;border:2px solid #c5dde8;padding:0.6rem 1.2rem;border-radius:8px;cursor:pointer;font-family:inherit;font-size:clamp(0.85rem,1.4vw,1rem);transition:all 0.2s;flex:1;min-width:120px;text-align:center;}
+.choice-btn:hover{background:#d0e4f0;border-color:#2980b9;}
+.choice-btn.picked{background:#1a3a5c;color:#fff;border-color:#1a3a5c;}
+.progress{width:100%;height:6px;background:#c5dde8;border-radius:3px;margin:1rem 0;}
+.progress-fill{height:100%;background:#1a3a5c;border-radius:3px;transition:width 0.4s;}
+.result-bar-wrap{margin-bottom:1rem;}
+.result-bar-label{display:flex;justify-content:space-between;font-size:clamp(0.88rem,1.4vw,1.05rem);margin-bottom:0.25rem;}
+.result-bar{width:100%;height:22px;background:#e8f1f8;border-radius:6px;overflow:hidden;}
+.result-bar-inner{height:100%;border-radius:6px;transition:width 0.6s;}
+.profile-box{background:#fff;border:2px solid #1a3a5c;border-radius:12px;padding:1.5rem;margin:1.5rem 0;text-align:center;}
+.profile-box h2{margin-bottom:0.5rem;}
+.profile-box .profile-label{font-size:clamp(1.3rem,2.5vw,1.8rem);color:#1a3a5c;font-weight:700;margin-bottom:0.8rem;}
+.profile-box p{text-align:left;}
+.tag{display:inline-block;background:#e8f1f8;color:#1a3a5c;padding:0.25rem 0.7rem;border-radius:20px;font-size:0.85rem;margin:0.2rem;}
+.copy-box{background:#f9fafb;border:1px solid #c5dde8;border-radius:8px;padding:1rem;margin:1rem 0;font-size:0.9rem;white-space:pre-wrap;line-height:1.6;}
+.counter-text{text-align:center;color:#888;font-size:0.9rem;margin-bottom:0.5rem;}
+.lens-intro{background:#fff;border:1px solid #c5dde8;border-radius:12px;padding:1.2rem 1.4rem;margin-bottom:0.8rem;}
+.lens-intro h3{margin-bottom:0.3rem;}
+.lens-intro p{margin-bottom:0;font-size:clamp(0.9rem,1.5vw,1.05rem);}
+.lens-intro.realism{border-left:4px solid #c0392b;}
+.lens-intro.realism h3{color:#c0392b;}
+.lens-intro.liberalism{border-left:4px solid #2980b9;}
+.lens-intro.liberalism h3{color:#2980b9;}
+.lens-intro.constructivism{border-left:4px solid #27ae60;}
+.lens-intro.constructivism h3{color:#27ae60;}
+.lens-intro.critical{border-left:4px solid #8e44ad;}
+.lens-intro.critical h3{color:#8e44ad;}
+</style>
+</head>
+<body>
+<div class="container">
+
+<!-- INTRO SCREEN -->
+<div class="screen active" id="intro">
+<h1>The IO Theory Lens Analyzer</h1>
+<p class="subtitle">PSIR 101 · International Organizations in World Politics</p>
+
+<p>Every international organization looks different depending on which theoretical lens you use to examine it. The same institution — the UN, NATO, the WTO — can appear as a tool of the powerful, a vehicle for cooperation, a constructor of shared norms, or a structure that entrenches global inequality.</p>
+
+<p>In this exercise, you will examine <strong>ten real-world cases</strong> involving international organizations. For each one, you will read what four IR theories see — and then choose which lens you find <strong>most revealing</strong> for that case.</p>
+
+<p>There are no right answers. But your pattern of choices will reveal which theoretical intuitions you gravitate toward — and what that says about how you understand power, cooperation, and order in world politics.</p>
+
+<h2 style="margin-top:1.5rem;">The Four Lenses</h2>
+
+<div class="lens-intro realism">
+<h3>Realism</h3>
+<p>International organizations are <strong>instruments of powerful states</strong>. They reflect the distribution of power and serve the interests of those who created them. When IOs cease to be useful to the powerful, they are sidelined or ignored. Cooperation is always conditional on national interest.</p>
+</div>
+
+<div class="lens-intro liberalism">
+<h3>Liberalism</h3>
+<p>International organizations <strong>facilitate cooperation</strong> by reducing transaction costs, providing information, creating transparency, and establishing rules that make state behaviour more predictable. IOs enable mutually beneficial outcomes that would be impossible under anarchy alone.</p>
+</div>
+
+<div class="lens-intro constructivism">
+<h3>Constructivism</h3>
+<p>International organizations are <strong>norm entrepreneurs</strong> that shape — and are shaped by — the identities, interests, and shared understandings of their members. IOs do not merely reflect pre-existing interests; they help constitute what states believe, value, and consider appropriate.</p>
+</div>
+
+<div class="lens-intro critical">
+<h3>Critical Theory / Marxism</h3>
+<p>International organizations <strong>reproduce global structures of inequality</strong>. They institutionalize the rules written by the Global North, legitimate an unjust economic order, and discipline the periphery while protecting the core. Reform is insufficient; the structure itself is the problem.</p>
+</div>
+
+<p style="margin-top:1.2rem;">You are not being tested. You are being asked to <em>think theoretically</em> about real institutions and real decisions. Your choices will build a profile that becomes a starting point for discussion.</p>
+
+<label for="fname" style="margin-top:1rem;">Full Name</label>
+<input type="text" id="fname" placeholder="Enter your name">
+<label for="sid">Student ID</label>
+<input type="text" id="sid" placeholder="Enter your student ID">
+<button onclick="startApp()">Begin the Analysis</button>
+</div>
+
+<!-- SCENARIO SCREEN -->
+<div class="screen" id="scenarioScreen">
+<div class="counter-text" id="scenarioCounter"></div>
+<div class="progress"><div class="progress-fill" id="progFill"></div></div>
+<h2 id="scenTitle"></h2>
+<p id="scenDesc"></p>
+<div id="lensesWrap"></div>
+<p style="margin-top:1rem;font-weight:600;">Which lens do you find most revealing for this case?</p>
+<div class="choice-row" id="choiceRow"></div>
+<button id="nextBtn" style="display:none;" onclick="nextScenario()">Next Case &#8594;</button>
+</div>
+
+<!-- RESULTS SCREEN -->
+<div class="screen" id="results">
+<h2 style="text-align:center;">Your IR Theory Profile</h2>
+<p style="text-align:center;color:#555;margin-bottom:1.2rem;">Based on your analysis of ten international organization cases</p>
+<div id="barsWrap"></div>
+<div class="profile-box" id="profileBox"></div>
+<div id="patternAnalysis"></div>
+<div class="copy-box" id="copyBox"></div>
+<button onclick="copyResults()">Copy Results to Clipboard</button>
+<button class="secondary" onclick="location.reload()">Start Over</button>
+</div>
+
+</div>
+
+<script>
+var scenarios=[
+{
+title:"1. The UN Security Council Veto on Syria",
+desc:"Between 2011 and 2024, Russia and China vetoed multiple UN Security Council resolutions on Syria — blocking sanctions, referrals to the ICC, and humanitarian interventions. Hundreds of thousands of civilians were killed while the Council remained deadlocked. Western states condemned the vetoes; Russia argued it was preventing regime change under humanitarian cover.",
+lenses:[
+{name:"Realism",css:"realism",diagnosis:"The veto system works exactly as designed: it protects the vital interests of great powers. Russia vetoed because Syria hosts its only Mediterranean naval base and is a key arms client. China vetoed to defend the principle of non-interference, which shields its own domestic policies from international scrutiny. The Council is not broken — it accurately reflects the distribution of power.",prescription:"Accept that the Security Council was never designed to override great-power interests. When vital interests are at stake, no institutional rule will constrain a major power. Humanitarian outcomes depend on power politics, not legal procedures."},
+{name:"Liberalism",css:"liberalism",diagnosis:"The veto represents an institutional design flaw — a rule that allows a single state to block collective action regardless of the merits. The Council's failure on Syria demonstrates what happens when institutional mechanisms cannot aggregate preferences efficiently. The costs of inaction (mass atrocities, refugee crises, regional destabilization) were borne by everyone, but the veto allowed two states to externalize those costs.",prescription:"Reform the veto. Proposals include voluntary veto restraint in mass-atrocity situations (the ACT Code of Conduct, signed by 120+ states), a requirement that veto-wielding states explain their reasoning, or expansion of the Council to make it more representative. Better institutional design can produce better outcomes."},
+{name:"Constructivism",css:"constructivism",diagnosis:"The veto is not just a procedural tool — it is a social practice embedded in shared understandings of sovereignty, legitimacy, and great-power identity. Russia did not merely calculate costs and benefits; it acted from an identity as a great power that refuses to accept Western-led humanitarian intervention as a legitimate norm. The 'Responsibility to Protect' norm, championed after Libya in 2011, was discredited precisely because its meaning was contested — NATO used R2P to justify regime change, which reconstructed R2P from a protective norm into a threatening one.",prescription:"Norm change is possible but requires rebuilding shared understandings. R2P must be reconstructed through practice — not imposed by one group of states. Legitimacy is socially constituted, and the Council reflects not just power but the current state of normative consensus."},
+{name:"Critical Theory",css:"critical",diagnosis:"The Security Council is a post-colonial institution that grants permanent veto power to the victors of 1945 — all of them major colonial or imperial powers. Syria's population had no voice in the institution that debated its fate. The 'humanitarian intervention' framing obscures the geopolitical competition between Western and Russian spheres of influence, both of which treat Syria as a proxy arena rather than a sovereign polity with agency.",prescription:"The question is not how to reform the veto but why five states from 1945 still control the architecture of global security. Structural transformation — not procedural tinkering — is needed to give the Global South genuine voice in decisions about war and peace."}
+]
+},
+{
+title:"2. The World Trade Organization and the Doha Round Collapse",
+desc:"The WTO's Doha Development Round, launched in 2001, promised to put developing-country interests at the centre of trade negotiations. After over two decades, the round has effectively collapsed. Developed countries refused to reduce agricultural subsidies sufficiently; developing countries refused to open their markets without reciprocal concessions. The WTO's Appellate Body has been paralyzed since 2019 after the US blocked new appointments.",
+lenses:[
+{name:"Realism",css:"realism",diagnosis:"The WTO only functions when great powers want it to function. The US created the multilateral trading system when American hegemony made open markets advantageous. As China rose and the terms of trade shifted, the US found the WTO's rules constraining rather than enabling. Blocking the Appellate Body was not a procedural grievance — it was a great power reasserting control when the institution no longer served its interests.",prescription:"Trade agreements reflect power, not principle. When the distribution of power shifts, institutions either adapt to the new hierarchy or become irrelevant. The WTO's crisis is a crisis of hegemonic transition, not institutional design."},
+{name:"Liberalism",css:"liberalism",diagnosis:"The Doha Round collapsed because of a collective-action problem: every state wanted others to liberalize first. The WTO's consensus rule — every member must agree — makes agreement almost impossible with 164 members. But the institution still provides enormous value through its existing rules, dispute-settlement system, and transparency mechanisms. The problem is not multilateral trade governance itself but the specific decision rules that create gridlock.",prescription:"Move to plurilateral agreements within the WTO framework — coalitions of the willing on specific issues (digital trade, fisheries subsidies, investment facilitation). Reform the Appellate Body through compromise. The WTO's architecture is worth preserving; its procedures need updating."},
+{name:"Constructivism",css:"constructivism",diagnosis:"'Free trade' is not an objective description of optimal policy — it is a norm that was actively promoted by specific actors (the US, UK, Bretton Woods institutions) and internalized by elites worldwide. The Doha Round's failure reflects a shift in the normative landscape: developing countries no longer accept the idea that liberalization is always and everywhere beneficial. 'Policy space' and 'development sovereignty' have become competing norms that challenge the free-trade consensus.",prescription:"Understand that trade rules are not neutral — they embody particular ideas about development, fairness, and progress. A new trade consensus requires genuine dialogue about what 'fair trade' means, not the imposition of one set of norms as universal truth."},
+{name:"Critical Theory",css:"critical",diagnosis:"The WTO institutionalizes an asymmetric global economy. Its rules on intellectual property (TRIPS) protect Northern corporations; its agricultural rules were written to permit Northern subsidies while disciplining Southern protectionism. The 'development' in the Doha Development Round was rhetorical — the actual proposals would have deepened the structural dependence of the Global South on Northern markets, technology, and finance. The WTO's paralysis is a symptom of resistance by the periphery.",prescription:"The question is not how to complete the Doha Round but whether the multilateral trading system as currently constituted can ever serve the interests of the majority of the world's population. Structural alternatives — South-South trade, regional value chains, de-linking strategies — deserve serious consideration."}
+]
+},
+{
+title:"3. NATO Expansion and the War in Ukraine",
+desc:"NATO expanded from 16 members in 1990 to 32 by 2024, absorbing most of the former Warsaw Pact and three former Soviet republics. Russia repeatedly warned that further expansion — particularly to Ukraine and Georgia — would cross a red line. In February 2022, Russia invaded Ukraine. NATO members supplied Ukraine with weapons, intelligence, and economic support, but the alliance did not intervene directly.",
+lenses:[
+{name:"Realism",css:"realism",diagnosis:"NATO expansion was a strategic error driven by liberal hubris. Realists like Kennan, Mearsheimer, and Kissinger warned that pushing a military alliance to Russia's borders would provoke exactly the response it did. Russia invaded not because Putin is irrational but because great powers do not tolerate hostile military alliances on their borders — the US would react no differently if Russia formed a military pact with Mexico. NATO's refusal to intervene directly confirms that nuclear deterrence, not institutional commitments, determines the limits of alliance behaviour.",prescription:"A negotiated settlement that acknowledges Russia's security interests — including some form of Ukrainian neutrality — is the only stable outcome. Expanding the alliance further will deepen the security dilemma without making Europe safer."},
+{name:"Liberalism",css:"liberalism",diagnosis:"NATO is not merely a military alliance — it is a security community built on shared democratic values, collective defence commitments, and institutional trust. Expansion was driven by the democratic aspirations of Eastern European states that freely chose to join. Russia's invasion of Ukraine vindicates NATO's purpose: it is precisely the kind of threat that collective security institutions exist to deter. The institution's response — coordinated sanctions, arms supplies, intelligence sharing — demonstrates institutional capacity even short of direct intervention.",prescription:"Strengthen NATO's institutional mechanisms, deepen interoperability, and support Ukraine's path toward membership. The alliance's credibility depends on demonstrating that Article 5 commitments are real and that aspiring democracies have a path to collective security."},
+{name:"Constructivism",css:"constructivism",diagnosis:"NATO expansion was not just a material shift in the balance of power — it was a normative and identity project. For Eastern European states, joining NATO meant becoming 'Western,' 'European,' and 'democratic.' For Russia, expansion represented the rejection of its great-power identity and the construction of a Europe defined against it. The war in Ukraine is partly a war over identity: is Ukraine European or part of Russia's civilizational sphere? These are not objective facts but socially constructed categories with lethal consequences.",prescription:"De-escalation requires engaging with Russia's identity concerns — not conceding to them, but recognizing that security is not just about missiles and borders but about how states understand themselves and their place in the international order."},
+{name:"Critical Theory",css:"critical",diagnosis:"NATO expansion served American hegemony by extending US military infrastructure across the European continent. The 'democratic values' framing obscured the material interests: arms sales, military basing rights, and the integration of Eastern European economies into Western-dominated supply chains. Meanwhile, the human costs of the war in Ukraine — tens of thousands dead, millions displaced — are borne by ordinary Ukrainians, not by the NATO states that encouraged Ukraine's Western orientation without offering it the security guarantees that would have deterred Russian aggression.",prescription:"Neither Russian imperialism nor NATO expansion serves the interests of ordinary people in Eastern Europe. A genuine peace requires demilitarization and a security architecture not controlled by either Washington or Moscow — both of which treat the region as a zone of competition rather than a community of peoples with their own agency."}
+]
+},
+{
+title:"4. The WHO and COVID-19 Pandemic Response",
+desc:"The World Health Organization was the lead international organization for coordinating the global response to COVID-19. It praised China's early response (later criticized as delayed and opaque), was slow to declare a pandemic, and struggled to enforce compliance with International Health Regulations. Wealthy states hoarded vaccines through bilateral deals while the WHO-backed COVAX initiative failed to deliver equitable global access. The US under Trump withdrew from the WHO in 2020, rejoined under Biden, and Trump again initiated withdrawal in 2025.",
+lenses:[
+{name:"Realism",css:"realism",diagnosis:"The WHO has no enforcement power — it depends entirely on the cooperation of sovereign states. When vital interests were at stake (vaccine supplies, border closures, economic reopening), every major state acted unilaterally. The WHO praised China because it needed China's cooperation and data; it could not compel transparency. The US withdrawal demonstrates the fundamental realist point: states participate in international organizations only when it serves their interests, and exit when it does not.",prescription:"Stop expecting the WHO to override state sovereignty during a crisis. Pandemic preparedness depends on national capacity, bilateral agreements, and great-power coordination — not on a Geneva-based secretariat with a $6 billion budget and no enforcement tools."},
+{name:"Liberalism",css:"liberalism",diagnosis:"COVID-19 is the quintessential collective-action problem: a virus that respects no borders, where every state's health depends on every other state's response. The WHO's institutional framework — International Health Regulations, pandemic declarations, coordinated surveillance — provided essential public goods that no single state could produce alone. COVAX's partial failure was not an indictment of multilateralism but of insufficient investment in it. The WHO was under-resourced and under-empowered for the task it faced.",prescription:"Strengthen the WHO: give it independent surveillance capacity, binding compliance mechanisms, and a pandemic financing facility that pre-commits resources. The pandemic treaty negotiations are exactly the right response — more institution, not less."},
+{name:"Constructivism",css:"constructivism",diagnosis:"The WHO did not merely coordinate a technical response — it shaped how the world understood the pandemic. Its declarations, guidelines, and framing ('pandemic,' 'public health emergency of international concern') constructed the crisis as a particular kind of problem requiring particular kinds of solutions. The norm of 'global health solidarity' — the idea that rich countries should help poor countries access vaccines — existed because organizations like the WHO had built it over decades. COVAX's failure was a failure of norm compliance, not norm absence.",prescription:"Norms are fragile. The WHO must actively rebuild the norm of equitable access through practice — not just rhetoric. How states behaved during COVID-19 will shape expectations for the next pandemic. The WHO's most important role may be normative, not operational."},
+{name:"Critical Theory",css:"critical",diagnosis:"The global vaccine distribution during COVID-19 reproduced the structure of global inequality with deadly precision. Wealthy states — representing 16% of the world's population — secured over 70% of initial vaccine supplies. Pharmaceutical companies, protected by WTO intellectual-property rules, earned billions while the Global South waited. The WHO's COVAX initiative was a charitable palliative that left the structural causes of health inequality — patent monopolies, underfunded public health systems, debt dependency — entirely intact.",prescription:"Waive patents. Fund public manufacturing capacity in the Global South. Restructure the WHO's financing so that it is not dependent on voluntary contributions from wealthy states and private foundations (the Gates Foundation is the WHO's second-largest funder). Health equity requires structural transformation, not charity."}
+]
+},
+{
+title:"5. The International Criminal Court and Selective Justice",
+desc:"The ICC, established in 2002, has been criticized for disproportionately targeting African leaders. All of its first investigations were in African countries. The African Union accused the Court of neo-colonial bias. Meanwhile, the ICC has issued arrest warrants for Vladimir Putin (2023) and Benjamin Netanyahu (2024), but has no power to enforce them. The US, China, Russia, India, and Israel are not members. In 2025, the US imposed sanctions on ICC officials investigating its allies.",
+lenses:[
+{name:"Realism",css:"realism",diagnosis:"The ICC is a court without a police force — it depends entirely on state cooperation for arrests, evidence, and enforcement. It can only prosecute leaders of weak states that cannot resist. Putin and Netanyahu will never stand trial because their states have the military and political power to refuse compliance. US sanctions on ICC officials confirm the point: great powers will actively punish international institutions that threaten their interests or those of their allies.",prescription:"International criminal justice is only possible when it aligns with great-power interests — as in the ad hoc tribunals for Yugoslavia and Rwanda, which were backed by Western power. A universal court that claims jurisdiction over the powerful is an illusion."},
+{name:"Liberalism",css:"liberalism",diagnosis:"The ICC represents an extraordinary institutional achievement: a permanent international court with jurisdiction over the most serious crimes. Its early focus on Africa reflected the cases referred to it — several by African governments themselves. The warrants for Putin and Netanyahu demonstrate institutional independence and the Court's willingness to apply the law impartially regardless of political consequences. Enforcement is a challenge, but the warrants constrain leaders' travel, signal normative expectations, and build a body of jurisprudence.",prescription:"Strengthen the ICC through universal ratification, an independent investigative capacity, and mechanisms to compel state cooperation. The Court's legitimacy grows with each principled decision. Non-enforcement today does not negate the long-term value of establishing legal accountability norms."},
+{name:"Constructivism",css:"constructivism",diagnosis:"The ICC is constructing a new norm in international politics: that individual leaders — including sitting heads of state — can be held criminally accountable for atrocities. This norm did not exist before Nuremberg and has been contested ever since. The African bias critique is itself a normative struggle: African states are contesting the meaning of international justice by insisting that it must be applied universally or not at all. The Putin and Netanyahu warrants represent a dramatic expansion of the norm — whether or not the individuals are ever arrested, the social meaning of their actions has been authoritatively redefined as criminal.",prescription:"The ICC's most important product is not convictions but norms. Each warrant, each investigation, each judgment contributes to an evolving shared understanding of what is permissible in international politics. The constructivist question is not 'will Putin be arrested?' but 'has the arrest warrant changed what it means to order an invasion?'"},
+{name:"Critical Theory",css:"critical",diagnosis:"The ICC reproduces the hierarchies of the international system it claims to transcend. Its funding comes from European states; its jurisprudence draws on Western legal traditions; its prosecutorial focus has overwhelmingly targeted the Global South. The warrants for Putin and Netanyahu, while symbolically significant, will never be enforced — which makes them performative gestures that legitimate the institution without threatening the powerful. The ICC offers the appearance of accountability while the structures that produce mass atrocities — arms sales, resource extraction, debt bondage, military alliances — remain undisturbed.",prescription:"Justice requires more than criminal prosecution of individuals. It requires transforming the global structures that make atrocities possible and profitable. The ICC individualizes systemic violence — blaming leaders while absolving the systems that empower them."}
+]
+},
+{
+title:"6. ASEAN's Non-Interference and the Myanmar Coup",
+desc:"In February 2021, Myanmar's military seized power, detained elected leader Aung San Suu Kyi, and launched a violent crackdown that has killed thousands. ASEAN responded with the 'Five-Point Consensus' — a set of commitments the junta largely ignored. ASEAN's principle of non-interference in members' internal affairs has prevented stronger action. Cambodia and Thailand maintained close relations with the junta; Malaysia and Indonesia pushed for a firmer response. By 2024, ASEAN had barred junta representatives from summits but taken no enforcement action.",
+lenses:[
+{name:"Realism",css:"realism",diagnosis:"ASEAN's response is rational. The organization exists to manage great-power competition in Southeast Asia — not to enforce human rights. Members like Thailand and Cambodia have their own authoritarian governance structures and no interest in establishing a precedent for external intervention in domestic affairs. ASEAN's non-interference principle is not a bug; it is the foundation that allows a diverse group of states with different regime types to cooperate at all.",prescription:"Regional organizations cannot enforce democratic standards when their own members are not democracies. ASEAN's value lies in managing interstate relations and maintaining regional stability, not in policing domestic governance. Myanmar's internal conflict will be resolved by domestic power dynamics, not by ASEAN communiqués."},
+{name:"Liberalism",css:"liberalism",diagnosis:"ASEAN's failure on Myanmar reveals the limits of a purely consultative institution. The 'ASEAN Way' — consensus, non-interference, quiet diplomacy — works for trade facilitation and confidence-building but is wholly inadequate for responding to mass atrocities. The Five-Point Consensus was a genuine institutional effort, but without enforcement mechanisms, compliance is voluntary. The junta's non-compliance has damaged ASEAN's institutional credibility and created pressure for reform.",prescription:"ASEAN needs a graduated response mechanism — beginning with diplomatic tools and escalating to suspension of membership privileges. The EU model, with its Article 7 procedure for rule-of-law violations, provides a template. Institutions can evolve, but only if members accept that non-interference has limits."},
+{name:"Constructivism",css:"constructivism",diagnosis:"The 'ASEAN Way' is not just a set of procedures — it is a constitutive norm that defines what ASEAN is and how its members understand their relationships. Non-interference is part of ASEAN's identity. Challenging it means challenging the organization's self-understanding. But norms evolve: the decision to bar junta representatives from summits was unprecedented and signals that the meaning of non-interference is being renegotiated. The split between Cambodia/Thailand and Malaysia/Indonesia reflects a normative contestation within the organization about what kind of regional community ASEAN aspires to be.",prescription:"Norm change is happening — slowly, imperfectly, and contested. The constructivist approach is to trace how practices are shifting the boundaries of what counts as 'interference' and what counts as 'regional concern.' ASEAN's response to Myanmar may be inadequate, but it is also transformative."},
+{name:"Critical Theory",css:"critical",diagnosis:"ASEAN's non-interference principle protects authoritarian elites across the region — not the peoples of Southeast Asia. The organization was founded during the Cold War as an anti-communist bloc aligned with Western interests; its current form serves the business and security interests of ruling classes in member states. Myanmar's military has economic partnerships with Thai and Chinese corporations that profit from the conflict. ASEAN's inaction is not a failure of the institution — it is the institution working as intended: protecting elite interests across borders while ordinary people in Myanmar face state violence.",prescription:"Solidarity with Myanmar's people requires action outside — and if necessary against — ASEAN's institutional framework. Civil-society networks, diaspora movements, and cross-border labour organizations are more likely to challenge the structural conditions that produced the coup than a club of governments that includes the coup's sympathizers."}
+]
+},
+{
+title:"7. The Paris Climate Agreement: Voluntary Commitments",
+desc:"The 2015 Paris Agreement committed 196 parties to limit global warming to 1.5°C above pre-industrial levels. But the agreement is built on voluntary nationally determined contributions (NDCs) with no enforcement mechanism. As of 2026, global emissions trajectories point toward 2.5–2.8°C of warming. The US withdrew under Trump (2017), rejoined under Biden (2021), and withdrew again under Trump (2025). Major emitters like China and India argue that historical emitters bear primary responsibility.",
+lenses:[
+{name:"Realism",css:"realism",diagnosis:"The Paris Agreement is voluntary because no great power would accept binding constraints on its energy policy — which is to say, on its economic growth and military capacity. The US withdrew twice because climate commitments conflicted with domestic political interests. China and India use 'historical responsibility' framing to protect their right to industrialize. The agreement has no teeth because the states that negotiated it designed it to have no teeth.",prescription:"Climate policy will be driven by national interest calculations — the cost of extreme weather, energy security concerns, technological competition — not by international agreements. When solar power is cheaper than coal, states will switch. The Paris framework is a diplomatic ritual, not a governance mechanism."},
+{name:"Liberalism",css:"liberalism",diagnosis:"The Paris Agreement's voluntary architecture was a deliberate design choice that allowed universal participation — 196 parties, compared to Kyoto's limited coverage. The 'ratchet mechanism' (updated NDCs every five years) creates iterative institutional pressure. The Agreement also created transparency mechanisms (the Global Stocktake) that generate information and peer pressure. The problem is not the institutional design but insufficient ambition in national commitments. Strengthening the ratchet, improving monitoring, and linking climate finance to compliance can enhance effectiveness within the existing framework.",prescription:"Build on Paris, don't abandon it. Strengthen climate finance commitments, develop loss-and-damage mechanisms, and use the Global Stocktake to name and shame laggards. Multilateral institutions are imperfect but indispensable for managing a problem that no state can solve alone."},
+{name:"Constructivism",css:"constructivism",diagnosis:"The Paris Agreement's most important achievement may not be measurable in degrees — it constructed a global norm that climate change is a collective responsibility requiring collective action. Before Paris, that norm was contested; after Paris, even states that resist compliance acknowledge it. The concept of 'climate justice,' the principle of 'common but differentiated responsibilities,' the very idea that 1.5°C is a meaningful target — these are all socially constructed categories that shape how states and societies understand the problem. The US withdrawal under Trump was not just a policy change; it was an attempt to deconstruct the norm itself.",prescription:"Norms drive long-term change even when short-term compliance is weak. The Paris framework socializes states, corporations, and publics into thinking about climate as a governance challenge. Protect the normative architecture even if the emissions targets are not yet met."},
+{name:"Critical Theory",css:"critical",diagnosis:"The Paris Agreement asks the countries least responsible for climate change to bear its greatest costs. Small island states face existential threats from emissions produced overwhelmingly by industrialized nations over two centuries. The voluntary NDC structure allows the biggest emitters to set their own targets — which they consistently fail to meet — while the Global South faces climate-driven migration, food insecurity, and economic devastation. Climate finance pledges (the $100 billion/year target) remain unmet. The 'loss and damage' fund agreed at COP27 lacks binding commitments.",prescription:"Climate justice requires reparations — not voluntary pledges. Historical emitters must accept legally binding obligations proportional to their cumulative emissions. Technology transfer, debt cancellation, and the restructuring of global energy markets are preconditions for a just transition. The Paris framework legitimizes inaction by calling it 'ambition.'"}
+]
+},
+{
+title:"8. The World Bank and Structural Adjustment in Sub-Saharan Africa",
+desc:"From the 1980s through the 2000s, the World Bank and IMF required developing countries to implement structural adjustment programs (SAPs) as conditions for receiving loans. SAPs typically required privatization, trade liberalization, fiscal austerity, and deregulation. In sub-Saharan Africa, SAPs were associated with cuts to public health and education spending, deindustrialization, and rising inequality. The World Bank has since acknowledged that some conditions were too rigid and has rebranded its approach as 'development policy lending.'",
+lenses:[
+{name:"Realism",css:"realism",diagnosis:"The World Bank and IMF are instruments of US and Western power. Voting shares are weighted by financial contributions, giving the US an effective veto at both institutions. The 'Washington Consensus' policies imposed through SAPs opened developing-country markets to Western corporations, secured debt repayment to Western banks, and aligned recipient states with Western economic models. The institutions served the economic interests of their principal shareholders.",prescription:"International financial institutions reflect the power structure that created them. Developing countries should reduce dependence on World Bank/IMF lending by building foreign reserves, pursuing South-South financing (e.g., through the BRICS New Development Bank or the Asian Infrastructure Investment Bank), and negotiating from positions of greater autonomy."},
+{name:"Liberalism",css:"liberalism",diagnosis:"The World Bank exists to solve a genuine market failure: private capital underinvests in development because returns are long-term, uncertain, and difficult to capture. Conditionality was intended to ensure that loans were used effectively and that recipient governments implemented reforms necessary for sustainable growth. Some conditions were poorly designed or insensitive to local context, but the principle of linking lending to policy reform is sound institutional design — it addresses moral hazard and improves accountability.",prescription:"Reform conditionality to be more flexible, context-sensitive, and country-owned. The World Bank's evolution toward 'development policy lending' with country-led strategies is a step in the right direction. The institution's convening power, technical expertise, and data capacity remain irreplaceable public goods."},
+{name:"Constructivism",css:"constructivism",diagnosis:"Structural adjustment was not just a set of economic policies — it was the global diffusion of a particular ideology: neoliberalism. The World Bank did not merely lend money; it trained a generation of developing-country economists in Washington Consensus thinking, published research that legitimated liberalization, and defined what counted as 'good governance.' SAPs transformed not just policies but the way developing-country elites understood development itself. The subsequent backlash — and the Bank's rebranding — reflect a normative shift driven by social movements, heterodox economists, and Southern governments.",prescription:"Understand the World Bank as a knowledge institution as much as a financial one. Its power lies in defining what 'development' means. Challenging that power requires producing alternative knowledge, supporting heterodox economic thinking, and ensuring that the voices of affected communities shape development policy."},
+{name:"Critical Theory",css:"critical",diagnosis:"Structural adjustment was a mechanism for incorporating the Global South into a global capitalist system on terms dictated by the Global North. Privatization transferred public assets to foreign investors; trade liberalization destroyed infant industries; fiscal austerity dismantled the social infrastructure — health, education, food subsidies — that protected the poorest. The result was not 'development' but the deepening of peripheral dependence on core economies. The World Bank's recent acknowledgment of past errors is a legitimation strategy, not a structural transformation — its lending conditions continue to promote market-oriented reforms.",prescription:"Debt cancellation, not debt restructuring. Public ownership, not privatization. Industrial policy, not liberalization. The World Bank cannot be reformed into an instrument of justice because its governance structure ensures that creditor interests dominate. Alternative institutions and development models — not better conditionality — are the path forward."}
+]
+},
+{
+title:"9. The EU-Turkey Migration Deal (2016)",
+desc:"In March 2016, the EU and Turkey agreed to a deal: Turkey would prevent irregular migration to Greece in exchange for €6 billion in aid, visa liberalization for Turkish citizens, and re-energized EU accession talks. Asylum seekers arriving on Greek islands from Turkey would be returned. The deal dramatically reduced crossings but was criticized for outsourcing border control to an authoritarian government, trapping refugees in inhumane conditions on Greek islands, and violating the principle of non-refoulement. Visa liberalization and accession talks never materialized.",
+lenses:[
+{name:"Realism",css:"realism",diagnosis:"The deal was a straightforward exercise in leverage. Turkey held a geographic chokepoint and used the refugee crisis to extract concessions from the EU. The EU, facing a domestic political crisis driven by anti-immigration sentiment, paid Turkey to solve a problem it could not solve itself. Neither side was motivated by humanitarian concern; both acted on interest. The failure to deliver visa liberalization and accession talks reflects the EU's calculation that Turkey's leverage diminished once crossings were reduced.",prescription:"Migration governance is a function of geography and power. States that control transit routes will extract rents from destination countries. The EU's long-term strategy should focus on reducing its vulnerability to migration leverage — through border infrastructure, agreements with multiple transit states, and reduced dependence on any single partner."},
+{name:"Liberalism",css:"liberalism",diagnosis:"The deal is a flawed but instructive example of institutional problem-solving under crisis conditions. It reduced irregular crossings, channeled resources to Turkey's refugee population (3.6 million Syrians), and created a framework — however imperfect — for managing migration cooperatively. The implementation failures (conditions on Greek islands, stalled visa liberalization) are governance problems that can be fixed through better monitoring, accountability mechanisms, and follow-through on commitments.",prescription:"Multilateral migration governance needs stronger institutions — not just bilateral deals negotiated under crisis pressure. A comprehensive EU asylum system with burden-sharing, legal pathways, and enforceable standards would reduce the need for ad hoc arrangements with transit states. The Global Compact for Migration (2018) provides a framework worth developing."},
+{name:"Constructivism",css:"constructivism",diagnosis:"The deal redefined who counts as a 'legitimate' refugee and who is an 'irregular migrant.' By establishing Turkey as a 'safe third country' — despite evidence to the contrary — the EU constructed a legal and normative framework that categorized people seeking asylum as problems to be managed rather than rights-holders to be protected. The deal also transformed the meaning of EU-Turkey relations: from an accession partnership to a transactional border-management arrangement. These shifts in meaning have material consequences for millions of people.",prescription:"Challenge the categories. Who decides what a 'safe third country' is? Whose definition of 'irregular' migration prevails? The EU's migration discourse constructs a particular understanding of borders, belonging, and threat that normalizes exclusion. Changing migration policy requires changing the narrative."},
+{name:"Critical Theory",css:"critical",diagnosis:"The EU-Turkey deal commodified refugees. It put a price on human beings — €6 billion to prevent them from crossing a sea border — and outsourced their containment to an authoritarian state where their labour rights, legal status, and physical safety are precarious. The deal served European capital by maintaining cheap migrant labour within Turkey while preventing those same workers from accessing European labour markets where they would have greater protections. It also served European political elites by reducing visible migration at the cost of invisible suffering in Turkish camps and Greek island detention centres.",prescription:"Migration is a structural feature of global inequality — people move because the global economic system produces vast disparities in life chances. The EU-Turkey deal addresses symptoms while protecting the structures that produce displacement: arms sales to conflict zones, trade policies that undermine developing economies, and climate change driven by industrialized nations. Justice requires open borders, labour protections, and the redistribution of resources — not the policing of people who are fleeing the consequences of an unjust system."}
+]
+},
+{
+title:"10. BRICS and the New Development Bank",
+desc:"In 2014, Brazil, Russia, India, China, and South Africa established the New Development Bank (NDB) as an alternative to the World Bank and IMF. The NDB lends for infrastructure and sustainable development with no political conditionality. BRICS expanded in 2024 to include Egypt, Ethiopia, Iran, Saudi Arabia, and the UAE. Members have discussed de-dollarization and alternative payment systems. Western analysts debate whether BRICS represents a genuine challenge to the liberal international order or a loose coalition with limited institutional coherence.",
+lenses:[
+{name:"Realism",css:"realism",diagnosis:"BRICS is a balancing coalition. Rising powers — especially China — are building alternative institutions to reduce dependence on US-dominated ones and to project influence in the Global South. The NDB gives China a lending platform outside the World Bank where it has disproportionate influence over terms and partners. The expansion of BRICS (adding Saudi Arabia, Iran, and the UAE) is a geopolitical move to consolidate an anti-Western or at least non-Western bloc. The 'no conditionality' principle is a tool for winning clients away from Western institutions.",prescription:"The US and its allies should respond to BRICS not with alarm but with competitive institutionalism — reforming the World Bank and IMF to give rising powers greater voice and stake. If the existing order cannot accommodate shifting power, challengers will build alternatives. This is normal great-power politics."},
+{name:"Liberalism",css:"liberalism",diagnosis:"The NDB adds institutional capacity to the global development landscape — more lending, more infrastructure, more options for developing countries. Competition between the NDB and the World Bank can improve the quality of development finance by giving borrowers alternatives. The NDB's governance structure (equal voting shares among founding members) is more equitable than the World Bank's. If BRICS institutions develop transparent procedures, accountability mechanisms, and environmental/social safeguards, they can complement rather than undermine the existing multilateral system.",prescription:"Engage BRICS institutions rather than opposing them. Encourage interoperability between the NDB and existing multilateral development banks. The liberal order is strengthened, not weakened, when more states have institutional stakes in rule-based governance — even if the rules evolve."},
+{name:"Constructivism",css:"constructivism",diagnosis:"BRICS is constructing an alternative narrative about global order — one in which the 'liberal rules-based order' is reframed as a 'Western-dominated order' that needs to be pluralized rather than preserved. The very act of creating the NDB sends a message: the existing institutions do not represent us. Whether BRICS has institutional coherence matters less than the fact that it is reshaping the discourse about who gets to make the rules. Concepts like 'multipolarity,' 'South-South cooperation,' and 'de-dollarization' are not just policies — they are norm challenges that redefine what the international order should look like.",prescription:"Take the identity politics of BRICS seriously. Its members are not just calculating material interests — they are articulating a vision of a post-Western international order. Engaging with that vision — rather than dismissing it as incoherent or threatening — is essential for building a genuinely inclusive global governance architecture."},
+{name:"Critical Theory",css:"critical",diagnosis:"BRICS does not challenge the global capitalist system — it seeks a larger share of its benefits. China and India are deeply integrated into global capitalism; the NDB funds infrastructure projects that serve capital accumulation, not redistribution. The 'no conditionality' principle may benefit borrowing governments, but it also means no environmental or labour protections — which serves the interests of elites in both lending and borrowing states. BRICS replaces Western hegemony with a multipolar capitalism that is no less exploitative of workers, communities, and ecosystems.",prescription:"The question is not whether global governance is dominated by the West or by BRICS but whether it serves the interests of ordinary people anywhere. A genuine alternative would challenge the logic of capital accumulation itself — not just redistribute its management among a different set of powerful states. Social movements, labour unions, and environmental justice organizations — not state-led coalitions — are the agents of structural transformation."}
+]
+}
+];
+
+var lensNames=["Realism","Liberalism","Constructivism","Critical Theory"];
+var lensColors={"Realism":"#c0392b","Liberalism":"#2980b9","Constructivism":"#27ae60","Critical Theory":"#8e44ad"};
+var choices=[];
+var current=0;
+var studentName="",studentId="";
+
+function startApp(){
+  studentName=document.getElementById("fname").value.trim();
+  studentId=document.getElementById("sid").value.trim();
+  if(!studentName||!studentId){alert("Please enter your name and student ID.");return;}
+  document.getElementById("intro").classList.remove("active");
+  document.getElementById("scenarioScreen").classList.add("active");
+  showScenario();
+}
+
+function showScenario(){
+  var s=scenarios[current];
+  document.getElementById("scenarioCounter").textContent="Case "+(current+1)+" of "+scenarios.length;
+  document.getElementById("progFill").style.width=((current)/scenarios.length*100)+"%";
+  document.getElementById("scenTitle").textContent=s.title;
+  document.getElementById("scenDesc").textContent=s.desc;
+  var lw=document.getElementById("lensesWrap");
+  lw.innerHTML="";
+  for(var i=0;i<s.lenses.length;i++){
+    var l=s.lenses[i];
+    var css=l.css||"";
+    var d=document.createElement("div");
+    d.className="lens-panel "+css;
+    d.innerHTML="<h3>"+l.name+"</h3><p class='diagnosis'>"+l.diagnosis+"</p><p class='prescription'><strong>Implication:</strong> "+l.prescription+"</p>";
+    lw.appendChild(d);
+  }
+  var cr=document.getElementById("choiceRow");
+  cr.innerHTML="";
+  for(var j=0;j<lensNames.length;j++){
+    var b=document.createElement("button");
+    b.className="choice-btn";
+    b.textContent=lensNames[j];
+    b.setAttribute("data-lens",lensNames[j]);
+    b.onclick=function(){pickLens(this);};
+    cr.appendChild(b);
+  }
+  document.getElementById("nextBtn").style.display="none";
+  window.scrollTo(0,0);
+}
+
+function pickLens(btn){
+  var all=document.querySelectorAll("#choiceRow .choice-btn");
+  for(var i=0;i<all.length;i++) all[i].classList.remove("picked");
+  btn.classList.add("picked");
+  choices[current]=btn.getAttribute("data-lens");
+  document.getElementById("nextBtn").style.display="inline-block";
+}
+
+function nextScenario(){
+  current++;
+  if(current>=scenarios.length){showResults();return;}
+  showScenario();
+}
+
+function showResults(){
+  document.getElementById("scenarioScreen").classList.remove("active");
+  document.getElementById("results").classList.add("active");
+  var totals={};
+  for(var i=0;i<lensNames.length;i++) totals[lensNames[i]]=0;
+  for(var j=0;j<choices.length;j++) totals[choices[j]]++;
+  var max=0,maxLens="";
+  for(var k in totals){if(totals[k]>max){max=totals[k];maxLens=k;}}
+
+  var bw=document.getElementById("barsWrap");
+  bw.innerHTML="";
+  for(var m=0;m<lensNames.length;m++){
+    var ln=lensNames[m];
+    var pct=(totals[ln]/scenarios.length*100);
+    var wrap=document.createElement("div");
+    wrap.className="result-bar-wrap";
+    wrap.innerHTML="<div class='result-bar-label'><span>"+ln+"</span><span>"+totals[ln]+"/"+scenarios.length+"</span></div><div class='result-bar'><div class='result-bar-inner' style='width:"+pct+"%;background:"+lensColors[ln]+"'></div></div>";
+    bw.appendChild(wrap);
+  }
+
+  var profiles={
+    "Realism":{
+      label:"The Power Analyst",
+      desc:"You consistently found realist explanations most revealing. You see international organizations as arenas where power is exercised, not transcended. For you, institutions reflect the interests of the states that created them — and when those interests shift, so do the institutions. Your instinct is to look behind the institutional façade and ask: whose power does this serve?",
+      strength:"You are unlikely to be naïve about institutional promises. You understand that formal equality within an organization can mask substantive inequality between its members.",
+      blind:"You may underestimate the ways institutions take on a life of their own — developing bureaucratic interests, socializing members, and generating outcomes that no single state intended or controlled. Not everything can be reduced to great-power calculation."
+    },
+    "Liberalism":{
+      label:"The Institutional Optimist",
+      desc:"You consistently found liberal explanations most revealing. You see international organizations as imperfect but indispensable tools for managing collective problems that no state can solve alone. For you, the question is always how to design better institutions — more representative, more accountable, more enforceable — not whether institutions matter.",
+      strength:"You take institutions seriously as independent variables. You understand that rules, procedures, and information can change state behaviour even when interests remain constant.",
+      blind:"You may overestimate what institutional reform can achieve without addressing the underlying power structures that shape institutions in the first place. Better design cannot always overcome fundamental conflicts of interest."
+    },
+    "Constructivism":{
+      label:"The Norm Tracer",
+      desc:"You consistently found constructivist explanations most revealing. You see international organizations as sites where shared meanings are created, contested, and transformed. For you, the most important thing an IO does is not distribute resources or enforce rules but shape how states and peoples understand the world — what counts as legitimate, appropriate, or thinkable.",
+      strength:"You see dimensions of international politics that materialist theories miss. You understand that categories like 'sovereignty,' 'human rights,' and 'development' are not natural facts but social constructions with histories and politics.",
+      blind:"You may underestimate the role of material power and economic structures in determining outcomes. Norms matter, but so do guns, money, and oil. A norm without enforcement can be a prayer."
+    },
+    "Critical Theory":{
+      label:"The Structural Critic",
+      desc:"You consistently found critical-theory explanations most revealing. You see international organizations as structures that reproduce global inequality — legitimating an unjust order while claiming to reform it. For you, the key question is always: who benefits from this arrangement, and whose suffering does it normalize?",
+      strength:"You see systemic patterns that other theories treat as background. You understand that international institutions are not neutral arbiters but products of historical power relations — colonialism, capitalism, patriarchy — that continue to shape the present.",
+      blind:"You may underestimate the possibility of meaningful reform within existing structures. If every institution is irredeemably complicit, the practical question of how to improve people's lives in the short term — through better rules, stronger accountability, more inclusive governance — can get lost in the critique."
+    }
+  };
+
+  var tied=[];
+  for(var t in totals){if(totals[t]===max) tied.push(t);}
+
+  var pb=document.getElementById("profileBox");
+  if(tied.length===1){
+    var prof=profiles[maxLens];
+    pb.innerHTML="<h2>Your Dominant Lens</h2><div class='profile-label'>"+prof.label+"</div><p>"+prof.desc+"</p><p style='margin-top:0.8rem'><strong>Your strength:</strong> "+prof.strength+"</p><p><strong>Your potential blind spot:</strong> "+prof.blind+"</p>";
+  } else {
+    pb.innerHTML="<h2>Your Profile: Mixed</h2><div class='profile-label'>The Eclectic Analyst</div><p>You drew equally on <strong>"+tied.join(" and ")+"</strong>. You resist the pull of a single paradigm and instead choose theoretical tools case by case — which is precisely what good analysis demands. No single lens captures the full complexity of international organizations.</p><p style='margin-top:0.8rem'><strong>Your strength:</strong> Theoretical flexibility. You are not trapped in a single paradigm.</p><p><strong>Your challenge:</strong> Make sure your eclecticism is principled — driven by the case, not by indecision. Ask yourself: when do I reach for each lens, and why?</p>";
+  }
+
+  var pa=document.getElementById("patternAnalysis");
+  var patternHtml="<h2 style='margin-top:1.5rem;'>Your Choice Pattern</h2><table style='width:100%;border-collapse:collapse;margin-top:0.8rem;font-size:0.92rem;'><tr style='border-bottom:2px solid #c5dde8;'><th style='text-align:left;padding:0.5rem;'>Case</th><th style='text-align:left;padding:0.5rem;'>Your Choice</th></tr>";
+  for(var p=0;p<scenarios.length;p++){
+    var color=lensColors[choices[p]]||"#333";
+    patternHtml+="<tr style='border-bottom:1px solid #e8f1f8;'><td style='padding:0.5rem;'>"+scenarios[p].title+"</td><td style='padding:0.5rem;color:"+color+";font-weight:600;'>"+choices[p]+"</td></tr>";
+  }
+  patternHtml+="</table>";
+  pa.innerHTML=patternHtml;
+
+  var cb=document.getElementById("copyBox");
+  var lines="IO THEORY LENS ANALYZER — RESULTS\n";
+  lines+="Student: "+studentName+" ("+studentId+")\n";
+  lines+="Date: "+new Date().toLocaleDateString()+"\n\n";
+  for(var q=0;q<lensNames.length;q++){
+    lines+=lensNames[q]+": "+totals[lensNames[q]]+"/"+scenarios.length+"\n";
+  }
+  lines+="\nDominant lens: "+(tied.length===1?profiles[maxLens].label+" ("+maxLens+")":"Mixed — "+tied.join(", "))+"\n\nChoices:\n";
+  for(var r=0;r<scenarios.length;r++){
+    lines+=(r+1)+". "+scenarios[r].title.replace(/^\d+\.\s*/,"")+" → "+choices[r]+"\n";
+  }
+  cb.textContent=lines;
+}
+
+function copyResults(){
+  var text=document.getElementById("copyBox").textContent;
+  if(navigator.clipboard){
+    navigator.clipboard.writeText(text).then(function(){alert("Results copied to clipboard!");});
+  } else {
+    var ta=document.createElement("textarea");
+    ta.value=text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand("copy");
+    document.body.removeChild(ta);
+    alert("Results copied to clipboard!");
+  }
+}
+</script>
+</body>
+</html>
