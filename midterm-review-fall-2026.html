@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PSIR101 · Midterm Review — Introduction to Global Politics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1E2A44;
+  --ink-2:#33415E;
+  --paper:#F3F5F9;
+  --card:#FFFFFF;
+  --blue:#3E6FBF;
+  --blue-deep:#2A4E8F;
+  --blue-soft:#E4EDFA;
+  --slate:#4B5871;
+  --green:#2F7D4F;
+  --green-soft:#E5F3EB;
+  --red:#B3402E;
+  --red-soft:#F9E8E4;
+  --amber:#9A6A12;
+  --amber-soft:#FBF1DC;
+  --line:#D9E0EC;
+  --line-strong:#B9C4D6;
+  --shadow:0 1px 2px rgba(30,42,68,.06),0 6px 18px rgba(30,42,68,.07);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:'Source Serif 4',Georgia,serif;font-size:17px;line-height:1.62;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:'Libre Franklin',sans-serif;line-height:1.25}
+.mono{font-family:'IBM Plex Mono',monospace}
+button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---------- header ---------- */
+.masthead{background:var(--ink);color:#fff;padding:26px 20px 20px}
+.masthead-in{max-width:1080px;margin:0 auto}
+.masthead .eyebrow{font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#9DB4DD;margin-bottom:8px}
+.masthead h1{font-size:clamp(24px,4.4vw,38px);font-weight:900;letter-spacing:-.02em}
+.masthead h1 .thin{font-weight:400;color:#C6D4EE}
+.masthead .sub{margin-top:8px;color:#B9C8E4;font-size:15.5px;max-width:640px}
+.stamprow{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.stamp{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:5px 11px;border:1.5px solid #44598A;border-radius:3px;color:#C6D4EE}
+.stamp.hi{border-color:var(--blue);color:#fff;background:rgba(62,111,191,.28)}
+
+/* ---------- tab bar ---------- */
+.tabbar{position:sticky;top:0;z-index:50;background:var(--card);border-bottom:2px solid var(--ink);box-shadow:0 2px 10px rgba(30,42,68,.08)}
+.tabbar-in{max-width:1080px;margin:0 auto;display:flex;overflow-x:auto;scrollbar-width:none}
+.tabbar-in::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;font-family:'Libre Franklin',sans-serif;font-size:14px;font-weight:600;color:var(--slate);padding:13px 16px 11px;border:none;background:none;border-bottom:3px solid transparent;margin-bottom:-2px;white-space:nowrap;display:flex;align-items:center;gap:7px}
+.tab .wt{font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600;padding:1px 6px;border-radius:99px;background:var(--blue-soft);color:var(--blue-deep)}
+.tab.active{color:var(--ink);border-bottom-color:var(--blue)}
+.tab:hover{color:var(--ink)}
+
+/* ---------- layout ---------- */
+.wrap{max-width:1080px;margin:0 auto;padding:30px 20px 80px}
+.panel{display:none;animation:fadein .25s ease}
+.panel.show{display:block}
+@keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.kicker{font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--blue-deep);margin-bottom:6px}
+.panel > h2{font-size:clamp(22px,3.4vw,30px);font-weight:800;letter-spacing:-.015em;margin-bottom:8px}
+.lede{color:var(--slate);font-size:16.5px;max-width:720px;margin-bottom:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:20px 22px}
+.card + .card{margin-top:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:720px){.grid2{grid-template-columns:1fr}}
+.note{border-left:4px solid var(--blue);background:var(--blue-soft);border-radius:0 8px 8px 0;padding:14px 16px;font-size:15.5px;margin:16px 0}
+.note.warn{border-left-color:var(--amber);background:var(--amber-soft)}
+.note.good{border-left-color:var(--green);background:var(--green-soft)}
+.tag{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;padding:3px 9px;border-radius:99px;background:var(--blue-soft);color:var(--blue-deep);margin-right:6px}
+.tag.wk3{background:#EAF3EC;color:#2F6D46}.tag.wk4{background:#F1EBFA;color:#5B3E9E}.tag.wk5{background:#FBEFE7;color:#A35427}.tag.wk12{background:var(--blue-soft);color:var(--blue-deep)}
+
+/* ---------- overview / blueprint ---------- */
+.blueprint{margin-top:20px}
+.bp-title{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--slate);border-bottom:2px solid var(--ink);padding-bottom:7px;margin-bottom:2px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+table.bp{width:100%;border-collapse:collapse}
+table.bp td,table.bp th{padding:12px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.bp th{font-family:'Libre Franklin',sans-serif;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--slate);font-weight:700}
+table.bp td .go{font-family:'Libre Franklin',sans-serif;font-size:13.5px;font-weight:600;color:var(--blue-deep);text-decoration:underline;text-underline-offset:3px;cursor:pointer;background:none;border:none;padding:0}
+table.bp td .go:hover{color:var(--blue)}
+.marks{font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:600;color:var(--ink);white-space:nowrap}
+.steps{counter-reset:step;margin-top:8px}
+.step{display:flex;gap:14px;padding:13px 0;border-bottom:1px solid var(--line)}
+.step:last-child{border-bottom:none}
+.step::before{counter-increment:step;content:counter(step,decimal-leading-zero);font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:14px;color:var(--blue);flex:0 0 auto;padding-top:2px}
+.step b{font-family:'Libre Franklin',sans-serif;font-size:15.5px}
+.step p{color:var(--slate);font-size:15px;margin-top:2px}
+
+/* ---------- concepts ---------- */
+.wkhead{margin:30px 0 12px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.wkhead:first-of-type{margin-top:6px}
+.wkhead h3{font-size:19px;font-weight:800}
+.wkhead .cnt{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--slate);letter-spacing:.06em}
+.term{border:1px solid var(--line);border-radius:9px;background:var(--card);margin-bottom:9px;overflow:hidden;box-shadow:0 1px 2px rgba(30,42,68,.05)}
+.term-h{width:100%;text-align:left;background:none;border:none;padding:14px 16px;display:flex;align-items:center;gap:12px;font-family:'Libre Franklin',sans-serif;font-size:15.5px;font-weight:600;color:var(--ink)}
+.term-h:hover{background:#F7F9FC}
+.term-h .chev{margin-left:auto;flex:0 0 auto;color:var(--blue);transition:transform .2s;font-size:13px;font-family:'IBM Plex Mono',monospace}
+.term.open .term-h .chev{transform:rotate(90deg)}
+.term-b{display:none;padding:2px 18px 16px;border-top:1px dashed var(--line)}
+.term.open .term-b{display:block}
+.term-b .plain{margin-top:10px}
+.term-b .plain b,.term-b .ex b{font-family:'Libre Franklin',sans-serif;font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--blue-deep)}
+.term-b .ex{margin-top:9px}
+.term-b .ex .exbox{background:var(--blue-soft);border-radius:7px;padding:10px 13px;margin-top:4px;font-size:15.5px}
+.term-b p{font-size:15.8px}
+
+/* ---------- lens matrix ---------- */
+.matrixwrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card);box-shadow:var(--shadow)}
+table.matrix{width:100%;border-collapse:collapse;min-width:860px}
+table.matrix th,table.matrix td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:14.6px}
+table.matrix th{font-family:'Libre Franklin',sans-serif;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:#fff;background:var(--ink);position:sticky;top:0}
+table.matrix td:first-child{font-family:'Libre Franklin',sans-serif;font-weight:700;white-space:nowrap;background:#F7F9FC}
+table.matrix tr:last-child td{border-bottom:none}
+.lensname{font-weight:800}
+.apply{margin-top:22px}
+.applycard{border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:8px;background:var(--card);padding:16px 18px;margin-bottom:12px;box-shadow:var(--shadow)}
+.applycard h4{font-size:16px;margin-bottom:6px}
+.applycard .l{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--blue-deep)}
+.applycard p{font-size:15.3px;color:var(--ink-2);margin-top:5px}
+
+/* ---------- flashcards ---------- */
+.fc-bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.fc-count{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--slate);letter-spacing:.05em}
+.fc-progress{flex:1;min-width:140px;height:7px;background:var(--line);border-radius:99px;overflow:hidden}
+.fc-progress i{display:block;height:100%;background:var(--blue);border-radius:99px;transition:width .3s}
+button.pill{font-family:'Libre Franklin',sans-serif;font-size:13.5px;font-weight:600;padding:8px 16px;border-radius:99px;border:1.5px solid var(--line-strong);background:var(--card);color:var(--ink-2)}
+button.pill:hover{border-color:var(--blue);color:var(--blue-deep)}
+button.pill.solid{background:var(--ink);color:#fff;border-color:var(--ink)}
+button.pill.solid:hover{background:var(--blue-deep)}
+.fcstage{perspective:1200px;max-width:640px;margin:0 auto}
+.fccard{position:relative;background:var(--card);border:1.5px solid var(--ink);border-radius:14px;min-height:280px;padding:26px;display:flex;flex-direction:column;justify-content:center;box-shadow:var(--shadow);cursor:pointer;user-select:none}
+.fccard .side-label{position:absolute;top:14px;left:18px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--slate)}
+.fccard .q{font-size:21px;font-weight:600;text-align:center;padding:0 12px}
+.fccard .a{display:none;font-size:16.5px;text-align:center;color:var(--ink-2)}
+.fccard .a .hint{margin-top:14px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--green)}
+.fc-hint{ text-align:center;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--slate);margin-top:12px}
+.fc-actions{display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+button.again{background:var(--red-soft);color:var(--red);border:1.5px solid var(--red);font-weight:700}
+button.got{background:var(--green-soft);color:var(--green);border:1.5px solid var(--green);font-weight:700}
+.fc-done{text-align:center;padding:40px 20px}
+.fc-done .big{font-family:'Libre Franklin',sans-serif;font-weight:800;font-size:22px;margin-bottom:6px}
+
+/* ---------- quiz / scenarios ---------- */
+.quiz-meta{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:22px}
+.qnum{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--blue-deep);margin-bottom:8px}
+.qtext{font-size:17px;font-weight:600;margin-bottom:16px;line-height:1.5}
+.opts{display:flex;flex-direction:column;gap:8px}
+button.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;background:#F8FAFD;border:1.5px solid var(--line);border-radius:8px;padding:12px 14px;font-family:'Source Serif 4',serif;font-size:15.6px;line-height:1.5;color:var(--ink);transition:border-color .15s, background .15s}
+button.opt .lett{font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:12.5px;color:var(--slate);flex:0 0 auto;padding-top:3px}
+button.opt:hover:not(:disabled){border-color:var(--blue);background:var(--blue-soft)}
+button.opt:disabled{cursor:default;opacity:.92}
+button.opt.correct{border-color:var(--green);background:var(--green-soft)}
+button.opt.correct .lett{color:var(--green)}
+button.opt.wrong{border-color:var(--red);background:var(--red-soft)}
+button.opt.wrong .lett{color:var(--red)}
+.explain{display:none;margin-top:14px;border-top:1px dashed var(--line);padding-top:12px;font-size:15.4px;color:var(--ink-2)}
+.explain.show{display:block}
+.explain b{font-family:'Libre Franklin',sans-serif}
+.explain .verdict{font-family:'Libre Franklin',sans-serif;font-weight:700;margin-bottom:4px}
+.explain .verdict.ok{color:var(--green)}.explain .verdict.no{color:var(--red)}
+.qnav{display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:10px;flex-wrap:wrap}
+.scorebar{font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:var(--slate)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+button.filt{font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;padding:6px 13px;border-radius:99px;border:1.5px solid var(--line-strong);background:var(--card);color:var(--slate)}
+button.filt.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.sc-vig{background:var(--blue-soft);border-radius:8px;padding:14px 16px;font-size:15.8px;font-style:italic;margin-bottom:16px;border-left:4px solid var(--blue)}
+
+/* ---------- essay lab ---------- */
+.peel{display:grid;grid-template-columns:64px 1fr;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card);box-shadow:var(--shadow)}
+.peel > .letter{font-family:'Libre Franklin',sans-serif;font-weight:900;font-size:26px;display:flex;align-items:center;justify-content:center;background:var(--ink);color:#fff;padding:14px 0}
+.peel > .body{padding:14px 18px;border-bottom:1px solid var(--line)}
+.peel > .row:last-child > .body{border-bottom:none}
+.peel .body h4{font-size:15.5px;margin-bottom:3px}
+.peel .body p{font-size:15px;color:var(--slate)}
+.frames{display:flex;flex-direction:column;gap:9px;margin-top:8px}
+.frame{background:#F7F9FC;border:1px dashed var(--line-strong);border-radius:8px;padding:10px 14px;font-size:15.4px}
+.frame b{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--blue-deep);display:block;margin-bottom:3px}
+.thesis-anatomy{background:var(--card);border:1.5px solid var(--ink);border-radius:10px;padding:20px 22px;box-shadow:var(--shadow)}
+.thesis-anatomy .t{font-size:17.5px;line-height:1.65;font-weight:600}
+.thesis-anatomy .t .concession{background:var(--amber-soft);border-bottom:3px solid var(--amber)}
+.thesis-anatomy .t .claim{background:var(--blue-soft);border-bottom:3px solid var(--blue)}
+.thesis-anatomy .t .pillars{background:var(--green-soft);border-bottom:3px solid var(--green)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px;font-family:'Libre Franklin',sans-serif;font-size:13px}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i{width:14px;height:14px;border-radius:3px;display:inline-block}
+.essayblock{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:20px 22px;margin-bottom:16px;box-shadow:var(--shadow)}
+.essayblock h3{font-size:17px;margin-bottom:8px}
+.essayblock h3 .tag{vertical-align:2px;margin-left:8px}
+.essayblock ul{margin:8px 0 0 20px}
+.essayblock li{margin-bottom:6px;font-size:15.4px}
+.essayblock .prompt{font-size:16.5px;font-weight:600;line-height:1.6;margin-bottom:10px}
+details.mini{border:1px solid var(--line);border-radius:8px;background:#F8FAFD;padding:0;margin-top:10px}
+details.mini summary{font-family:'Libre Franklin',sans-serif;font-size:14px;font-weight:600;padding:10px 14px;cursor:pointer;color:var(--blue-deep)}
+details.mini[open]{background:var(--card)}
+details.mini .in{padding:0 14px 12px;font-size:15px}
+
+/* ---------- checklist ---------- */
+.checklist{display:flex;flex-direction:column;gap:7px;margin-top:14px}
+.chk{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:11px 14px;cursor:pointer;transition:border-color .15s,background .15s}
+.chk:hover{border-color:var(--blue)}
+.chk input{margin-top:5px;accent-color:var(--green);width:16px;height:16px;flex:0 0 auto}
+.chk span{font-size:15.4px}
+.chk.done{background:var(--green-soft);border-color:#BFDCCB}
+.chk.done span{color:#22563A;text-decoration:line-through;text-decoration-color:#9CC3AC}
+.chkbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px}
+.reset{font-family:'IBM Plex Mono',monospace;font-size:11.5px;background:none;border:1px solid var(--line-strong);border-radius:6px;padding:6px 12px;color:var(--slate)}
+.reset:hover{color:var(--red);border-color:var(--red)}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:22px 0 10px;color:var(--slate);font-size:13.5px;text-align:center}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="masthead-in">
+    <div class="eyebrow">Faculty of Business &amp; Economics · Department of Political Science and International Relations · Autumn 2026/27</div>
+    <h1>PSIR101 <span class="thin">— Midterm Review</span></h1>
+    <div class="sub">Introduction to Global Politics. A self-testing guide for Weeks 1–5: every tab asks you to produce an answer before it shows you one. Built for fast review and non-native-English readers — plain words everywhere.</div>
+    <div class="stamprow">
+      <span class="stamp hi">90 minutes</span><span class="stamp">Total 30 marks</span><span class="stamp">Part A · 20 MCQ × 1 pt</span><span class="stamp">Part B · 1 essay · 10 pts</span><span class="stamp">No penalty for wrong MCQ answers</span>
+    </div>
+  </div>
+</header>
+
+<nav class="tabbar" aria-label="Sections">
+  <div class="tabbar-in">
+    <button class="tab active" data-panel="overview">Exam Plan</button>
+    <button class="tab" data-panel="concepts">Concepts</button>
+    <button class="tab" data-panel="lenses">Theory Lenses</button>
+    <button class="tab" data-panel="flash">Flashcards</button>
+    <button class="tab" data-panel="quiz">Practice MCQ <span class="wt">20%</span></button>
+    <button class="tab" data-panel="scen">Scenarios</button>
+    <button class="tab" data-panel="essay">Essay Lab <span class="wt">10 pts</span></button>
+    <button class="tab" data-panel="check">Do I Know This?</button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- ============ OVERVIEW ============ -->
+  <section class="panel show" id="overview">
+    <div class="kicker">Exam Plan</div>
+    <h2>Sit the exam in your head before you sit it in the room.</h2>
+    <p class="lede">The midterm has two parts: twenty quick multiple-choice questions and one essay you choose from several options. Every tab below trains a graded part of that exam — the blueprint shows which.</p>
+
+    <div class="card blueprint">
+      <div class="bp-title"><span>Midterm blueprint — Version A</span><span>90 min · 30 marks</span></div>
+      <table class="bp">
+        <tr><th>Exam section</th><th>What it asks</th><th class="marks">Marks</th><th>Train it here</th></tr>
+        <tr><td><b>Part A</b> — 20 multiple-choice questions</td><td>Single best answer out of five options. No penalty for wrong guesses, so <b>never leave a blank</b>.</td><td class="marks">20 × 1 pt</td><td><button class="go" data-goto="quiz">Practice MCQ</button> · <button class="go" data-goto="flash">Flashcards</button> · <button class="go" data-goto="concepts">Concepts</button></td></tr>
+        <tr><td><b>Part B</b> — choose ONE essay</td><td>A full argument: clear thesis, theory applied to evidence, counterargument addressed. Write in complete sentences and paragraphs.</td><td class="marks">10 pts</td><td><button class="go" data-goto="essay">Essay Lab</button> · <button class="go" data-goto="scen">Scenarios</button></td></tr>
+      </table>
+    </div>
+
+    <div class="note good" style="margin-top:16px"><b>Do the arithmetic in your head:</b> Part A alone is worth two essays. Answer every MCQ even if you must guess — a blank is the only guaranteed zero.</div>
+
+    <div class="card" style="margin-top:14px">
+      <div class="bp-title"><span>How to use this guide</span><span>≈ 3 focused sessions</span></div>
+      <div class="steps">
+        <div class="step"><div><b>Read the Concepts tab once, slowly.</b><p>Every term is written in plain English with a one-line example. Tap each to open it. Don't memorise yet — just make sure nothing confuses you.</p></div></div>
+        <div class="step"><div><b>Flashcards until the deck is clean.</b><p>Answer out loud before you flip. Cards you miss come back later in the deck automatically.</p></div></div>
+        <div class="step"><div><b>Practice MCQ — twice.</b><p>First run: read every explanation, including for options you got right. Second run: chase a clean score. The real MCQ section is 20 questions in the same style.</p></div></div>
+        <div class="step"><div><b>Scenarios: say the lens before you tap.</b><p>One-sentence situations; your job is to name which lens explains them. This is the exact skill the essay rewards.</p></div></div>
+        <div class="step"><div><b>Essay Lab: write one full practice essay by hand.</b><p>Pick the theme you understand best, plan for 5 minutes, write for 30. Use the sentence frames — they are not cheating, they are training wheels.</p></div></div>
+        <div class="step"><div><b>Finish with the checklist.</b><p>Whatever stays unchecked <i>is</i> your revision list for the last 48 hours.</p></div></div>
+      </div>
+    </div>
+
+    <div class="note warn" style="margin-top:16px"><b>Key info:</b> the exact date, time and room come from the Registrar — check your student email and the course announcement channel. <span class="mono" style="font-size:12px">[DATE — to be filled]</span> · <span class="mono" style="font-size:12px">[ROOM — to be filled]</span> · Closed book: no notes, no devices.</div>
+
+    <div class="card" style="margin-top:14px" id="progresscard">
+      <div class="bp-title"><span>Your progress</span><span>saved on this device</span></div>
+      <p id="progressline" style="font-size:15.5px;color:var(--slate)">Nothing tracked yet — start with the flashcards.</p>
+    </div>
+  </section>
+
+  <!-- ============ CONCEPTS ============ -->
+  <section class="panel" id="concepts">
+    <div class="kicker">All Testable Concepts</div>
+    <h2>Every term, in plain English.</h2>
+    <p class="lede">Tap a term to open it. Each one gives you the definition in ordinary words plus a one-line example. The real test: can you explain it without looking? <b>The practice questions draw on exactly these terms.</b></p>
+    <div id="conceptslist"></div>
+  </section>
+
+  <!-- ============ LENSES ============ -->
+  <section class="panel" id="lenses">
+    <div class="kicker">The Six Lenses · Comparative Matrix</div>
+    <h2>One question, six answers.</h2>
+    <p class="lede">Most essay marks come from applying the right lens to the right case. Learn each lens as a <i>claim about the world</i>, then see the same lenses applied to the four big course topics. If a comparison row confuses you, find the term in the Concepts tab.</p>
+    <div class="matrixwrap"><table class="matrix" id="matrix"></table></div>
+    <div class="apply" id="applylist"></div>
+  </section>
+
+  <!-- ============ FLASHCARDS ============ -->
+  <section class="panel" id="flash">
+    <div class="kicker">Active Recall</div>
+    <h2>Flashcards.</h2>
+    <p class="lede">Say the answer out loud <i>before</i> you flip the card. Tap the card to flip. Then be honest: "Again" sends the card to the back of the deck so it returns before you finish — that is how you learn it, not how you lose points.</p>
+    <div class="fc-bar">
+      <span class="fc-count" id="fccount">Card 1 of …</span>
+      <div class="fc-progress"><i id="fcbar" style="width:0%"></i></div>
+      <button class="pill" id="fcrestart">Restart deck</button>
+    </div>
+    <div class="fcstage" id="fcstage"></div>
+  </section>
+
+  <!-- ============ MCQ ============ -->
+  <section class="panel" id="quiz">
+    <div class="kicker">Part A Training</div>
+    <h2>Practice multiple choice.</h2>
+    <p class="lede">Same format as the exam: five options, one best answer, no penalty for guessing. These questions are written for this guide — they test the same concepts in the same way as the exam, but they are not the exam questions. Tap an option to answer.</p>
+    <div class="filters" id="qfilters"></div>
+    <div id="quizstage"></div>
+  </section>
+
+  <!-- ============ SCENARIOS ============ -->
+  <section class="panel" id="scen">
+    <div class="kicker">Applied Analysis</div>
+    <h2>One situation — name the lens.</h2>
+    <p class="lede">Each card is a small real-world-style situation. Decide <i>which theoretical lens explains it</i>, and <i>why</i>, before you tap. Write your reasoning in your head in one full sentence — that sentence is worth essay marks later.</p>
+    <div id="scenstage"></div>
+  </section>
+
+  <!-- ============ ESSAY LAB ============ -->
+  <section class="panel" id="essay">
+    <div class="kicker">Part B Training · 10 points</div>
+    <h2>Essay Lab.</h2>
+    <p class="lede">One essay, chosen from the paper's options, is a third of your grade — and it is the most trainable third. Work through the blocks in order: structure first, then theory, then the four exam themes.</p>
+
+    <div class="essayblock">
+      <h3>1 · What the essay actually grades</h3>
+      <p style="font-size:15.5px">Ten points for: a <b>clear thesis</b> stated in the introduction; body paragraphs that give a <b>point → evidence → explanation</b>; at least one <b>counterargument</b> handled honestly; and a conclusion that says why it matters. You do not need beautiful English — you need a visible structure. A grader should find your thesis in under ten seconds.</p>
+      <div class="note good">Time plan for the 90 minutes: <b>Part A ≈ 35 min</b> (about 1.5 minutes per question — answer everything, flag doubts, don't stall) · <b>Part B ≈ 50 min</b>: 5 to plan on scratch paper, 35 to write, 5 to re-read the thesis and conclusion, 5 spare.</div>
+    </div>
+
+    <div class="essayblock">
+      <h3>2 · The PEEL paragraph — one paragraph = one argument</h3>
+      <div class="peel">
+        <div class="row" style="display:contents"><div class="letter">P</div><div class="body"><h4>Point</h4><p>State the paragraph's argument in one sentence. If you can't write this sentence, the paragraph has no job.</p></div></div>
+        <div class="row" style="display:contents"><div class="letter">E</div><div class="body"><h4>Evidence</h4><p>A fact from the course: a theory, a date, a resolution number, a score. Real, specific, short.</p></div></div>
+        <div class="row" style="display:contents"><div class="letter">E</div><div class="body"><h4>Explanation</h4><p>The longest part. Why does that evidence support the point? This is where analysis lives.</p></div></div>
+        <div class="row" style="display:contents"><div class="letter">L</div><div class="body"><h4>Link</h4><p>Connect back to your thesis — or open the door to the next paragraph. One sentence.</p></div></div>
+      </div>
+      <details class="mini"><summary>See a worked PEEL paragraph (TRNC case)</summary><div class="in">
+        <p><b>P — Point:</b> Dependence on a patron does not automatically erase domestic political autonomy.</p>
+        <p><b>E — Evidence:</b> Freedom House (2024) rates the TRNC "Free" at 76/100, while its patron Turkey is rated "Not Free" at 33/100 — and Turkish Cypriot unions such as KTÖS and KTOEÖS have mobilised against austerity measures.</p>
+        <p><b>E — Explanation:</b> If the TRNC were simply a puppet state, we would expect its domestic politics to mirror the patron's. The gap in the scores shows the opposite: courts rooted in the British common-law tradition and organised unions raise the cost of interference, so Ankara bargains rather than commands.</p>
+        <p><b>L — Link:</b> This is why the "puppet state" label describes the TRNC's diplomatic position, not its domestic politics — the point this essay defends.</p>
+      </div></details>
+    </div>
+
+    <div class="essayblock">
+      <h3>3 · Anatomy of a thesis statement</h3>
+      <div class="thesis-anatomy">
+        <p class="t"><span class="concession">Although the TRNC experiences severe structural dependence on Turkey,</span> <span class="claim">it is not merely a puppet state</span> <span class="pillars">because resilient domestic legal frameworks, trade unions, and EU citizenship pathways preserve its political autonomy.</span></p>
+        <div class="legend">
+          <span><i style="background:var(--amber)"></i>Concession — the strongest point of the other side</span>
+          <span><i style="background:var(--blue)"></i>Your claim — where you stand</span>
+          <span><i style="background:var(--green)"></i>Pillars — the exact evidence you will use</span>
+        </div>
+      </div>
+      <p style="margin-top:12px;font-size:15.4px;color:var(--slate)">Notice the shape: <i>although X, Y because A, B, C.</i> The "although" proves you saw the other side (that alone signals nuance); the "because" promises the reader your three body paragraphs in order. Build your thesis with the frames below.</p>
+    </div>
+
+    <div class="essayblock">
+      <h3>4 · Sentence frames — borrow the skeleton, fill in your ideas</h3>
+      <p style="font-size:15.3px;color:var(--slate)">These are training wheels for exam English. Use them exactly as they are; only the words in brackets change.</p>
+      <div class="frames">
+        <div class="frame"><b>Defining a key term (introduction)</b>A [concept] refers to [plain-English definition]. In this essay, [concept] is understood as [your precise version].</div>
+        <div class="frame"><b>Thesis statement</b>Although [strongest argument of the other side], [your claim] because [evidence 1], [evidence 2], and [evidence 3].</div>
+        <div class="frame"><b>PEEL — point sentence</b>The first reason [your claim] is that [one-sentence argument].</div>
+        <div class="frame"><b>PEEL — evidence sentence</b>For example, [specific fact, date, score, or resolution from the course], which shows that [what the fact demonstrates].</div>
+        <div class="frame"><b>PEEL — explanation sentence</b>This matters because, from a [realist / liberal / constructivist] perspective, [why the evidence supports the point].</div>
+        <div class="frame"><b>Counterargument — concede, then answer</b>Admittedly, [the other side's best point]. However, this does not undermine [your claim], because [your answer].</div>
+        <div class="frame"><b>Conclusion — the "so what?"</b>Ultimately, the case of [topic] shows that [your claim restated in new words] — a lesson that reaches beyond [the case] to [wider issue in world politics].</div>
+      </div>
+    </div>
+
+    <div class="essayblock">
+      <h3>5 · The four exam themes — prepare all four, choose one in the room</h3>
+      <p style="font-size:15.3px;color:var(--slate)">The paper offers essay options on the themes below. The wording in the exam will differ — what cannot change is the theory toolkit and the evidence each theme demands. For each theme: know your thesis, three evidence pieces, and one counterargument.</p>
+      <div id="essaythemes"></div>
+    </div>
+
+    <div class="essayblock">
+      <h3>6 · Precision vocabulary — small words, big marks</h3>
+      <p style="font-size:15.4px">Using these correctly signals political-science writing. Misusing them signals memorisation. Each carries a precise meaning — check yourself against the Concepts tab if unsure: <span class="mono" style="font-size:13px">anarchy · sovereignty · epiphenomenal · absolute vs. relative gains · asymmetric dependence · strategic autonomy · de facto · de jure · principal–agent drift · collective security · polarity · veto · recognition · legitimacy</span>.</p>
+    </div>
+  </section>
+
+  <!-- ============ CHECKLIST ============ -->
+  <section class="panel" id="check">
+    <div class="kicker">Metacognition</div>
+    <h2>Do I know this?</h2>
+    <p class="lede">Tick an item only if you can explain it in your own words, out loud, without looking. Whatever remains unchecked at the end is your final revision list. Progress is saved on this device.</p>
+    <div class="checklist" id="checklist"></div>
+    <div class="chkbar">
+      <span class="scorebar" id="chkcount"></span>
+      <button class="reset" id="chkreset">Reset checklist</button>
+    </div>
+  </section>
+
+  <footer>PSIR101 · Introduction to Global Politics · Midterm review guide · Weeks 1–5. Practice questions are written for revision and are not the exam questions. Freedom House figures, dates and resolution numbers as cited in the course.</footer>
+
+</main>
+
+<script>
+// ================= DATA =================
+const CONCEPTS=[
+// ---- Week 1-2 ----
+{w:"W1–2",t:"International Relations (IR)",d:"The study of politics between sovereign states: diplomacy, security, war and alliances. The traditional, state-centric core of the discipline.",e:"Two foreign ministries negotiating a trade agreement are doing classic IR."},
+{w:"W1–2",t:"World Politics",d:"A wider frame: everything IR studies PLUS actors that are not states — corporations, NGOs, social movements, financial systems, transnational networks. Scholars prefer the term because states are no longer the only important players.",e:"A social media movement or a central bank can move world politics without a single shot being fired."},
+{w:"W1–2",t:"Anarchy (realist use)",d:"NOT chaos. It means there is no world government or police above sovereign states. Each state must ultimately protect itself.",e:"When a street fight breaks out, police come. When a state is attacked, there is no 911 above it — that is anarchy."},
+{w:"W1–2",t:"Realism",d:"States live in anarchy, fear each other, and rely on self-help. Power and survival come first; cooperation is fragile because nobody can enforce promises.",e:"A small state buys weapons from its rival's enemy — not because it loves war, but because it cannot trust anyone else to protect it."},
+{w:"W1–2",t:"Liberalism",d:"Cooperation is possible and profitable. International institutions (UN, WTO) reduce fear by sharing information and making promises credible, so states can gain together.",e:"Countries keep trade agreements even with rivals, because breaking them would cost more than keeping them."},
+{w:"W1–2",t:"Constructivism",d:"Politics runs on shared ideas, norms and identities — not just material power. 'Anarchy is what states make of it': the same anarchic world feels hostile or friendly depending on what states believe about each other.",e:"The US fears North Korean missiles but not British ones — same technology, different identities."},
+{w:"W1–2",t:"Marxism",d:"World politics reflects class struggle. The rich 'core' of the world economy exploits the 'periphery'; global capitalism — not states — is the deep structure.",e:"Raw materials leave the Global South cheap and return as expensive manufactured goods."},
+{w:"W1–2",t:"Post-colonialism",d:"Mainstream IR theories carry hidden Western assumptions. The 'universal' rules of world politics were written by the West and keep hierarchies in place.",e:"Why is 'development' always measured by how much the South resembles the West?"},
+{w:"W1–2",t:"Feminism",d:"World politics is built on gendered hierarchies: who fights, who cares, whose insecurity counts. 'Security for whom?' is the feminist question.",e:"Wartime rape as a weapon; women excluded from peace negotiation tables."},
+{w:"W1–2",t:"Partial Unipolarity (Brooks & Wohlforth)",d:"The US remains exceptionally far ahead — technology, finance, global military reach — even though its lead has narrowed. Not old unipolarity, not yet multipolarity.",e:"Rivals' economies grow, but the dollar, US alliances and US bases still structure the system."},
+{w:"W1–2",t:"The Global South as a Swing Force",d:"Roughly 125 states holding most of the world's population refuse automatic alignment with any bloc. They practice strategic autonomy — choosing issue by issue — and their votes and resources are courted by everyone.",e:"A state buys Russian oil, joins Western exercises, and abstains on UN votes — all in the same month."},
+{w:"W1–2",t:"Globalization",d:"The widening, deepening and acceleration of worldwide interconnectedness — of goods, money, people, ideas and information.",e:"A phone designed in one country, assembled in another, sold in a third, financed in a fourth."},
+{w:"W1–2",t:"Hyper-globalists",d:"Globalization is creating a borderless world; economic forces now outrank nation-states, which are becoming obsolete.",e:"'States cannot control capital flows, so they no longer rule.'"},
+{w:"W1–2",t:"Sceptics",d:"Globalization is exaggerated. Today's interdependence is not unprecedented; national governments and regional blocs still hold regulatory power; geopolitics and capitalism remain the real forces.",e:"Trade as a share of the world economy was also high before World War I."},
+{w:"W1–2",t:"Transformationalists",d:"Globalization is real but uneven: it reorganizes power, politics and social life without erasing the state. Its effects differ by place and social group.",e:"A port city's export sector booms while inland farming regions lose their jobs."},
+{w:"W1–2",t:"The Transactional Trap",d:"A foreign-policy logic that treats relations as short-term deals instead of long-term commitments. It weakens institutions and hurts smaller states most.",e:"A superpower signs an alliance, then re-negotiates or quits when the deal stops paying off — partners stop trusting any promise."},
+// ---- Week 3 ----
+{w:"W3",t:"Anatomy of an International Organization",d:"Three parts: (1) created by a treaty or charter, (2) a common mandate — a shared purpose members accept, (3) a permanent secretariat — staff and headquarters that keep working between meetings. That third part makes IOs real actors, not just meeting venues.",e:"The UN has a Charter, a purpose, and a Secretary-General with staff in New York — it exists even when no one is meeting."},
+{w:"W3",t:"Neoliberal Institutionalism",d:"IOs matter because they lower transaction costs, provide information, and expose defection. States join to secure absolute gains — more for themselves, regardless of others' share.",e:"Reporting rules in a trade body make cheating visible, so promises become credible."},
+{w:"W3",t:"Epiphenomenal",d:"A neorealist claim: IOs have no independent effect — they are tools great powers use to lock in their advantages. Where power points, the IO follows.",e:"The UN Security Council acts when the P5 agree and freezes when they do not."},
+{w:"W3",t:"Constructivist view of IOs",d:"IOs are autonomous bureaucracies: they set agendas, classify problems, and create norms. But they can drift from their creators' wishes — principal–agent drift.",e:"A development bank starts requiring environmental audits no member ever asked for."},
+{w:"W3",t:"Principal–agent drift",d:"The people who created an organization (principals) lose control of the staff who run it (agents). The bureaucracy develops its own goals.",e:"An agency keeps growing and lobbying for itself after its founding mission changes."},
+{w:"W3",t:"Marxist / Gramscian view of IOs",d:"IOs reproduce global capitalism: they insulate investor rights, spread market rules, and engineer the consent of developing nations — making the system look natural and fair.",e:"Structural adjustment programs that open Southern markets as a condition of loans."},
+{w:"W3",t:"From 'Might Makes Right' to the Charter Era",d:"Before the 20th century's rules: conquest was legal, war was a normal tool, gunboat diplomacy worked. After 1945: war outlawed, conquest prohibited, and violators face economic outcasting instead of plunder.",e:"In 1932 a state could keep land it conquered; in 2022 the aggressor is sanctioned, expelled from bodies, and its trade cut."},
+{w:"W3",t:"Economic outcasting",d:"Punishing a rule-breaker by cutting it out of trade, finance and institutions — rather than by military force. The Charter era's characteristic weapon.",e:"Coordinated sanctions that freeze a country's reserves and block its banks."},
+{w:"W3",t:"Transaction costs",d:"The 'price' of making a deal: finding partners, negotiating, verifying that everyone keeps promises. IOs exist largely to lower this price.",e:"Without a shared court, every trade dispute means months of guesswork and distrust."},
+// ---- Week 4 ----
+{w:"W4",t:"The United Nations",d:"Founded 24 October 1945. An 'uneasy hybrid': great-power consensus at the top, universal sovereign equality below. It is indispensable because it is the only universal stage for legitimacy.",e:"Almost every state on earth is a member — the one place all can speak."},
+{w:"W4",t:"Great-Power Consensus vs. Universalism",d:"The UN's founding tension. Realpolitik: the P5 must agree (veto) or the organization breaks — it nearly did over the League of Nations. Universalism: one state, one vote in the General Assembly.",e:"The same building hosts a veto in one chamber and equal votes in another."},
+{w:"W4",t:"General Assembly (GA)",d:"All member states, one vote each. Deliberative; its resolutions are recommendations — non-binding — EXCEPT decisions on the budget.",e:"A resolution passes 140–5: morally loud, legally soft."},
+{w:"W4",t:"Security Council (UNSC)",d:"15 members: 5 permanent (US, UK, France, Russia, China) + 10 elected for 2-year terms. Primary responsibility for peace and security; its resolutions are binding. Any P5 veto kills a resolution.",e:"A draft resolution on a conflict dies because one permanent member votes no."},
+{w:"W4",t:"Veto",d:"A single negative vote by any permanent member blocks a Security Council decision — no matter how many others support it. It encodes great-power consensus.",e:"Several vetoes cast over the same war show P5 disagreement, not UN absence."},
+{w:"W4",t:"ECOSOC",d:"Economic and Social Council — coordinates UN work on economic, social and environmental matters.",e:"Setting global development goals and coordinating agencies."},
+{w:"W4",t:"International Court of Justice (ICJ)",d:"The UN's judicial organ, located in The Hague. Settles disputes between states and gives advisory opinions.",e:"Two states argue over a maritime border; the Court decides."},
+{w:"W4",t:"Secretariat & Secretary-General",d:"The UN's bureaucracy and its head — day-to-day operations. António Guterres is Secretary-General. Article 99 lets the SG bring any threat to peace to the Security Council's attention.",e:"The SG warns the Council about a brewing conflict no member wants to put on the agenda."},
+{w:"W4",t:"Trusteeship Council",d:"The sixth principal organ; supervised trust territories moving to self-government. Inactive since 1994, when the last trust territory (Palau) became independent.",e:"A organ that finished its job — kept on the books."},
+{w:"W4",t:"Collective security",d:"The idea that all states agree to treat aggression against any one member as aggression against all — peace defended by the many, not by self-help alone.",e:"The Council authorizing a collective response to an invader."},
+// ---- Week 5 ----
+{w:"W5",t:"De facto state",d:"An entity that exercises effective internal control over territory and population — a government, laws, borders — but lacks widespread international recognition. Examples: TRNC, Abkhazia, Transnistria.",e:"It works like a state on the ground but cannot join the UN or open most embassies."},
+{w:"W5",t:"Recognition vs. existence",d:"Being real and being legal are different. A de facto state exists in fact (de facto) but is invisible in law (de jure). Without UN membership: diplomatic isolation, dependence on a patron.",e:"Passports the world does not accept; flights that must stop in one country."},
+{w:"W5",t:"Patron state",d:"The outside power a de facto state depends on for survival — money, security and diplomatic backing. For the TRNC that patron is Turkey.",e:"Subsidies arrive from Ankara; defense and representation run through Ankara."},
+{w:"W5",t:"The Patron–Client Paradox",d:"The TRNC depends overwhelmingly on Turkey — yet its domestic politics is more democratic than its patron's. Freedom House 2024: TRNC 'Free' 76/100; Turkey 'Not Free' 33/100. Dependence did not produce a copy of the patron.",e:"A client that out-scores its sponsor on political rights and civil liberties."},
+{w:"W5",t:"Key dates in the TRNC case",d:"1960: power-sharing republic breaks down. 1974: Greek-backed coup; Turkish military intervention; island divides. 1983: TRNC declares independence. UN Security Council Resolutions 541 (1983) and 550 (1984) declare the declaration legally invalid and ask states not to recognize it. Only Turkey recognizes the TRNC.",e:"Dates are cheap marks — five numbers tell the whole story."},
+{w:"W5",t:"Mechanism 1 — British colonial legal heritage",d:"The courts kept common-law roots and an independent judicial elite, protected from political purges. Judges can rule against the patron's preferences.",e:"The Constitutional Court blocks a religious-education takeover — and survives."},
+{w:"W5",t:"Mechanism 2 — Public-sector unions",d:"Strong labour mobilization (KTÖS teachers, KTOEÖS education workers) resists austerity and religious/ideological impositions from the patron.",e:"A union strike forces the government to withdraw a patron-backed curriculum change."},
+{w:"W5",t:"Mechanism 3 — The Republic of Cyprus as a democratic yardstick",d:"An EU member state sits next door. Heavy-handed authoritarian crackdowns in the north would push Turkish Cypriots emotionally and practically toward the South — a strategic dilemma Ankara must respect.",e:"Every crackdown risks reminding people that EU citizenship is a short drive away."},
+{w:"W5",t:"Mechanism 4 — The EU passport 'loophole'",d:"Native Turkish Cypriots qualify for Republic of Cyprus (EU) passports — about 97,000 issued by 2021. An exit option for travel, work and study that bypasses the isolation.",e:"A student from the north studies in an EU university on an RoC passport."},
+{w:"W5",t:"Negotiated bargaining",d:"The session's framework for patron–client relations: dependence buys the patron real leverage on core issues (the Cyprus Problem, the 2020 election intervention), but organised local resistance raises the cost of interference on everyday issues — so Ankara retreats when pushback is strong (the 2021 religious-education ruling).",e:"Intervene openly in a presidential election, then accept a court ruling on Quran courses — leverage where it counts, restraint where resistance is organised."},
+{w:"W5",t:"Globalization at the margins",d:"Higher education is the TRNC's economic engine: tens of thousands of students from the Global South bring foreign currency in place of conventional trade. But many students work low-wage, informal jobs under legal ambiguity — global flows reach even unrecognized states, through precarious channels.",e:"A non-recognized island plugged into global education markets, and into informal labour markets."}
+];
+
+const FLASH=[
+{q:"International Relations vs. World Politics — what is the difference?",a:"IR = state-centric: sovereign states, diplomacy, security, war, alliances. World politics = IR + non-state actors: corporations, NGOs, social movements, financial systems, transnational networks."},
+{q:"What does 'anarchy' mean in Realist theory?",a:"The absence of a world government or central authority above sovereign states — not chaos. States therefore rely on self-help."},
+{q:"Realism in one sentence?",a:"In anarchy, states fear each other, rely on self-help, and prioritize power and survival; cooperation is fragile."},
+{q:"Liberalism in one sentence?",a:"Cooperation produces mutual (absolute) gains; international institutions like the UN and WTO reduce conflict by lowering fear and making promises credible."},
+{q:"'Anarchy is what states make of it' — who said it, and what does it mean?",a:"Wendt / Constructivism. Anarchy has no fixed meaning: shared ideas, norms and identities decide whether states see each other as friends or enemies."},
+{q:"Name the three 'critical voices' and their one-line claims.",a:"Marxism — class struggle, core-periphery exploitation. Post-colonialism — Eurocentric hierarchies, Western-dominated universal rules. Feminism — gendered hierarchies in security, labour and war."},
+{q:"What is 'partial unipolarity' (Brooks & Wohlforth)?",a:"The US still holds an exceptional concentration of capabilities — technology, finance, global military reach — though its lead has narrowed. Neither classic unipolarity nor multipolarity."},
+{q:"Why is the Global South called a 'swing force'?",a:"~125 states with demographic majorities avoid automatic alignment, pursue strategic autonomy, and leverage their resources and votes between blocs."},
+{q:"The three globalization perspectives and their claims?",a:"Hyper-globalists — borderless world, economics trumps states. Sceptics — exaggerated; states and regional blocs still rule. Transformationalists — real but uneven; transforms without erasing the state."},
+{q:"What is the 'transactional trap'?",a:"Treating foreign relations as discrete short-term deals instead of long-term commitments — weakening institutions and hurting smaller states."},
+{q:"Three anatomical parts of an international organization?",a:"Treaty/charter · common mandate · permanent secretariat. The secretariat makes it an autonomous actor, not just a meeting forum."},
+{q:"Neoliberal institutionalism: why do IOs matter?",a:"They lower transaction costs, provide information, and expose defection — enabling absolute gains for cooperating states."},
+{q:"What does 'epiphenomenal' mean?",a:"A neorealist claim that IOs are only shadows of underlying power: tools great powers use to lock in relative advantages."},
+{q:"What is principal–agent drift?",a:"An IO's bureaucracy develops its own agenda and drifts from what the member states (principals) instructed — a constructivist concern."},
+{q:"The Marxist/Gramscian reading of IOs?",a:"IOs reproduce global capitalism: insulating investor rights and engineering the consent of developing nations."},
+{q:"What changed from 'might makes right' to the Charter era?",a:"War outlawed, conquest prohibited, and economic outcasting replacing military plunder as the enforcement tool."},
+{q:"When was the UN founded, and what is its foundational tension?",a:"24 October 1945. Great-power consensus (P5 veto, realpolitik) balanced against universalism (sovereign equality, one-state-one-vote)."},
+{q:"Security Council: composition and powers?",a:"15 members — 5 permanent + 10 elected (2-year terms). Primary responsibility for peace and security; passes binding resolutions; P5 hold the veto."},
+{q:"General Assembly: membership and powers?",a:"Universal membership, one state one vote, deliberative; resolutions are non-binding recommendations — except on the budget."},
+{q:"Where is the ICJ and what does it do?",a:"The Hague. The UN's judicial organ: settles disputes between states and issues advisory opinions."},
+{q:"What is Article 99?",a:"It empowers the Secretary-General to bring any threat to international peace and security to the Security Council's attention."},
+{q:"Which UN organ has been inactive since 1994?",a:"The Trusteeship Council — after the last trust territory (Palau) gained independence."},
+{q:"What is a de facto state? Two examples?",a:"Effective internal control over territory and population without widespread recognition — e.g. the TRNC, Abkhazia, Transnistria."},
+{q:"What did UNSC Resolutions 541 and 550 do?",a:"Declared the TRNC's 1983 declaration of independence legally invalid and called on states not to recognize it. Only Turkey recognizes the TRNC."},
+{q:"State the Patron–Client Paradox with the numbers.",a:"The TRNC depends overwhelmingly on Turkey, yet Freedom House 2024 rates the TRNC 'Free' at 76/100 and Turkey 'Not Free' at 33/100 — the client is more democratic than the patron."},
+{q:"Name the four mechanisms of TRNC domestic autonomy.",a:"(1) British colonial legal heritage — independent common-law judiciary. (2) Strong public-sector unions (KTÖS, KTOEÖS). (3) The RoC next door as a democratic yardstick. (4) The EU passport loophole — ~97,000 RoC passports by 2021."},
+{q:"What is 'negotiated bargaining' in the TRNC case?",a:"Ankara has real leverage on core issues (2020 election intervention) but retreats where organised local resistance raises costs (2021 religious-education ruling) — dependence does not equal total control."},
+{q:"What is 'globalization at the margins'?",a:"Universities as the TRNC's economic engine — foreign currency instead of trade — but students often work in informal, precarized labour markets."},
+{q:"What does PEEL stand for?",a:"Point · Evidence · Explanation · Link — the structure of every body paragraph."},
+{q:"What are the three parts of a strong thesis statement?",a:"Concession (the other side's best point) · your claim · the because-pillars (the exact evidence your body paragraphs will use)."}
+];
+
+const MATRIX={
+cols:["Realism","Liberalism","Constructivism","Marxism / Gramscian","Post-colonialism","Feminism"],
+rows:[
+["What drives politics?","Power, survival, fear under anarchy","Interests, cooperation, institutions","Ideas, norms, identities","Class struggle; global capitalism","Colonial hierarchies; Western dominance","Gendered hierarchies in security, labour, war"],
+["Main actors","Sovereign states (self-help)","States + institutions + NGOs","States + norm entrepreneurs","Classes; core and periphery","West vs. Global South","Everyday and gendered actors"],
+["View of IOs & the UN","Epiphenomenal — tools of great powers (P5 veto)","Lower transaction costs; enable absolute gains","Autonomous bureaucracies that create norms; principal–agent drift","Reproduce global capitalism; engineer consent","Export Western rules as 'universal'","Expose whose security counts — and whose does not"],
+["Signature vocabulary","Anarchy, self-help, relative gains, balance of power","Absolute gains, interdependence, regimes","Norms, identity, social construction","Core–periphery, hegemony, consent","Eurocentrism, hierarchy, coloniality","Gendered division, 'security for whom?'"],
+["Typical question it asks","Who has power, and who can be trusted?","How can cooperation pay?","Where did these meanings come from?","Who profits, and who pays?","Whose rules are these?","Who is unprotected, and why?"]
+]};
+
+const APPLY=[
+{topic:"The UN Security Council's paralysis",rows:[["Realism","The veto is not a malfunction — it encodes great-power consensus. The Council moves only when P5 interests align."],["Liberal institutionalism","The Council still supplies rules, legitimacy and a forum; even paralyzed, it makes unilateral action costlier."],["Constructivism","Vetoed resolutions change meanings: they name the aggressor and construct legitimacy, even when nothing is enforced."]]},
+{topic:"The globalization debate",rows:[["Hyper-globalism","A borderless economy is ending state power."],["Scepticism","Interdependence is not unprecedented; states and geopolitics still steer."],["Transformationalism","Real, uneven change — power is reorganizing, not disappearing."],["Marxism","Globalization is capitalist expansion: core profits, periphery supplies."]]},
+{topic:"International organizations (Week 3)",rows:[["Neoliberal institutionalism","IOs pay because they cut transaction costs and share information."],["Neorealism","Watch who the IO serves: where the P5 point, it follows."],["Constructivism","Bureaucracies set agendas and make new norms — sometimes drifting from their creators."],["Marxism/Gramscianism","IOs lock in investor rights and win the South's consent for market rules."]]},
+{topic:"The TRNC (Week 5)",rows:[["Patron–client model","Turkey supplies money, security and diplomacy; the TRNC supplies dependence — asymmetric but structured."],["Critique of the 'puppet state' label","Domestic agency approaches: courts, unions, the RoC yardstick and EU passports preserve autonomy the label ignores."],["Constructivist angle","Recognition is a social fact: the TRNC 'exists' for its people and Turkey, and does not exist for the UN — same territory, different shared ideas."]]}
+];
+
+// ================= MCQ BANK =================
+const QUESTIONS=[
+{w:"W1–2",q:"A student says the course should really be called 'world politics' rather than 'international politics'. What is the strongest reason for the change?",opts:["'International' suggests war; 'world' sounds more peaceful and is preferred by the UN itself.","Because diplomatic relations between states have become rare in the twenty-first century.","Because the field now studies non-state actors — NGOs, corporations, social movements, financial networks — alongside states.","Because only domestic politics matters for explaining global outcomes today.","Because international organizations replaced national governments as the main actors."],ans:2,why:"The renaming signals scope, not fashion: world politics keeps the state-centric agenda of IR but adds non-state actors and transnational networks. C describes a real overlap but the classic answer is the state/non-state contrast."},
+{w:"W1–2",q:"Which statement best states the Realist position?",opts:["Shared democratic values make war between democracies obsolete.","Fear and uncertainty under anarchy push states toward self-help and the accumulation of power.","Global capitalism determines which states rise and which states collapse.","State identities can be transformed so completely that rivalry itself disappears.","International law has largely replaced military force as the way states settle disputes."],ans:1,why:"Realism: anarchy → distrust → self-help → power as survival. B (norms/identity) is Constructivist, C is Marxist, A is a liberal-democratic-peace claim, D is Constructivist again."},
+{w:"W1–2",q:"'Anarchy is what states make of it.' This line belongs to which lens, and what does it claim?",opts:["Realism — anarchy forces all states to behave alike.","Constructivism — the meaning of anarchy depends on shared ideas, norms and identities.","Liberalism — anarchy disappears once institutions are strong enough.","Marxism — anarchy is a story elites tell to hide exploitation.","Scepticism — anarchy never existed; empires always ruled."],ans:1,why:"Wendt's constructivist claim: structure is socially constructed. The same anarchy is 'enemy' for two rivals, 'friend' for two allies."},
+{w:"W1–2",q:"According to Brooks and Wohlforth, the contemporary system is best described as:",opts:["Classic unipolarity: no state can balance against the US in any dimension.","Multipolarity: several poles — the US, China, the EU, Russia, India — are near equals.","Partial unipolarity: the US retains an exceptional concentration of material capabilities, technology, finance and global military reach, though its lead has narrowed.","Bipolarity: a new Cold War between two blocs.","Polarity no longer matters because non-state actors now dominate."],ans:2,why:"'Partial' does the work: the lead narrowed but remains exceptional in breadth — no rival combines all four dimensions. Reject flat 'multipolar' (ignores measured gaps) and flat 'unipolar' (ignores the narrowing)."},
+{w:"W1–2",q:"Why is the Global South described as a 'swing force' in contemporary world politics?",opts:["Because these states swing between war and peace unpredictably.","Because roughly 125 states, holding demographic majorities, avoid automatic alignment and can move their votes and resources between blocs.","Because they vote as a single bloc under one leader in the General Assembly.","Because their economies are too small to matter in either bloc's calculations.","Because they have all joined the same regional economic union."],ans:1,why:"Strategic autonomy, not neutrality: the point is leveraged choice, issue by issue — courted by all sides, owned by none."},
+{w:"W1–2",q:"A government signs a ten-year alliance, then demands renewed loyalty pledges every few months and threatens to quit whenever a partner disagrees. This policy style illustrates:",opts:["Collective security.","Principal–agent drift.","The transactional trap.","Economic outcasting.","Partial unipolarity."],ans:2,why:"Discrete short-term deals instead of long-term commitments — institutions weaken and smaller partners bear the risk. D is a Charter-era enforcement tool; E is a structure, not a policy style."},
+{w:"W1–2",q:"Which pairing of globalization perspective and claim is CORRECT?",opts:["Sceptics — a borderless world economy is ending the nation-state.","Hyper-globalists — nothing has really changed since the nineteenth century.","Transformationalists — globalization reorganizes power and societies unevenly, without erasing the state.","Hyper-globalists — states are gaining regulatory power back from markets.","Sceptics — globalization is transforming every society in identical ways."],ans:2,why:"Match claim to school: transformationalists = real, complex, uneven, state persists. A and D belong to hyper-globalists (and D inverts it), B and E belong to sceptics (and E contradicts their point)."},
+{w:"W1–2",q:"A Marxist analysis of a global smartphone chain would most likely emphasize:",opts:["How institutions lower transaction costs between the firms involved.","How identities and norms make consumers desire the product.","How the design and branding 'core' captures most value while assembly 'periphery' workers earn least.","How the balance of power between the two assembly states caused the arrangement.","How gender shapes consumer identity."],ans:2,why:"Core–periphery exploitation within a single commodity chain. A is neoliberal institutionalist, B constructivist, D realist, E feminist — all plausible-sounding but answering different questions."},
+{w:"W3",q:"Which set correctly lists the three anatomical features of an international organization?",opts:["An army, a currency, and a flag.","A treaty or charter, a common mandate, and a permanent secretariat.","A parliament, a court, and a police force.","Universal membership, a veto, and a budget.","A headquarters in New York, a blue flag, and binding resolutions."],ans:1,why:"Treaty (legal birth) + mandate (shared purpose) + secretariat (permanent staff). The secretariat is what makes an IO an autonomous actor rather than a meeting forum. E describes the UN specifically — and one item is wrong even for it."},
+{w:"W3",q:"A neorealist reads a growing regional organization. What does she most likely conclude?",opts:["The organization is gradually becoming a world government.","The organization creates new norms that reshape members' identities.","The organization is epiphenomenal — a tool through which powerful members lock in their advantages.","The organization proves that absolute gains drive all cooperation.","The organization will soon replace national courts."],ans:2,why:"'Epiphenomenal': no independent effect — the IO mirrors underlying power. C is the constructivist reading, D the neoliberal institutionalist one."},
+{w:"W3",q:"Neoliberal institutionalists explain the value of institutions mainly through:",opts:["Lower transaction costs, better information, and exposure of defection — enabling absolute gains.","The veto rights they grant to powerful members.","The norms and identities they construct over generations.","Their role in reproducing global capitalist relations.","Their power to abolish anarchy."],ans:0,why:"Cooperation pays because institutions make promises credible and cheating visible. B is realist, C constructivist, D Marxist. E overstates: no institution abolishes anarchy."},
+{w:"W3",q:"An agency founded to manage fisheries starts campaigning for global climate policy that no member government asked it to pursue. This illustrates:",opts:["Economic outcasting.","Principal–agent drift.","The transactional trap.","Collective security.","Epiphenomenalism."],ans:1,why:"The agent (bureaucracy) drifted from the principals' mandate. Constructivists read this as autonomy; principals read it as a control problem."},
+{w:"W3",q:"What changed in the shift from the pre-1928 world to the post-1945 Charter era?",opts:["War was legalized, and conquest became a normal policy tool.","Great powers lost the right to vote in international bodies.","War was outlawed and conquest prohibited, with economic outcasting replacing military plunder as enforcement.","International organizations were abolished and replaced by treaties.","The veto was invented to protect small states."],ans:2,why:"The reversal is the point: 'might makes right' → Charter rules. Wrong options invert or misdate the story; the veto (1945) protects great powers, not small states."},
+{w:"W4",q:"Which statement about the General Assembly is accurate?",opts:["Its resolutions bind all member states, like Security Council resolutions.","It has 15 members elected for two-year terms.","Membership is universal and votes are equal, but resolutions are recommendations — non-binding, except on the budget.","Only recognized states may speak, and each vote is weighted by population.","It meets only when the Security Council is deadlocked."],ans:2,why:"The budget exception is the classic exam trap — remember it. The binding chamber is the UNSC (B), which has 15 members."},
+{w:"W4",q:"The UN is called an 'uneasy hybrid'. Which two traditions are hybridized?",opts:["Capitalism and communism.","Great-power consensus (P5 veto, realpolitik) and universalism (sovereign equality, one-state-one-vote).","Democracy and monarchy.","Regionalism and globalism.","Peacekeeping and peacemaking."],ans:1,why:"The veto chamber and the equal-votes chamber sit in the same organization — that tension explains both UN paralysis and UN longevity."},
+{w:"W4",q:"A Secretary-General publicly warns the Security Council about a humanitarian catastrophe no member wants on the agenda. Which article grounds this power?",opts:["Article 99.","Article 5.","Article 51.","Article 41.","Article 2(4)."],ans:0,why:"Article 99: the SG may bring any threat to international peace and security to the Council's attention. (51 = self-defence; 41 = non-military sanctions; 2(4) = ban on the use of force — worth knowing the contrast.)"},
+{w:"W4",q:"Which UN organ has been inactive since 1994?",opts:["ECOSOC.","The International Court of Justice.","The Trusteeship Council.","The Secretariat.","The Security Council."],ans:2,why:"It finished supervising trust territories as they gained self-government — the last, Palau, in 1994. The organ remains in the Charter, job done."},
+{w:"W4",q:"Many Global South states see the Security Council as unfair primarily because:",opts:["It has no permanent members.","It allows every member state to cast a veto.","Its composition reflects the power balance of 1945, not today's distribution of population and power.","It meets only in Geneva.","It cannot authorize peacekeeping operations."],ans:2,why:"A structure frozen in 1945 governs a changed world — the core reform argument. B inverts the rule (only P5 veto); E is factually wrong."},
+{w:"W5",q:"Which definition best captures a de facto state?",opts:["A state that has lost all of its territory but keeps a government-in-exile.","An entity exercising effective internal control over territory and population, without widespread international recognition.","A region granted autonomy inside a recognized state by treaty.","Any member of the United Nations with a small economy.","A colony that has declared independence and been admitted to the UN."],ans:1,why:"Effective control + non-recognition — TRNC, Abkhazia, Transnistria. Recognition is the missing ingredient, not control or legitimacy on the ground."},
+{w:"W5",q:"UN Security Council Resolutions 541 (1983) and 550 (1984) did which of the following regarding the TRNC?",opts:["Recognized the TRNC as a UN member state.","Declared the 1983 declaration of independence legally invalid and called on states not to recognize it.","Imposed binding limits on Turkey's interference in the TRNC's domestic institutions.","Granted Turkish Cypriots EU citizenship.","Created the office of the TRNC's Constitutional Court."],ans:1,why:"The resolutions made non-recognition the international rule; only Turkey recognizes the TRNC. Note carefully: they call on states not to recognize — they do NOT legally bind Turkey's domestic conduct (that distractor is the 'NOT one of the mechanisms' trap)."},
+{w:"W5",q:"The 'Patron–Client Paradox' in the TRNC case refers to:",opts:["The patron being more democratic than the client.","The client exercising vibrant domestic democracy while depending overwhelmingly on the patron — Freedom House 2024: TRNC 'Free' 76/100, Turkey 'Not Free' 33/100.","The client refusing all Turkish financial subsidies.","Two patrons competing over the same client.","The patron having no influence over the client's foreign policy."],ans:1,why:"Dependence coexisting with a political-rights/civil-liberties score far above the patron's — the puzzle that the 'puppet state' label cannot explain."},
+{w:"W5",q:"Which of the following is NOT one of the four mechanisms explaining the persistence of TRNC domestic autonomy?",opts:["A judicial elite rooted in the British common-law tradition, protected from political purges.","Strong public-sector unions (e.g. KTÖS, KTOEÖS) mobilizing against austerity and ideological impositions.","The Republic of Cyprus, an EU member next door, acting as a democratic yardstick that makes heavy-handed crackdowns costly for Ankara.","UN Security Council Resolutions 541 and 550, which place binding legal limits on Turkey's interference in the TRNC's domestic institutions.","The EU passport loophole: ~97,000 Republic of Cyprus passports issued to Turkish Cypriots by 2021, creating an exit option."],ans:3,why:"The four mechanisms are legal heritage, unions, the RoC yardstick, and the passport loophole. The resolutions asked states not to RECOGNIZE the TRNC — they impose no binding limits on Turkey's domestic conduct. Everything else listed is a real mechanism."},
+{w:"W5",q:"In 2020 Turkey openly favoured a candidate in the TRNC presidential election; in 2021 it backed down when the Constitutional Court blocked the Religious Affairs Directorate's Quran courses. The 'negotiated bargaining' reading is:",opts:["Ankara's policy is incoherent and driven purely by chance.","Ankara intervenes decisively where core preferences (the Cyprus Problem) are at stake, but retreats from cultural projects that meet organized local resistance — dependence does not translate into total control.","The 2020 episode proves the puppet-state thesis and the 2021 retreat proves the autonomy thesis, so both cancel out.","EU diplomatic pressure forced the 2021 retreat.","The 2021 retreat happened because Ankara lost financial leverage over the TRNC."],ans:1,why:"The framework explains BOTH episodes with one logic: leverage where it counts, restraint where resistance is organized and the RoC yardstick raises costs. 'Both true, so nothing true' (C) is the classic essay trap."},
+{w:"W5",q:"How does the course link non-recognition, globalization and the international-student sector in the TRNC?",opts:["Strong local democracy gives international students secure, regulated access to the labour market.","Sanctions have excluded TRNC universities from global education markets.","Universities earn foreign currency in place of conventional trade, while many students work low-wage informal jobs — global flows reach the island through precarious channels rather than being cut off.","Formal embargoes isolate the island almost completely from labour and education flows.","Student labour is fully regulated and provides most of the state's tax revenue."],ans:2,why:"Globalization at the margins: integration without recognition, through higher education and informal labour. A and E idealize; B and D overstate isolation — the whole point is partial, precarious integration."},
+{w:"W5",q:"Why does the presence of the Republic of Cyprus constrain Ankara's behaviour in the north?",opts:["Because the RoC has a treaty right to administer northern institutions.","Because EU membership next door creates a democratic yardstick: heavy-handed crackdowns push Turkish Cypriots toward the South.","Because UN resolutions order Ankara to follow RoC law in the north.","Because the RoC controls the TRNC's energy supply.","Because Turkish Cypriots vote in RoC elections, so Ankara must court them."],ans:1,why:"The yardstick mechanism: visible EU prosperity and rights next door raise the price of authoritarian imposition. The passport loophole (related but distinct) gives individuals an exit option."}
+];
+
+// ================= SCENARIOS =================
+const SCEN=[
+{q:"Two neighbouring states dispute fishing waters. Neither can verify whether the other obeys any promise, so both over-fish and both lose. A regional commission then creates shared inspection teams, and compliance rises within two years.",opts:["Realism","Liberalism (neoliberal institutionalism)","Constructivism","Marxism"],ans:1,why:"The commission lowered transaction costs and made defection visible — classic neoliberal institutionalism. A realist expects institutions to fail without enforcement power; here information did the work."},
+{q:"A rising power lends billions across Africa and Latin America, secures resources and UN votes in return, and insists this is 'South–South cooperation'. A critic replies that the loans reproduce an old pattern: resources flow out cheap, debt flows back, and the pattern looks natural because it is called partnership.",opts:["Constructivism","Feminism","Marxism / Gramscianism","Scepticism about globalization"],ans:2,why:"Core–periphery logic plus manufactured consent ('partnership' as the legitimating story) — Marxist/Gramscian. A name change does not change the structure of extraction."},
+{q:"After a long war, negotiators find that each side calls the same river border 'historic homeland' or 'an artificial colonial line'. The territory is identical; the meanings are not, and the meanings block agreement.",opts:["Realism","Constructivism","Liberalism","Partial unipolarity"],ans:1,why:"Same material fact, different shared identities — the conflict lives in meanings, so a constructivist lens explains the deadlock that material terms cannot."},
+{q:"A de facto state holds municipal elections that outside observers call clean and competitive. Yet no embassy opens, its passport is unusable for most travel, and its budget survives on yearly transfers from its patron.",opts:["Partial unipolarity","The transactional trap","De facto statehood — existence without recognition","Collective security"],ans:2,why:"Effective control plus international isolation: the definition of a de facto state. Being real on the ground and being legal in world politics are different things."},
+{q:"A draft Security Council resolution demanding a ceasefire receives 13 votes in favour — and dies. One permanent member had threatened to veto; the war continues.",opts:["Liberalism — institutions always work","Realism — the veto encodes great-power consensus; the Council moves only when P5 interests align","Constructivism — norms failed","The transactional trap"],ans:1,why:"This is the system working as designed: great-power consensus is the price of the UN's existence. Neorealists predict exactly this; liberal institutionalists must explain around it."},
+{q:"A UN agency begins publishing reports that frame poverty as a threat to 'human security' and pushes members to adopt new reporting standards. Member governments complain that nobody asked the agency to redefine security.",opts:["Economic outcasting","Epiphenomenalism","Principal–agent drift — an autonomous bureaucracy setting its own agenda","The transactional trap"],ans:2,why:"The agent (bureaucracy) is making policy the principals never mandated — constructivists call this autonomy in action; principals call it drift."},
+{q:"A government liberalizes trade. The port city's export and finance sectors boom; inland farming regions and low-skilled workers see jobs disappear and incomes fall. National averages look healthy.",opts:["Hyper-globalism — a win for all","The uneven effects of globalization that transformationalists emphasize","Collective security","Epiphenomenalism"],ans:1,why:"Averages hide distribution: globalization transforms without equalizing. This is exactly the transformationalist middle position between hyper-globalist celebration and sceptic denial."},
+{q:"A superpower retains 750 overseas bases, reserve-currency status and technological supremacy, while rivals' economies grow fast and its share of world production slowly shrinks. An analyst concludes: 'The lead has narrowed — the structure has not yet changed.'",opts:["Classic multipolarity","Bipolarity","Partial unipolarity","Isolationism"],ans:2,why:"Brooks & Wohlforth's exact claim: narrowing but still exceptional breadth — technology, finance, military reach combined."},
+{q:"Two armies face each other across a frozen line. Officers on both sides exchange texts, salute together at ceremonies, and call each other 'partners' — a vocabulary no one used twenty years ago. The border has not moved; the relationship has.",opts:["Realism","Constructivism — shared norms and identities changed what the same anarchy means","Marxism","Economic outcasting"],ans:1,why:"'Anarchy is what states make of it': identical material facts, different constructed relationships. Change the ideas and the same structure cooperates."},
+{q:"Facing sanctions, a state finds its banks cut off, its reserves frozen and its trade licences revoked — but no soldier crosses its border. The enforcement mechanism at work is:",opts:["Gunboat diplomacy","Collective security through war","Economic outcasting — the Charter era's characteristic weapon","Conquest"],ans:2,why:"Post-1945 enforcement expels violators from markets and institutions rather than plundering them — the exact contrast between the pre-1928 and Charter eras."}
+];
+
+// ================= ESSAY THEMES =================
+const THEMES=[
+{tag:"Theme 1",title:"Reforming the UN Security Council",prompt:"How does the Security Council work, and what is the veto? Why do many call for reform? Take one reform proposal — evaluate it. Why would the P5 resist?",
+toolkit:"Realism (veto = great-power consensus, not a bug) vs. Liberal institutionalism (rules, legitimacy, collective security) · Constructivism (reform debates are norm change: who 'deserves' a seat is an idea, not a fact).",
+evidence:["UNSC composition: 15 members, P5 + 10 elected, binding resolutions","The veto: one P5 negative vote kills a resolution — and its 1945 logic (avoid great-power war, avoid repeating the League's collapse)","A class example of deadlock — e.g. vetoes paralysing action over Ukraine or Gaza","The Global South critique: the Council reflects 1945's power balance, not today's"],
+counter:"Admittedly, abolishing the veto could free the Council to act. However — argue why P5 resistance is rational (they will not sign their own demotion), and what happens to great-power consensus if reform is forced: a weakened or abandoned UN, not a stronger one.",
+thesis:"Although the Security Council's 1945 design no longer reflects today's power distribution, any reform that removes the veto risks destroying the great-power consensus the UN was built on — gradual expansion serves peace better than radical redesign."},
+{tag:"Theme 2",title:"Globalization: connection and inequality",prompt:"What is globalization? How can it create both connection and inequality? How do Realism and Liberalism explain it differently? Has it changed world politics — or do powerful states still rule?",
+toolkit:"Definitions first (widening, deepening, accelerating interconnectedness) · the three perspectives (hyper-globalist / sceptic / transformationalist) · Realism (relative gains, self-help) vs. Liberalism (absolute gains, institutions) · Marxism for the inequality angle.",
+evidence:["A concrete example of uneven effects — port city booming while inland regions lose (from the practice MCQ)","Technologies compressing time and space; information crossing borders","Realist reading: trade creates interdependence, but states still securitize it (watch supply chains become weapons)","Liberal reading: institutions and trade multiply absolute gains"],
+counter:"Admittedly, hyper-globalists claim the state is fading. However — the sceptic and transformationalist evidence: states still regulate, tax, securitize and sometimes reverse globalization (sanctions are states re-bordering the world).",
+thesis:"Although globalization has connected economies and societies at unprecedented speed, it has not displaced the state: its gains are unevenly distributed, and powerful states continue to steer — and weaponize — the very flows that were said to make them obsolete."},
+{tag:"Theme 3",title:"The TRNC and the 'puppet state' question",prompt:"Can an unrecognized state be genuinely democratic when survival depends overwhelmingly on one patron? Outline the dependence; explain at least three mechanisms of domestic autonomy; assess the limits — including Ankara's interventions.",
+toolkit:"Patron–client model and asymmetric dependence · critique the 'puppet state' label with domestic-agency evidence · Constructivism (recognition as a social fact) · use the negotiated-bargaining framework for the limits.",
+evidence:["The dependence facts: subsidies, security, diplomatic backing; only Turkey recognizes the TRNC; Resolutions 541/550","Freedom House 2024: TRNC 'Free' 76/100 vs. Turkey 'Not Free' 33/100","Three of the four mechanisms: British common-law judiciary; KTÖS/KTOEÖS unions; RoC democratic yardstick; EU passport loophole (~97,000 by 2021)","The limits: the 2020 election intervention vs. the 2021 religious-education retreat — Ankara has leverage on core issues, restraint where resistance is organized"],
+counter:"Admittedly, the puppet-state view has real evidence: open intervention in the 2020 presidential election, and a client that could not survive a day without Turkish money. However — the same episodes fit negotiated bargaining: Ankara picks its fights, and loses the ones where local institutions and unions mobilize.",
+thesis:"Although the TRNC experiences severe structural dependence on Turkey, it is not merely a puppet state because resilient domestic legal frameworks, trade unions, and EU citizenship pathways preserve its political autonomy — while Ankara's interventions mark the limits of that autonomy, not its absence."},
+{tag:"Theme 4",title:"Partial unipolarity — is the system really unipolar?",prompt:"Multipolar, unipolar, or in between? Evaluate 'partial unipolarity': how does the multipolarity argument differ; why can measuring power by quantity alone (GDP, military spending) mislead; how do alliances and the limits facing Russia and China affect the balance?",
+toolkit:"Polarity concepts · Brooks & Wohlforth's partial unipolarity · the measurement problem (quantity vs. quality and breadth of power) · Global South as swing force.",
+evidence:["The four dimensions the US still leads in: technology, finance, global military reach, alliance network","Why GDP alone misleads: it ignores reach, alliances, and quality — a large economy without power projection is a regional pole, not a global one","Russia's constraints after Ukraine (sanctions, military attrition) and China's (alliance poverty, encirclement)","The swing force: ~125 Global South states courted by every bloc"],
+counter:"Admittedly, the multipolarity argument has evidence: China's economy, BRICS expansion, and a Global South refusing alignment. However — no rival yet combines all dimensions of power simultaneously, which is precisely what 'partial' captures.",
+thesis:"Although the distribution of material capabilities is clearly converging toward multipolarity, the system remains best described as partial unipolarity — because measuring power by quantity alone misses the breadth of US advantages, and because the constraints on Russia and China keep both from pole status for now."}
+];
+
+const CHECKITEMS=[
+"I can explain the difference between International Relations and world politics, and say why scholars prefer the second term.",
+"I can define anarchy as Realists use the word — and explain why it does NOT mean chaos.",
+"I can state the Realist claim (anarchy, self-help, power, survival) and give an example.",
+"I can state the Liberal claim (cooperation, absolute gains, institutions) and give an example.",
+"I can explain 'anarchy is what states make of it' and name the lens it belongs to.",
+"I can give the one-line claims of Marxism, post-colonialism and feminism.",
+"I can describe partial unipolarity and say why the word 'partial' matters.",
+"I can explain why the Global South is called a swing force (~125 states, strategic autonomy).",
+"I can define globalization (widening, deepening, acceleration) in one sentence.",
+"I can match each globalization perspective — hyper-globalist, sceptic, transformationalist — to its claim.",
+"I can explain the transactional trap and who it hurts most.",
+"I can name the three anatomical parts of an international organization and why the secretariat matters.",
+"I can explain how neoliberal institutionalists justify the value of IOs (transaction costs, information, absolute gains).",
+"I can explain 'epiphenomenal' and which lens uses it.",
+"I can explain principal–agent drift and give my own example.",
+"I can state the Marxist/Gramscian view of IOs.",
+"I can describe the shift from 'might makes right' to the Charter era (war outlawed, conquest prohibited, economic outcasting).",
+"I can name the UN's founding date and its foundational tension (great-power consensus vs. universalism).",
+"I can list all six principal organs and say in one line what each does.",
+"I can state the UNSC's composition, powers, and who holds the veto.",
+"I can state what the General Assembly can and cannot do — including the budget exception.",
+"I can explain Article 99 and who it empowers.",
+"I can define a de facto state and give two examples besides the TRNC.",
+"I can state what UNSC Resolutions 541 and 550 did — and what they did NOT do.",
+"I can state the Patron–Client Paradox with the Freedom House 2024 numbers (76 vs. 33).",
+"I can name and explain all four mechanisms of TRNC domestic autonomy.",
+"I can explain the 'negotiated bargaining' framework using the 2020 and 2021 episodes.",
+"I can explain 'globalization at the margins' in the TRNC (universities, informal student labour).",
+"I can build a thesis statement with the although–claim–because structure.",
+"I can write a PEEL paragraph from memory: Point, Evidence, Explanation, Link.",
+"I can state one counterargument for each of the four essay themes — and my answer to it.",
+"I can use the sentence frames to draft an introduction in under five minutes.",
+"I can manage my 90 minutes: ~35 for Part A, ~50 for Part B, and I will never leave an MCQ blank."
+];
+
+// ================= LOGIC =================
+const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s));
+function store(){try{const k="psir101rev";return{get:v=>{try{return JSON.parse(localStorage.getItem(k+"."+v))}catch(e){return null}},set:(v,d)=>{try{localStorage.setItem(k+"."+v,JSON.stringify(d))}catch(e){}},del:v=>{try{localStorage.removeItem(k+"."+v)}catch(e){}}}}catch(e){return{get:()=>null,set:()=>{},del:()=>{}}}}
+const db=store();
+
+// ---- tabs ----
+$$(".tab").forEach(t=>t.addEventListener("click",()=>go(t.dataset.panel)));
+function go(id){$$(".tab").forEach(t=>t.classList.toggle("active",t.dataset.panel===id));$$(".panel").forEach(p=>p.classList.toggle("show",p.id===id));window.scrollTo({top:0,behavior:"smooth"});if(id==="overview")updateProgress();}
+$$("[data-goto]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.goto)));
+
+// ---- concepts ----
+const wkLabels={"W1–2":"Weeks 1–2 · World Politics & Globalization","W3":"Week 3 · International Organizations","W4":"Week 4 · The United Nations","W5":"Week 5 · The TRNC Case"};
+(function(){
+  const host=$("#conceptslist");let html="";
+  ["W1–2","W3","W4","W5"].forEach(w=>{
+    const items=CONCEPTS.filter(c=>c.w===w);
+    html+='<div class="wkhead"><h3>'+wkLabels[w]+'</h3><span class="cnt">'+items.length+' terms</span></div>';
+    items.forEach((c,i)=>{
+      html+='<div class="term"><button class="term-h" aria-expanded="false"><span class="tag '+w.replace("–","")+'">'+w+'</span><span>'+c.t+'</span><span class="chev">▸</span></button><div class="term-b"><p class="plain"><b>In plain words — </b>'+c.d+'</p><div class="ex"><b>Example — </b><div class="exbox">'+c.e+'</div></div></div></div>';
+    });
+  });
+  host.innerHTML=html;
+  host.querySelectorAll(".term-h").forEach(h=>h.addEventListener("click",()=>{const d=h.parentElement,open=d.classList.toggle("open");h.setAttribute("aria-expanded",open)}));
+})();
+
+// ---- matrix ----
+(function(){
+  let html="<tr><th>Dimension</th>"+MATRIX.cols.map(c=>"<th>"+c+"</th>").join("")+"</tr>";
+  MATRIX.rows.forEach(r=>{html+="<tr><td>"+r[0]+"</td>"+r.slice(1).map(c=>"<td>"+c+"</td>").join("")+"</tr>"});
+  $("#matrix").innerHTML=html;
+  $("#applylist").innerHTML=APPLY.map(a=>'<div class="applycard"><h4>'+a.topic+'</h4>'+a.rows.map(r=>'<p><span class="l">'+r[0]+' — </span>'+r[1]+'</p>').join("")+'</div>').join("");
+})();
+
+// ---- flashcards ----
+const FC={queue:[],i:0,flipped:false,got:0,again:0,total:0};
+function fcReset(){FC.queue=FLASH.map((_,i)=>({i,miss:0}));FC.i=0;FC.got=0;FC.again=0;FC.total=FLASH.length;fcShow();}
+function fcShow(){
+  const stage=$("#fcstage");
+  if(FC.i>=FC.queue.length){
+    stage.innerHTML='<div class="card fc-done"><div class="big">Deck clean.</div><p style="color:var(--slate)">You marked '+FC.got+' cards as known and reviewed '+FC.again+' again. Rerun tomorrow and chase zero "Again" marks.</p><p style="margin-top:14px"><button class="pill solid" onclick="fcReset()">Run the deck again</button></p></div>';
+    $("#fccount").textContent="Done — "+FC.got+"/"+FC.total+" known";
+    $("#fcbar").style.width="100%";return;
+  }
+  const card=FLASH[FC.queue[FC.i].i];FC.flipped=false;
+  stage.innerHTML='<div class="fccard" id="fcard" role="button" tabindex="0"><span class="side-label">Question</span><div class="q">'+card.q+'</div><div class="a">'+card.a+'<div class="hint">Tap again to flip back</div></div></div><div class="fc-hint">Tap the card to flip</div><div class="fc-actions"><button class="pill again" id="btnagain">Again — return later</button><button class="pill got" id="btngot">Got it ✓</button></div>';
+  $("#fccount").textContent="Card "+(FC.i+1)+" of "+FC.queue.length+" · known "+FC.got+" · again "+FC.again;
+  $("#fcbar").style.width=(100*(FC.got+FC.again)/FC.total)+"%";
+  const el=$("#fcard");
+  el.addEventListener("click",()=>fcFlip(el,card));
+  el.addEventListener("keydown",e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();fcFlip(el,card)}});
+  $("#btnagain").addEventListener("click",()=>{FC.again++;FC.queue.push({i:FC.queue[FC.i].i,miss:FC.queue[FC.i].miss+1});FC.i++;fcShow()});
+  $("#btngot").addEventListener("click",()=>{FC.got++;FC.i++;fcShow()});
+}
+function fcFlip(el,card){FC.flipped=!FC.flipped;el.querySelector(".q").style.display=FC.flipped?"none":"block";el.querySelector(".a").style.display=FC.flipped?"block":"none";el.querySelector(".side-label").textContent=FC.flipped?"Answer":"Question";}
+$("#fcrestart").addEventListener("click",fcReset);
+fcReset();
+
+// ---- MCQ quiz ----
+const QZ={order:[],idx:0,score:0,answered:false,filter:"ALL"};
+const qfilters=[["ALL","All weeks"],["W1–2","Weeks 1–2"],["W3","Week 3"],["W4","Week 4"],["W5","Week 5"]];
+function qSetFilter(f){QZ.filter=f;QZ.idx=0;QZ.score=0;let pool=QUESTIONS.map((_,i)=>i);if(f!=="ALL")pool=pool.filter(i=>QUESTIONS[i].w===f);
+  for(let j=pool.length-1;j>0;j--){const k=Math.floor(Math.random()*(j+1));[pool[j],pool[k]]=[pool[k],pool[j]]}
+  QZ.order=pool;qRender();$$("#qfilters .filt").forEach(b=>b.classList.toggle("on",b.dataset.f===f));}
+(function(){$("#qfilters").innerHTML=qfilters.map(f=>'<button class="filt'+(f[0]==="ALL"?" on":"")+'" data-f="'+f[0]+'">'+f[1]+'</button>').join("");$$("#qfilters .filt").forEach(b=>b.addEventListener("click",()=>qSetFilter(b.dataset.f)))})();
+function qRender(){
+  const stage=$("#quizstage");
+  if(!QZ.order.length){stage.innerHTML='<div class="card">No questions in this filter.</div>';return}
+  if(QZ.idx>=QZ.order.length){
+    const pct=Math.round(100*QZ.score/QZ.order.length);
+    stage.innerHTML='<div class="card fc-done"><div class="big">'+QZ.score+' / '+QZ.order.length+' ('+pct+'%)</div><p style="color:var(--slate)">On the real exam Part A is 20 questions worth 1 point each. '+((pct>=80)?"Strong — run the full deck once more before the exam.":"Read the explanations of every miss, then run this filter again — the second pass is where the score sticks.")+'</p><p style="margin-top:14px"><button class="pill solid" onclick="qSetFilter(\''+QZ.filter+'\')">Run again (shuffled)</button></p></div>';return;
+  }
+  const q=QUESTIONS[QZ.order[QZ.idx]];QZ.answered=false;
+  const letters=["A","B","C","D","E"];
+  stage.innerHTML='<div class="qcard"><div class="qnum">Question '+(QZ.idx+1)+' of '+QZ.order.length+' · '+q.w+'</div><div class="qtext">'+q.q+'</div><div class="opts">'+q.opts.map((o,i)=>'<button class="opt" data-i="'+i+'"><span class="lett">'+letters[i]+'.</span><span>'+o+'</span></button>').join("")+'</div><div class="explain" id="qexp"></div><div class="qnav"><span class="scorebar">Score: '+QZ.score+'</span><span><button class="pill" id="qprev" '+(QZ.idx===0?"disabled":"")+'>← Back</button> <button class="pill" id="qskip">Skip →</button></span></div></div>';
+  stage.querySelectorAll(".opt").forEach(b=>b.addEventListener("click",()=>qAnswer(parseInt(b.dataset.i),q)));
+  $("#qprev").addEventListener("click",()=>{if(QZ.idx>0){QZ.idx--;QZ.score=Math.max(0,QZ.score-0);qRender()}});
+  $("#qskip").addEventListener("click",()=>{QZ.idx++;qRender()});
+}
+function qAnswer(pick,q){
+  if(QZ.answered)return;QZ.answered=true;
+  const ok=pick===q.ans;if(ok)QZ.score++;
+  const stage=$("#quizstage");
+  stage.querySelectorAll(".opt").forEach((b,i)=>{b.disabled=true;if(i===q.ans)b.classList.add("correct");else if(i===pick)b.classList.add("wrong")});
+  const exp=$("#qexp");exp.innerHTML='<div class="verdict '+(ok?"ok":"no")+'">'+(ok?"Correct.":"Not quite — the answer is "+"ABCDE"[q.ans]+".")+'</div><p>'+q.why+'</p>';exp.classList.add("show");
+  stage.querySelector(".qnav .scorebar").textContent="Score: "+QZ.score;
+  const nextBtn=document.createElement("button");nextBtn.className="pill solid";nextBtn.textContent="Next →";nextBtn.addEventListener("click",()=>{QZ.idx++;qRender()});
+  stage.querySelector(".qnav span:last-child").appendChild(nextBtn);
+}
+qSetFilter("ALL");
+
+// ---- scenarios ----
+(function(){
+  const letters=["A","B","C","D","E"];
+  $("#scenstage").innerHTML=SCEN.map((s,i)=>'<div class="qcard" style="margin-bottom:14px"><div class="qnum">Scenario '+(i+1)+' of '+SCEN.length+'</div><div class="sc-vig">'+s.q+'</div><div class="opts">'+s.opts.map((o,j)=>'<button class="opt" data-i="'+j+'"><span class="lett">'+letters[j]+'.</span><span>'+o+'</span></button>').join("")+'</div><div class="explain" id="sexp'+i+'"></div></div>').join("");
+  SCEN.forEach((s,i)=>{
+    const card=$("#scenstage").children[i];
+    card.querySelectorAll(".opt").forEach(b=>b.addEventListener("click",()=>{
+      const pick=parseInt(b.dataset.i),ok=pick===s.ans;
+      card.querySelectorAll(".opt").forEach((bb,j)=>{bb.disabled=true;if(j===s.ans)bb.classList.add("correct");else if(j===pick)bb.classList.add("wrong")});
+      const exp=$("#sexp"+i);exp.innerHTML='<div class="verdict '+(ok?"ok":"no")+'">'+(ok?"Correct lens.":"Look again — the best answer is "+"ABCD"[s.ans]+".")+'</div><p>'+s.why+'</p>';exp.classList.add("show");
+    }));
+  });
+})();
+
+// ---- essay themes ----
+$("#essaythemes").innerHTML=THEMES.map(t=>'<div class="essayblock" style="box-shadow:none;border-color:var(--line-strong);margin-top:12px"><h3 style="font-size:16px">'+t.title+' <span class="tag">'+t.tag+'</span></h3><p class="prompt">'+t.prompt+'</p><p style="font-size:15px"><b>Theory toolkit:</b> '+t.toolkit+'</p><ul><li><b>Evidence to carry in:</b><ul>'+t.evidence.map(e=>'<li>'+e+'</li>').join("")+'</ul></li><li><b>Counterargument move:</b> '+t.counter+'</li><li><b>Model thesis (build your own — do not copy):</b> <i>'+t.thesis+'</i></li></ul></div>').join("");
+
+// ---- checklist ----
+function chkRender(){
+  const state=db.get("check")||{};
+  $("#checklist").innerHTML=CHECKITEMS.map((c,i)=>'<label class="chk'+(state[i]?" done":"")+'"><input type="checkbox" data-i="'+i+'" '+(state[i]?"checked":"")+'><span>'+c+'</span></label>').join("");
+  $("#checklist").querySelectorAll("input").forEach(inp=>inp.addEventListener("change",()=>{
+    const st=db.get("check")||{};st[inp.dataset.i]=inp.checked;db.set("check",st);
+    inp.closest(".chk").classList.toggle("done",inp.checked);chkCount();
+  }));
+  chkCount();
+}
+function chkCount(){const st=db.get("check")||{};const done=Object.values(st).filter(Boolean).length;$("#chkcount").textContent=done+" of "+CHECKITEMS.length+" checked — "+(CHECKITEMS.length-done)+" to go";}
+$("#chkreset").addEventListener("click",()=>{if(confirm("Clear all checklist ticks?")){db.del("check");chkRender()}});
+chkRender();
+
+// ---- progress line ----
+function updateProgress(){
+  const st=db.get("check")||{};const done=Object.values(st).filter(Boolean).length;
+  $("#progressline").innerHTML=done===0?"Nothing tracked yet — start with the flashcards, and tick items in the checklist as they become automatic.":"Checklist: <b>"+done+" of "+CHECKITEMS.length+"</b> concepts confirmed. Unticked items are your remaining revision list.";
+}
+updateProgress();
+</script>
+</body>
+</html>
