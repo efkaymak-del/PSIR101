@@ -211,6 +211,26 @@ details.mini .in{padding:0 14px 12px;font-size:15px}
 .reset{font-family:'IBM Plex Mono',monospace;font-size:11.5px;background:none;border:1px solid var(--line-strong);border-radius:6px;padding:6px 12px;color:var(--slate)}
 .reset:hover{color:var(--red);border-color:var(--red)}
 footer{border-top:1px solid var(--line);margin-top:40px;padding:22px 0 10px;color:var(--slate);font-size:13.5px;text-align:center}
+
+/* ---------- essay studio ---------- */
+.es-prompts{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.es-promptbox{background:var(--blue-soft);border-radius:8px;padding:12px 15px;font-size:15.4px;margin-bottom:14px;border-left:4px solid var(--blue)}
+#estext{width:100%;min-height:420px;border:1.5px solid var(--line-strong);border-radius:10px;padding:16px;font-family:'Source Serif 4',serif;font-size:16px;line-height:1.7;resize:vertical;background:var(--card);color:var(--ink)}
+#estext:focus{outline:3px solid var(--blue);outline-offset:1px}
+.es-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0 4px}
+.fbitem{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.fbitem:last-child{border-bottom:none}
+.fbitem .b{flex:0 0 26px;height:26px;border-radius:99px;display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;margin-top:2px}
+.b-ok{background:var(--green-soft);color:var(--green);border:1.5px solid var(--green)}
+.b-warn{background:var(--amber-soft);color:var(--amber);border:1.5px solid var(--amber)}
+.b-bad{background:var(--red-soft);color:var(--red);border:1.5px solid var(--red)}
+.fbitem h4{font-size:15.5px}
+.fbitem p{font-size:15.2px;color:var(--ink-2);margin-top:2px}
+.fbitem ul{margin:6px 0 0 18px;font-size:15.2px;color:var(--ink-2)}
+.fb-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.fb-chips span{font-family:'IBM Plex Mono',monospace;font-size:11px;padding:3px 9px;border-radius:99px}
+.ok-chips span{background:var(--green-soft);color:var(--green)}
+.miss-chips span{background:var(--red-soft);color:var(--red)}
 </style>
 </head>
 <body>
@@ -235,6 +255,7 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:22px 0 10px;colo
     <button class="tab" data-panel="quiz">Practice MCQ <span class="wt">20%</span></button>
     <button class="tab" data-panel="scen">Scenarios</button>
     <button class="tab" data-panel="essay">Essay Lab <span class="wt">10 pts</span></button>
+    <button class="tab" data-panel="studio">Essay Studio</button>
     <button class="tab" data-panel="check">Do I Know This?</button>
   </div>
 </nav>
@@ -252,7 +273,7 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:22px 0 10px;colo
       <table class="bp">
         <tr><th>Exam section</th><th>What it asks</th><th class="marks">Marks</th><th>Train it here</th></tr>
         <tr><td><b>Part A</b> — 20 multiple-choice questions</td><td>Single best answer out of five options. No penalty for wrong guesses, so <b>never leave a blank</b>.</td><td class="marks">20 × 1 pt</td><td><button class="go" data-goto="quiz">Practice MCQ</button> · <button class="go" data-goto="flash">Flashcards</button> · <button class="go" data-goto="concepts">Concepts</button></td></tr>
-        <tr><td><b>Part B</b> — choose ONE essay</td><td>A full argument: clear thesis, theory applied to evidence, counterargument addressed. Write in complete sentences and paragraphs.</td><td class="marks">10 pts</td><td><button class="go" data-goto="essay">Essay Lab</button> · <button class="go" data-goto="scen">Scenarios</button></td></tr>
+        <tr><td><b>Part B</b> — choose ONE essay</td><td>A full argument: clear thesis, theory applied to evidence, counterargument addressed. Write in complete sentences and paragraphs.</td><td class="marks">10 pts</td><td><button class="go" data-goto="essay">Essay Lab</button> · <button class="go" data-goto="studio">Essay Studio</button> · <button class="go" data-goto="scen">Scenarios</button></td></tr>
       </table>
     </div>
 
@@ -265,7 +286,7 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:22px 0 10px;colo
         <div class="step"><div><b>Flashcards until the deck is clean.</b><p>Answer out loud before you flip. Cards you miss come back later in the deck automatically.</p></div></div>
         <div class="step"><div><b>Practice MCQ — twice.</b><p>First run: read every explanation, including for options you got right. Second run: chase a clean score. The real MCQ section is 20 questions in the same style.</p></div></div>
         <div class="step"><div><b>Scenarios: say the lens before you tap.</b><p>One-sentence situations; your job is to name which lens explains them. This is the exact skill the essay rewards.</p></div></div>
-        <div class="step"><div><b>Essay Lab: write one full practice essay by hand.</b><p>Pick the theme you understand best, plan for 5 minutes, write for 30. Use the sentence frames — they are not cheating, they are training wheels.</p></div></div>
+        <div class="step"><div><b>Essay Lab, then Essay Studio: write one full practice essay.</b><p>Pick the theme you understand best, plan for 5 minutes, write for 30 — then run the Studio’s structure check and fix every red flag before it becomes an exam habit. The sentence frames are not cheating, they are training wheels.</p></div></div>
         <div class="step"><div><b>Finish with the checklist.</b><p>Whatever stays unchecked <i>is</i> your revision list for the last 48 hours.</p></div></div>
       </div>
     </div>
@@ -392,6 +413,26 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:22px 0 10px;colo
     </div>
   </section>
 
+  <!-- ============ ESSAY STUDIO ============ -->
+  <section class="panel" id="studio">
+    <div class="kicker">Part B Practice · Write &amp; Feedback</div>
+    <h2>Essay Studio.</h2>
+    <p class="lede">Choose a theme, write your essay in the box — your draft saves automatically on this device — then press <b>Check my essay</b>. The coach inspects the skeleton a grader scans first: thesis shape, evidence, counterargument, theory vocabulary, sentence length. It cannot judge the quality of your <i>ideas</i> — that is what the human grader adds. Treat every verdict as a checklist, not a grade.</p>
+    <div class="card">
+      <div class="bp-title"><span>Step 1 — choose your essay theme</span><span>same themes as the Essay Lab</span></div>
+      <div class="es-prompts" id="espicks"></div>
+      <div class="es-promptbox" id="esprompt"></div>
+      <div class="bp-title" style="margin-top:6px"><span>Step 2 — write (or paste) your essay</span><span>target: 300–500 words</span></div>
+      <textarea id="estext" spellcheck="true" placeholder="Write here. Press Enter twice between paragraphs — the coach reads your paragraph structure."></textarea>
+      <div class="es-bar">
+        <span class="scorebar" id="esstats">0 words · 0 paragraphs</span>
+        <span><button class="pill" id="esclear">Clear draft</button> <button class="pill solid" id="escheck">Check my essay →</button></span>
+      </div>
+    </div>
+    <div id="esfb" style="margin-top:16px"></div>
+    <div class="note" style="margin-top:16px"><b>How to use the feedback:</b> fix every <b>red</b> item first (missing thesis, no counterargument, no evidence — these cost the most marks), then the amber ones. When all six signals are green, rewrite the essay <i>from your plan only</i> — that rewrite is what locks the skill in for exam day.</div>
+  </section>
+
   <!-- ============ CHECKLIST ============ -->
   <section class="panel" id="check">
     <div class="kicker">Metacognition</div>
@@ -457,8 +498,8 @@ const CONCEPTS=[
 {w:"W5",t:"Key dates in the TRNC case",d:"1960: power-sharing republic breaks down. 1974: Greek-backed coup; Turkish military intervention; island divides. 1983: TRNC declares independence. UN Security Council Resolutions 541 (1983) and 550 (1984) declare the declaration legally invalid and ask states not to recognize it. Only Turkey recognizes the TRNC.",e:"Dates are cheap marks — five numbers tell the whole story."},
 {w:"W5",t:"Mechanism 1 — British colonial legal heritage",d:"The courts kept common-law roots and an independent judicial elite, protected from political purges. Judges can rule against the patron's preferences.",e:"The Constitutional Court blocks a religious-education takeover — and survives."},
 {w:"W5",t:"Mechanism 2 — Public-sector unions",d:"Strong labour mobilization (KTÖS teachers, KTOEÖS education workers) resists austerity and religious/ideological impositions from the patron.",e:"A union strike forces the government to withdraw a patron-backed curriculum change."},
-{w:"W5",t:"Mechanism 3 — The Republic of Cyprus as a democratic yardstick",d:"An EU member state sits next door. Heavy-handed authoritarian crackdowns in the north would push Turkish Cypriots emotionally and practically toward the South — a strategic dilemma Ankara must respect.",e:"Every crackdown risks reminding people that EU citizenship is a short drive away."},
-{w:"W5",t:"Mechanism 4 — The EU passport 'loophole'",d:"Native Turkish Cypriots qualify for Republic of Cyprus (EU) passports — about 97,000 issued by 2021. An exit option for travel, work and study that bypasses the isolation.",e:"A student from the north studies in an EU university on an RoC passport."},
+{w:"W5",t:"Mechanism 3 — Southern Cyprus (the RoC) as a democratic yardstick",d:"Southern Cyprus (the RoC) sits next door. Heavy-handed authoritarian crackdowns in the North would push Turkish Cypriots emotionally and practically toward the South — a strategic dilemma Ankara must respect.",e:"Every crackdown risks reminding people that EU citizenship is a short drive away."},
+{w:"W5",t:"Mechanism 4 — The EU passport 'loophole'",d:"Native Turkish Cypriots qualify for RoC (EU) passports issued by Southern Cyprus — about 97,000 by 2021. An exit option for travel, work and study that bypasses the isolation.",e:"A student from the North studies in an EU university on an RoC passport."},
 {w:"W5",t:"Negotiated bargaining",d:"The session's framework for patron–client relations: dependence buys the patron real leverage on core issues (the Cyprus Problem, the 2020 election intervention), but organised local resistance raises the cost of interference on everyday issues — so Ankara retreats when pushback is strong (the 2021 religious-education ruling).",e:"Intervene openly in a presidential election, then accept a court ruling on Quran courses — leverage where it counts, restraint where resistance is organised."},
 {w:"W5",t:"Globalization at the margins",d:"Higher education is the TRNC's economic engine: tens of thousands of students from the Global South bring foreign currency in place of conventional trade. But many students work low-wage, informal jobs under legal ambiguity — global flows reach even unrecognized states, through precarious channels.",e:"A non-recognized island plugged into global education markets, and into informal labour markets."}
 ];
@@ -536,10 +577,10 @@ const QUESTIONS=[
 {w:"W5",q:"Which definition best captures a de facto state?",opts:["A state that has lost all of its territory but keeps a government-in-exile.","An entity exercising effective internal control over territory and population, without widespread international recognition.","A region granted autonomy inside a recognized state by treaty.","Any member of the United Nations with a small economy.","A colony that has declared independence and been admitted to the UN."],ans:1,why:"Effective control + non-recognition — TRNC, Abkhazia, Transnistria. Recognition is the missing ingredient, not control or legitimacy on the ground."},
 {w:"W5",q:"UN Security Council Resolutions 541 (1983) and 550 (1984) did which of the following regarding the TRNC?",opts:["Recognized the TRNC as a UN member state.","Declared the 1983 declaration of independence legally invalid and called on states not to recognize it.","Imposed binding limits on Turkey's interference in the TRNC's domestic institutions.","Granted Turkish Cypriots EU citizenship.","Created the office of the TRNC's Constitutional Court."],ans:1,why:"The resolutions made non-recognition the international rule; only Turkey recognizes the TRNC. Note carefully: they call on states not to recognize — they do NOT legally bind Turkey's domestic conduct (that distractor is the 'NOT one of the mechanisms' trap)."},
 {w:"W5",q:"The 'Patron–Client Paradox' in the TRNC case refers to:",opts:["The patron being more democratic than the client.","The client exercising vibrant domestic democracy while depending overwhelmingly on the patron — Freedom House 2024: TRNC 'Free' 76/100, Turkey 'Not Free' 33/100.","The client refusing all Turkish financial subsidies.","Two patrons competing over the same client.","The patron having no influence over the client's foreign policy."],ans:1,why:"Dependence coexisting with a political-rights/civil-liberties score far above the patron's — the puzzle that the 'puppet state' label cannot explain."},
-{w:"W5",q:"Which of the following is NOT one of the four mechanisms explaining the persistence of TRNC domestic autonomy?",opts:["A judicial elite rooted in the British common-law tradition, protected from political purges.","Strong public-sector unions (e.g. KTÖS, KTOEÖS) mobilizing against austerity and ideological impositions.","The Republic of Cyprus, an EU member next door, acting as a democratic yardstick that makes heavy-handed crackdowns costly for Ankara.","UN Security Council Resolutions 541 and 550, which place binding legal limits on Turkey's interference in the TRNC's domestic institutions.","The EU passport loophole: ~97,000 Republic of Cyprus passports issued to Turkish Cypriots by 2021, creating an exit option."],ans:3,why:"The four mechanisms are legal heritage, unions, the RoC yardstick, and the passport loophole. The resolutions asked states not to RECOGNIZE the TRNC — they impose no binding limits on Turkey's domestic conduct. Everything else listed is a real mechanism."},
+{w:"W5",q:"Which of the following is NOT one of the four mechanisms explaining the persistence of TRNC domestic autonomy?",opts:["A judicial elite rooted in the British common-law tradition, protected from political purges.","Strong public-sector unions (e.g. KTÖS, KTOEÖS) mobilizing against austerity and ideological impositions.","Southern Cyprus (the RoC), an EU member next door, acting as a democratic yardstick that makes heavy-handed crackdowns costly for Ankara.","UN Security Council Resolutions 541 and 550, which place binding legal limits on Turkey's interference in the TRNC's domestic institutions.","The EU passport loophole: ~97,000 RoC (EU) passports issued to Turkish Cypriots by 2021, creating an exit option."],ans:3,why:"The four mechanisms are legal heritage, unions, the RoC yardstick, and the passport loophole. The resolutions asked states not to RECOGNIZE the TRNC — they impose no binding limits on Turkey's domestic conduct. Everything else listed is a real mechanism."},
 {w:"W5",q:"In 2020 Turkey openly favoured a candidate in the TRNC presidential election; in 2021 it backed down when the Constitutional Court blocked the Religious Affairs Directorate's Quran courses. The 'negotiated bargaining' reading is:",opts:["Ankara's policy is incoherent and driven purely by chance.","Ankara intervenes decisively where core preferences (the Cyprus Problem) are at stake, but retreats from cultural projects that meet organized local resistance — dependence does not translate into total control.","The 2020 episode proves the puppet-state thesis and the 2021 retreat proves the autonomy thesis, so both cancel out.","EU diplomatic pressure forced the 2021 retreat.","The 2021 retreat happened because Ankara lost financial leverage over the TRNC."],ans:1,why:"The framework explains BOTH episodes with one logic: leverage where it counts, restraint where resistance is organized and the RoC yardstick raises costs. 'Both true, so nothing true' (C) is the classic essay trap."},
 {w:"W5",q:"How does the course link non-recognition, globalization and the international-student sector in the TRNC?",opts:["Strong local democracy gives international students secure, regulated access to the labour market.","Sanctions have excluded TRNC universities from global education markets.","Universities earn foreign currency in place of conventional trade, while many students work low-wage informal jobs — global flows reach the island through precarious channels rather than being cut off.","Formal embargoes isolate the island almost completely from labour and education flows.","Student labour is fully regulated and provides most of the state's tax revenue."],ans:2,why:"Globalization at the margins: integration without recognition, through higher education and informal labour. A and E idealize; B and D overstate isolation — the whole point is partial, precarious integration."},
-{w:"W5",q:"Why does the presence of the Republic of Cyprus constrain Ankara's behaviour in the north?",opts:["Because the RoC has a treaty right to administer northern institutions.","Because EU membership next door creates a democratic yardstick: heavy-handed crackdowns push Turkish Cypriots toward the South.","Because UN resolutions order Ankara to follow RoC law in the north.","Because the RoC controls the TRNC's energy supply.","Because Turkish Cypriots vote in RoC elections, so Ankara must court them."],ans:1,why:"The yardstick mechanism: visible EU prosperity and rights next door raise the price of authoritarian imposition. The passport loophole (related but distinct) gives individuals an exit option."}
+{w:"W5",q:"Why does the presence of Southern Cyprus (the RoC) constrain Ankara's behaviour in the North?",opts:["Because Southern Cyprus (the RoC) has a treaty right to administer institutions in the North.","Because EU membership next door creates a democratic yardstick: heavy-handed crackdowns push Turkish Cypriots toward the South.","Because UN resolutions order Ankara to follow RoC law in the North.","Because the RoC controls the TRNC's energy supply.","Because Turkish Cypriots vote in RoC elections, so Ankara must court them."],ans:1,why:"The yardstick mechanism: visible EU prosperity and rights next door raise the price of authoritarian imposition. The passport loophole (related but distinct) gives individuals an exit option."}
 ];
 
 // ================= SCENARIOS =================
@@ -736,6 +777,85 @@ function chkRender(){
 function chkCount(){const st=db.get("check")||{};const done=Object.values(st).filter(Boolean).length;$("#chkcount").textContent=done+" of "+CHECKITEMS.length+" checked — "+(CHECKITEMS.length-done)+" to go";}
 $("#chkreset").addEventListener("click",()=>{if(confirm("Clear all checklist ticks?")){db.del("check");chkRender()}});
 chkRender();
+
+// ---- essay studio ----
+const ES={theme:0};
+const ESKEYS=[
+ [[/veto/i,"the veto"],[/security council|unsc/i,"Security Council"],[/\bp5\b|permanent five|permanent member/i,"P5 / permanent members"],[/great.?power consensus/i,"great-power consensus"],[/universalis/i,"universalism"],[/collective security/i,"collective security"],[/legitim/i,"legitimacy"],[/\breform/i,"reform"],[/realis/i,"Realism"],[/liberal/i,"Liberalism"]],
+ [[/globaliz/i,"globalization"],[/interconnect/i,"interconnectedness"],[/hyper.?global/i,"hyper-globalist"],[/sceptic|skeptic/i,"sceptic"],[/transformational/i,"transformationalist"],[/interdepend/i,"interdependence"],[/absolute gains/i,"absolute gains"],[/relative gains/i,"relative gains"],[/uneven/i,"uneven effects"],[/\bstate\b/i,"the state"]],
+ [[/patron/i,"patron"],[/client/i,"client"],[/depend/i,"dependence"],[/autonom/i,"autonomy"],[/recogni/i,"recognition"],[/de facto/i,"de facto"],[/freedom house|\b76\b|\b33\b/i,"Freedom House scores"],[/union|ktÖs|ktoeÖs|ktÖS|ktoeÖS/i,"unions"],[/yardstick/i,"yardstick"],[/passport/i,"passport loophole"],[/puppet/i,"puppet state"],[/asymmetric/i,"asymmetric dependence"],[/negotiated bargaining/i,"negotiated bargaining"],[/constructiv/i,"Constructivism"]],
+ [[/unipolar/i,"unipolarity"],[/multipolar/i,"multipolarity"],[/polarit/i,"polarity"],[/capabilit/i,"capabilities"],[/allianc/i,"alliances"],[/brooks|wohlforth/i,"Brooks & Wohlforth"],[/\bgdp\b|military spending/i,"power measurement"],[/global south/i,"Global South"],[/swing force|strategic autonomy/i,"swing force"],[/hegemon/i,"hegemony"]]
+];
+(function(){
+  $("#espicks").innerHTML=THEMES.map((t,i)=>'<button class="filt'+(i===0?" on":"")+'" data-i="'+i+'">'+t.title+'</button>').join("");
+  $$("#espicks .filt").forEach(b=>b.addEventListener("click",()=>{$$("#espicks .filt").forEach(x=>x.classList.remove("on"));b.classList.add("on");esPick(parseInt(b.dataset.i))}));
+  esPick(0);
+})();
+function esPick(i){
+  ES.theme=i;const t=THEMES[i];
+  $("#esprompt").innerHTML="<b>"+t.title+".</b> "+t.prompt;
+  const d=db.get("draft"+i);
+  $("#estext").value=d||"";
+  esStats();
+}
+function esStats(){
+  const txt=$("#estext").value.trim();
+  const w=txt?txt.split(/\s+/).filter(Boolean).length:0;
+  const p=txt?txt.split(/\n\s*\n/).filter(x=>x.trim().split(/\s+/).length>1).length:0;
+  $("#esstats").textContent=w+" words · "+p+" paragraphs";
+}
+$("#estext").addEventListener("input",()=>{esStats();db.set("draft"+ES.theme,$("#estext").value)});
+$("#esclear").addEventListener("click",()=>{if(confirm("Clear this draft? This cannot be undone.")){$("#estext").value="";db.del("draft"+ES.theme);esStats()}});
+$("#escheck").addEventListener("click",esCheck);
+function esBadge(s){return s==="ok"?'<span class="b b-ok">✓</span>':s==="warn"?'<span class="b b-warn">!</span>':'<span class="b b-bad">✗</span>'}
+function esCheck(){
+  const txt=$("#estext").value.trim();
+  const host=$("#esfb");
+  if(!txt){host.innerHTML='<div class="note warn">Write (or paste) your essay first — the coach checks text, not intentions.</div>';return}
+  const words=txt.split(/\s+/).filter(Boolean).length;
+  const paras=txt.split(/\n\s*\n/).map(x=>x.trim()).filter(x=>x.split(/\s+/).length>1);
+  const fb=[];
+  if(words<120)fb.push({s:"bad",t:"Length",m:words+" words. A 10-point essay under exam conditions needs roughly 300–500 words — you cannot fit Point–Evidence–Explanation–Link into less. Keep writing."});
+  else if(words<250)fb.push({s:"warn",t:"Length",m:words+" words. Workable as a first draft; on the exam aim for 300–500 so each body paragraph has room to explain."});
+  else if(words<=650)fb.push({s:"ok",t:"Length",m:words+" words — the right zone for a 35-minute exam essay."});
+  else fb.push({s:"warn",t:"Length",m:words+" words. That is more than fits 35 minutes by hand. Cut description; spend the saved minutes on explanation and the counterargument."});
+  if(paras.length<4)fb.push({s:"bad",t:"Paragraph structure",m:paras.length+" paragraphs detected. Target shape: introduction (with thesis) · two or three body paragraphs · conclusion. Press Enter twice between paragraphs — a wall of text hides your argument."});
+  else fb.push({s:"ok",t:"Paragraph structure",m:paras.length+" paragraphs — the introduction / body / conclusion shape is visible."});
+  const p0=paras[0]||"";
+  const hasConc=/\b(although|while|whilst|despite|even though|admittedly)\b/i.test(p0);
+  const hasBecause=/\bbecause\b/i.test(p0);
+  if(hasConc&&hasBecause)fb.push({s:"ok",t:"Thesis statement",m:"The introduction carries a concession (\u201calthough\u2026\u201d) and a \u201cbecause\u201d clause — the although–claim–because structure. One check remains: the because-clause should name your actual evidence pillars, in the order your body paragraphs will use them."});
+  else if(hasBecause||hasConc)fb.push({s:"warn",t:"Thesis statement",m:"The introduction has "+(hasConc?"a concession but no \u201cbecause\u201d clause.":"a claim but no concession.")+" Strongest form: Although [other side's best point], [your claim] because [evidence 1], [evidence 2], and [evidence 3]."});
+  else fb.push({s:"bad",t:"Thesis statement",m:"No thesis signals in the introduction. The grader should find your position within ten seconds. Use the frame: Although [concession], [claim] because [pillars]."});
+  const markers=(txt.match(/\b(admittedly|however|nevertheless|on the other hand|critics|one might argue|some argue|despite this|it is true that)\b/gi)||[]).length;
+  if(markers===0)fb.push({s:"bad",t:"Counterargument",m:"No concession language found anywhere. A 10-point essay anticipates the opposing view — this is one of the most visible differences between average and top essays. Add: Admittedly, [other side]. However, … because …"});
+  else if(markers===1)fb.push({s:"warn",t:"Counterargument",m:"One concession marker — present but thin. Give the other side its best case in a full sentence before answering it; a dismissed counterargument reads as an ignored one."});
+  else fb.push({s:"ok",t:"Counterargument",m:markers+" concession markers — the essay anticipates the other side. Re-read each: a counterargument must be answered, not just mentioned."});
+  const evid=[[/\b(19|20)\d{2}\b/,"a dated fact"],[/freedom house/i,"Freedom House scores"],[/resolutions?\s+(541|550)/i,"Resolutions 541/550"],[/\b(76|33)\/100\b/,"the 76/100 vs 33/100 scores"],[/\b(1945|1974|1983|2020|2021)\b/,"a key course date"],[/veto/i,"the veto"],[/\b97,?000\b/,"the ~97,000 passports figure"]].filter(r=>r[0].test(txt));
+  if(evid.length===0)fb.push({s:"bad",t:"Evidence",m:"No course evidence detected — no dates, scores, resolution numbers or named facts. An essay without anchors floats. Add at least two specific facts from lectures or the readings."});
+  else if(evid.length<3)fb.push({s:"warn",t:"Evidence",m:"Detected: "+evid.map(e=>e[1]).join(", ")+". Good start — one or two more concrete anchors (a date, a score, a resolution number) would lock each paragraph down."});
+  else fb.push({s:"ok",t:"Evidence",m:"Detected: "+evid.map(e=>e[1]).join(", ")+" — the essay is anchored in course facts."});
+  const expl=(txt.match(/\b(this shows|this means|this demonstrates|which explains|this matters because|as a result|consequently|therefore)\b/gi)||[]).length;
+  if(expl===0)fb.push({s:"warn",t:"Explanation depth",m:'No explanation language found ("this shows that…", "this matters because…"). Explanation is the longest part of PEEL — without it, paragraphs read as lists of facts.'});
+  else if(expl<2)fb.push({s:"warn",t:"Explanation depth",m:"Only "+expl+" explanation marker. Each body paragraph needs at least one \u201cthis shows / this matters because\u201d sentence — that is where the analysis marks live."});
+  else fb.push({s:"ok",t:"Explanation depth",m:expl+" explanation markers — the analytical voice is present."});
+  const last=paras[paras.length-1]||"";
+  if(/\b(ultimately|in conclusion|overall|in sum|to conclude|finally)\b/i.test(last))fb.push({s:"ok",t:"Conclusion",m:"The final paragraph reads like a conclusion. Two final checks: it should restate the thesis in NEW words (never copy the introduction), and it should answer \u201cso what?\u201d for world politics."});
+  else fb.push({s:"bad",t:"Conclusion",m:"The last paragraph has no conclusion signals. End with: Ultimately, [your claim in new words] — a lesson that reaches beyond [the case] to [wider issue in world politics]."});
+  const vs=ESKEYS[ES.theme];const used=[],missing=[];
+  vs.forEach(v=>{(v[0].test(txt)?used:missing).push(v[1])});
+  let vh='<div class="fb-chips ok-chips">'+used.map(u=>"<span>"+u+"</span>").join("")+"</div>";
+  if(missing.length)vh+='<div class="fb-chips miss-chips" style="margin-top:6px">'+missing.map(u=>"<span>"+u+"</span>").join("")+"</div>"+'<p style="margin-top:8px">Work the missing terms in where they genuinely fit — professors reward theoretical application, but never force a term that does not belong to the point.</p>';
+  fb.push({s:used.length>=3?"ok":"warn",t:"Theory vocabulary — "+used.length+" of "+vs.length+" course terms used",m:vh});
+  const sents=txt.split(/[.!?]+/).map(x=>x.trim()).filter(x=>x.split(/\s+/).length>2);
+  const avg=sents.length?Math.round(words/sents.length):0;
+  if(avg>40)fb.push({s:"warn",t:"Sentence length",m:"Average sentence ≈ "+avg+" words. Long sentences hide the argument — especially from a grader reading hundreds of essays, and especially for a writer working in a second language. Split them; aim for 15–25."});
+  else fb.push({s:"ok",t:"Sentence length",m:"Average sentence ≈ "+avg+" words — inside the readable 15–25 range."});
+  const red=fb.filter(f=>f.s==="bad").length,warn=fb.filter(f=>f.s==="warn").length;
+  const verdict=red===0?(warn===0?"All structural signals green. Now the part the coach cannot see: re-read your argument and ask whether each Explanation really proves its Point.":"No red flags — fix the amber items and this skeleton is exam-ready."):(red+" red flag"+(red>1?"s":"")+" to fix before anything else — these cost the most marks.");
+  host.innerHTML='<div class="card"><div class="bp-title"><span>Structure check — '+THEMES[ES.theme].title+'</span><span>'+red+' red · '+warn+' amber</span></div><div class="note" style="margin:12px 0 4px">'+verdict+'</div>'+fb.map(f=>'<div class="fbitem">'+esBadge(f.s)+'<div><h4>'+f.t+'</h4><p>'+f.m+'</p></div></div>').join("")+'</div><p style="margin-top:12px;font-size:13.5px;color:var(--slate)">Reminder: this is a structure coach, not a grader. It checks what a grader can see in seconds — the skeleton. The quality of your reasoning is still yours to build.</p>';
+  host.scrollIntoView({behavior:"smooth",block:"start"});
+}
 
 // ---- progress line ----
 function updateProgress(){
