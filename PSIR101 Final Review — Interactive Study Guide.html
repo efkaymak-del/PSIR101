@@ -1,0 +1,1381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PSIR 101 · Final Review — Autumn 2026–27</title>
+<meta name="description" content="Interactive final-exam study guide for PSIR 101 Introduction to Global Politics: twelve module notes, mock quizzes, a team game show and a PEEL essay lab.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+/* PSIR 101 — Final Review. Design system: exam blue-book meets scoreboard. */
+:root{
+  --paper:#f4efe2;
+  --paper-deep:#ebe4d3;
+  --panel:#fbf8ef;
+  --ink:#141b2b;
+  --ink-soft:#3c4659;
+  --muted:#6b7280;
+  --line:#d5cdb8;
+  --line-strong:#b8ae94;
+  --blue:#1d4e89;
+  --blue-deep:#12345e;
+  --red:#a8322a;
+  --gold:#b8862b;
+  --teal:#1d6b5e;
+  --plum:#5b2c53;
+  --shadow:0 1px 0 rgba(20,27,43,.06), 0 12px 30px -18px rgba(20,27,43,.35);
+  --serif:"Newsreader","Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --sans:"Archivo","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Consolas,monospace;
+  --r:3px;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--serif);font-size:17px;line-height:1.55;
+  -webkit-font-smoothing:antialiased;text-wrap:pretty;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
+  background:
+    repeating-linear-gradient(0deg,rgba(20,27,43,.018) 0 1px,transparent 1px 26px),
+    radial-gradient(120% 90% at 100% 0%,rgba(184,134,43,.10),transparent 55%);
+}
+a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:2px}
+button{font-family:inherit;cursor:pointer}
+::selection{background:rgba(29,78,137,.18)}
+
+/* ---------- masthead ---------- */
+.masthead{position:relative;z-index:2;border-bottom:1px solid var(--line-strong);background:linear-gradient(180deg,var(--paper) 0%,rgba(244,239,226,.96) 100%)}
+.mast-inner{max-width:1180px;margin:0 auto;padding:26px 28px 0}
+.kicker{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;font-family:var(--sans);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft)}
+.kicker .dot{width:5px;height:5px;background:var(--red);display:inline-block;transform:translateY(-2px)}
+h1.title{font-family:var(--serif);font-weight:500;font-size:clamp(34px,5vw,62px);line-height:.98;letter-spacing:-.02em;margin:14px 0 10px;max-width:16ch}
+h1.title em{font-style:italic;color:var(--blue)}
+.deck{max-width:62ch;color:var(--ink-soft);font-size:18px;margin:0 0 22px}
+nav.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;border-top:1px solid var(--line);margin-top:6px}
+nav.tabs::-webkit-scrollbar{display:none}
+.tab{
+  appearance:none;background:none;border:0;border-bottom:2px solid transparent;
+  padding:14px 16px 13px;font-family:var(--sans);font-size:12px;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--ink-soft);white-space:nowrap;transition:color .15s,border-color .15s;
+}
+.tab:hover{color:var(--ink)}
+.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--red)}
+.tab .n{font-family:var(--mono);font-size:10px;color:#9a8f76;margin-right:7px}
+.tab[aria-selected="true"] .n{color:var(--red)}
+
+/* ---------- layout ---------- */
+main{position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:34px 28px 90px}
+.view{display:none;animation:fade .28s ease}
+.view.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.lede{max-width:64ch;font-size:18px;color:var(--ink-soft)}
+h2{font-weight:500;font-size:clamp(26px,3.2vw,38px);letter-spacing:-.015em;line-height:1.08;margin:0 0 8px}
+h3{font-size:23px;font-weight:500;margin:0 0 6px;letter-spacing:-.01em}
+h4{font-family:var(--sans);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--red);margin:0 0 8px;font-weight:600}
+.small{font-size:15px;color:var(--muted)}
+.rule{height:1px;background:var(--line);border:0;margin:26px 0}
+hr.hair{border:0;border-top:1px solid var(--line);margin:20px 0}
+
+/* ---------- brief ---------- */
+.brief-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:30px;align-items:start}
+.target{background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow);padding:24px 26px}
+.target .big{font-size:64px;line-height:1;letter-spacing:-.03em;font-weight:500}
+.target .big span{font-size:26px;color:var(--muted)}
+.target p{margin:6px 0 0;color:var(--ink-soft)}
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line);margin-top:18px;padding-top:16px}
+.stat{padding-right:12px}
+.stat b{display:block;font-family:var(--mono);font-size:22px;font-weight:500}
+.stat span{font-family:var(--sans);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.plan{counter-reset:step}
+.plan li{list-style:none;position:relative;padding:9px 0 9px 36px;border-bottom:1px dotted var(--line)}
+.plan li::before{counter-increment:step;content:counter(step,decimal-leading-zero);position:absolute;left:0;top:10px;font-family:var(--mono);font-size:11px;color:var(--red)}
+.coverage{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:12px}
+.cov{background:var(--panel);padding:12px 14px;text-align:left;border:0;display:block;width:100%;transition:background .15s}
+.cov:hover{background:#fffdf7}
+.cov .w{font-family:var(--mono);font-size:10px;color:var(--red);letter-spacing:.08em}
+.cov .t{display:block;font-size:15px;margin-top:2px;line-height:1.25}
+
+/* ---------- modules ---------- */
+.mod-nav{position:sticky;top:0;z-index:5;background:rgba(244,239,226,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:9px 0;margin:-34px 0 26px}
+.mod-nav select{width:100%;max-width:420px;font-family:var(--sans);font-size:13px;padding:8px 10px;border:1px solid var(--line-strong);background:var(--panel);color:var(--ink);border-radius:var(--r)}
+.module{scroll-margin-top:70px;background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow);margin:0 0 26px;padding:0}
+.mod-head{display:grid;grid-template-columns:92px 1fr auto;gap:18px;align-items:start;padding:22px 26px 18px;border-bottom:1px solid var(--line)}
+.mod-no{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--muted);padding-top:7px}
+.mod-no b{display:block;font-size:34px;line-height:1;color:var(--blue);font-weight:400;letter-spacing:-.04em;margin-top:4px}
+.mod-title{font-size:clamp(21px,2.4vw,28px);line-height:1.12;margin:0;font-weight:500}
+.mod-sub{font-size:15px;color:var(--muted);margin:5px 0 0;font-style:italic}
+.mod-flag{font-family:var(--sans);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line-strong);padding:4px 7px;white-space:nowrap}
+.mod-body{padding:20px 26px 24px}
+.idea{display:grid;grid-template-columns:120px 1fr;gap:16px;margin-bottom:20px}
+.idea h4{margin:2px 0 0}
+.idea p{margin:0;font-size:19px;line-height:1.45}
+.terms{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin:18px 0}
+.term{background:#fffdf8;padding:11px 13px}
+.term dt{font-family:var(--sans);font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--blue-deep);font-weight:600;margin-bottom:2px}
+.term dd{margin:0;font-size:15px;color:var(--ink-soft);line-height:1.42}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:18px}
+.say{border-top:2px solid var(--ink);padding-top:10px}
+.say ul{margin:8px 0 0;padding-left:18px}
+.say li{margin-bottom:7px;font-size:15.5px;line-height:1.45}
+.trap{border-top:2px solid var(--red);padding-top:10px}
+.trap ul{margin:8px 0 0;padding-left:0;list-style:none}
+.trap li{position:relative;padding-left:19px;margin-bottom:8px;font-size:15px;color:var(--ink-soft);line-height:1.45}
+.trap li::before{content:"!";position:absolute;left:0;top:0;font-family:var(--mono);font-size:11px;color:var(--red);border:1px solid var(--red);width:13px;height:13px;line-height:12px;text-align:center;border-radius:50%}
+.reads{margin-top:18px;padding-top:12px;border-top:1px dotted var(--line);font-size:14px;color:var(--muted)}
+.reads b{font-family:var(--sans);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);margin-right:6px}
+.check{margin-top:16px;background:var(--paper-deep);padding:14px 16px;border:1px solid var(--line)}
+.check .q{font-size:15.5px;margin:0 0 8px}
+.check .a{font-size:14.5px;color:var(--ink-soft);display:none;border-top:1px dotted var(--line-strong);padding-top:8px;margin-top:8px}
+.check.open .a{display:block}
+.check button{appearance:none;background:none;border:0;padding:0;font-family:var(--sans);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--blue);border-bottom:1px solid var(--blue)}
+.mod-foot{display:flex;gap:10px;flex-wrap:wrap;padding:0 26px 22px}
+.mod-foot button{appearance:none;border:1px solid var(--line-strong);background:transparent;padding:8px 12px;font-family:var(--sans);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
+.mod-foot button:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+
+/* ---------- quiz lab ---------- */
+.quiz-wrap{display:grid;grid-template-columns:250px 1fr;gap:26px;align-items:start}
+.chips{display:flex;flex-direction:column;gap:1px;background:var(--line);border:1px solid var(--line);position:sticky;top:14px}
+.chip{appearance:none;background:var(--panel);border:0;text-align:left;padding:10px 12px;font-family:var(--sans);font-size:12.5px;color:var(--ink);display:flex;justify-content:space-between;gap:8px}
+.chip:hover{background:#fffdf7}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.chip .c{font-family:var(--mono);font-size:10px;opacity:.6}
+.quiz-stage{background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow);min-height:380px;padding:26px 28px}
+.qmeta{display:flex;justify-content:space-between;align-items:center;font-family:var(--sans);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+.qbar{height:2px;background:var(--line);margin-bottom:22px;position:relative;overflow:hidden}
+.qbar i{position:absolute;inset:0 auto 0 0;background:var(--red);width:0;transition:width .3s}
+.qtext{font-size:clamp(19px,2.2vw,24px);line-height:1.3;margin:0 0 20px}
+.opts{display:grid;gap:8px}
+.opt{appearance:none;display:grid;grid-template-columns:26px 1fr;gap:12px;align-items:start;text-align:left;background:#fffdf8;border:1px solid var(--line);padding:12px 14px;font-family:var(--sans);font-size:14.5px;color:var(--ink);transition:border-color .12s,background .12s;line-height:1.4}
+.opt:hover:not(:disabled){border-color:var(--ink);background:#fff}
+.opt .k{font-family:var(--mono);font-size:11px;color:var(--muted);border:1px solid var(--line-strong);width:22px;height:22px;line-height:20px;text-align:center}
+.opt.right{border-color:var(--teal);background:rgba(29,107,94,.08)}
+.opt.right .k{border-color:var(--teal);color:var(--teal)}
+.opt.wrong{border-color:var(--red);background:rgba(168,50,42,.07)}
+.opt.wrong .k{border-color:var(--red);color:var(--red)}
+.opt:disabled{cursor:default}
+.explain{margin-top:16px;border-top:1px solid var(--line);padding-top:14px;font-size:15px;color:var(--ink-soft);display:none}
+.explain.show{display:block;animation:fade .2s ease}
+.explain b{font-family:var(--sans);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);display:block;margin-bottom:4px}
+.qfoot{display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:12px}
+.btn{appearance:none;border:1px solid var(--ink);background:var(--ink);color:var(--paper);padding:10px 18px;font-family:var(--sans);font-size:11px;letter-spacing:.13em;text-transform:uppercase}
+.btn:hover{background:var(--blue-deep);border-color:var(--blue-deep)}
+.btn:focus-visible,.opt:focus-visible,.tile:focus-visible,.tab:focus-visible,.chip:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--paper)}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.btn.small{padding:7px 12px;font-size:10px}
+.score-line{font-family:var(--mono);font-size:12px;color:var(--ink-soft)}
+.result{padding:10px 0}
+.result .rbig{font-size:70px;line-height:1;font-weight:500;letter-spacing:-.04em}
+.result .rbig span{font-size:22px;color:var(--muted)}
+.band{display:inline-block;font-family:var(--sans);font-size:10px;letter-spacing:.16em;text-transform:uppercase;padding:4px 8px;border:1px solid currentColor;margin-top:10px}
+.review{margin-top:18px;border-top:1px solid var(--line)}
+.review details{border-bottom:1px dotted var(--line);padding:9px 0;font-size:14.5px}
+.review summary{cursor:pointer;font-family:var(--sans);font-size:13px;color:var(--ink-soft)}
+.review .rv{padding:8px 0 0 0;color:var(--ink-soft)}
+
+/* ---------- rapid fire ---------- */
+.setup{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+.setup-card{background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow);padding:22px 24px}
+.field{margin-bottom:16px}
+.field label{display:block;font-family:var(--sans);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.field input,.field select{width:100%;padding:9px 10px;border:1px solid var(--line-strong);background:#fffdf8;font-family:var(--sans);font-size:14px;color:var(--ink)}
+.team-inputs{display:grid;gap:8px}
+.team-inputs input{width:100%}
+.arena{background:var(--blue-deep);color:#f4efe2;border:1px solid var(--blue-deep);min-height:520px;padding:28px 30px;position:relative;overflow:hidden}
+.arena::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(90% 60% at 50% -10%,rgba(255,255,255,.12),transparent 60%)}
+.arena-top{display:flex;justify-content:space-between;align-items:center;font-family:var(--sans);font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;color:rgba(244,239,226,.62);position:relative;z-index:1}
+.timer{height:6px;background:rgba(255,255,255,.14);margin:14px 0 26px;position:relative;overflow:hidden}
+.timer i{position:absolute;inset:0 auto 0 0;width:100%;background:var(--gold);transition:width .25s linear}
+.qbox{position:relative;z-index:1;min-height:110px}
+.arena .qtext{color:#fbf8ef;font-size:clamp(23px,3vw,34px);max-width:30ch;margin:0 0 24px}
+.arena .opts{grid-template-columns:1fr 1fr;gap:10px}
+.tile{appearance:none;display:flex;gap:12px;align-items:center;text-align:left;padding:16px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.05);color:#f4efe2;font-family:var(--sans);font-size:15px;line-height:1.3;transition:transform .1s,background .12s;min-height:78px}
+.tile:hover:not(:disabled){background:rgba(255,255,255,.12)}
+.tile .shape{width:26px;height:26px;flex:0 0 26px;display:grid;place-items:center;font-size:12px;border:1px solid currentColor}
+.tile.t0{color:#e8d9b5}.tile.t1{color:#a9c7e8}.tile.t2{color:#e0a99f}.tile.t3{color:#a9ded2}
+.tile.right{background:#f4efe2;color:var(--blue-deep);border-color:#f4efe2}
+.tile.right .shape{border-color:var(--blue-deep)}
+.tile.dim{opacity:.35}
+.arena-foot{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:22px;position:relative;z-index:1;flex-wrap:wrap}
+.arena .btn{background:#f4efe2;color:var(--blue-deep);border-color:#f4efe2}
+.arena .btn.ghost{background:transparent;color:#f4efe2;border-color:rgba(255,255,255,.4)}
+.reveal-note{font-family:var(--sans);font-size:14px;line-height:1.55;color:rgba(244,239,226,.94);margin-top:14px;border-left:2px solid var(--gold);padding-left:12px;max-width:70ch;position:relative;z-index:1;display:none}
+.reveal-note.show{display:block}
+.scores{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;position:relative;z-index:1}
+.score-chip{border:1px solid rgba(255,255,255,.28);padding:7px 11px;font-family:var(--sans);font-size:12px;display:flex;gap:10px;align-items:center}
+.score-chip b{font-family:var(--mono);font-size:15px;font-weight:500;color:#e8d9b5}
+.award{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px;position:relative;z-index:1}
+.award button{appearance:none;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.35);color:#f4efe2;padding:6px 10px;font-family:var(--sans);font-size:11.5px}
+.award button.on{background:#e8d9b5;color:var(--blue-deep);border-color:#e8d9b5}
+.podium{display:flex;align-items:flex-end;gap:14px;height:260px;margin:40px 0 10px;position:relative;z-index:1}
+.pod{flex:1;display:flex;flex-direction:column;justify-content:flex-end;text-align:center}
+.pod .bar{background:linear-gradient(180deg,#e8d9b5,#b8862b);min-height:8px;transition:height .8s cubic-bezier(.2,.8,.2,1);position:relative}
+.pod .bar span{position:absolute;top:-24px;left:0;right:0;font-family:var(--mono);font-size:13px;color:#f4efe2}
+.pod .nm{font-family:var(--sans);font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-top:10px;color:rgba(244,239,226,.85)}
+
+/* ---------- essay lab ---------- */
+.peel{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin:18px 0 26px}
+.peel>div{background:var(--panel);padding:18px 16px}
+.peel .L{font-family:var(--serif);font-size:46px;line-height:1;color:var(--blue);opacity:.35}
+.peel h4{margin:4px 0 6px;color:var(--ink)}
+.peel p{margin:0;font-size:14.5px;color:var(--ink-soft);line-height:1.45}
+.model{background:var(--panel);border:1px solid var(--line);padding:26px 28px;margin-top:18px}
+.model p.para{font-size:17.5px;line-height:1.75;margin:0 0 16px}
+.model .mark{cursor:pointer;border-bottom:1px dotted var(--red)}
+.model .mark:hover{background:rgba(168,50,42,.07)}
+.annotations{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:14px}
+.annotations div{background:#fffdf8;padding:9px 12px;font-family:var(--sans);font-size:12.5px;color:var(--ink-soft);display:none}
+.annotations.show div{display:block}
+.annotations b{color:var(--red);letter-spacing:.08em;text-transform:uppercase;font-size:10px;margin-right:6px}
+.sentences{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:22px}
+.sent h4{color:var(--blue)}
+.sent ul{margin:0;padding:0;list-style:none}
+.sent li{font-size:14.5px;padding:8px 0;border-bottom:1px dotted var(--line);color:var(--ink-soft)}
+.sent li em{font-style:italic;color:var(--ink)}
+.builder{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.blk{background:var(--panel);border:1px solid var(--line);padding:12px 14px}
+.blk label{display:flex;justify-content:space-between;font-family:var(--sans);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--red);margin-bottom:6px}
+.blk label span{color:var(--muted);letter-spacing:0}
+.blk textarea{width:100%;min-height:96px;border:0;background:transparent;font-family:var(--serif);font-size:15.5px;line-height:1.5;color:var(--ink);resize:vertical;outline:none}
+.blk.p1{grid-column:1/-1}
+.blk.p1 textarea{min-height:64px}
+.diagnosis{margin-top:14px;border:1px solid var(--line);background:var(--paper-deep);padding:14px 16px;font-family:var(--sans);font-size:13px;color:var(--ink-soft);min-height:64px}
+.diagnosis ul{margin:6px 0 0;padding-left:18px}
+.diagnosis .ok{color:var(--teal)}
+.diagnosis .bad{color:var(--red)}
+.rubric{width:100%;border-collapse:collapse;margin-top:14px;font-family:var(--sans);font-size:13px}
+.rubric th,.rubric td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.rubric th{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.rubric td.n{font-family:var(--mono);color:var(--red);width:46px}
+.prompts{display:grid;gap:12px;margin-top:16px}
+.prompt{border:1px solid var(--line);background:var(--panel);padding:16px 18px}
+.prompt .src{font-family:var(--sans);font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--red);margin-bottom:5px}
+.prompt p{margin:0 0 8px;font-size:15.5px;line-height:1.45}
+.prompt .must{font-size:13.5px;color:var(--ink-soft);margin:0}
+.prompt .must b{font-family:var(--sans);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);margin-right:5px}
+.timerplan{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:12px}
+.timerplan div{background:var(--panel);padding:12px 13px}
+.timerplan b{display:block;font-family:var(--mono);font-size:16px;color:var(--blue)}
+.timerplan span{font-family:var(--sans);font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);display:block;margin-bottom:4px}
+.timerplan p{margin:4px 0 0;font-size:13.5px;color:var(--ink-soft);line-height:1.4}
+
+/* ---------- footer ---------- */
+footer{max-width:1180px;margin:0 auto;padding:26px 28px 60px;border-top:1px solid var(--line);font-family:var(--sans);font-size:11px;letter-spacing:.06em;color:var(--muted);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+
+/* ---------- responsive ---------- */
+@media(max-width:900px){
+  .brief-grid,.quiz-wrap,.setup,.two,.sentences,.builder{grid-template-columns:1fr}
+  .peel,.timerplan{grid-template-columns:1fr 1fr}
+  .terms{grid-template-columns:1fr}
+  .mod-head{grid-template-columns:64px 1fr;padding:18px}
+  .mod-flag{display:none}
+  .mod-body{padding:16px 18px 20px}
+  .idea{grid-template-columns:1fr}
+  .arena .opts{grid-template-columns:1fr}
+  .mast-inner,main{padding-left:18px;padding-right:18px}
+  .chips{flex-direction:row;overflow-x:auto}
+  .chip{white-space:nowrap}
+}
+@media(max-width:560px){
+  .peel,.timerplan,.stat-row{grid-template-columns:1fr}
+  .tile{min-height:64px;font-size:14px}
+}
+@media print{
+  body::before,nav.tabs,.mod-nav,.mod-foot,.qfoot{display:none}
+  .view{display:block!important}
+  .module{break-inside:avoid;box-shadow:none}
+  body{background:#fff}
+}
+
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="mast-inner">
+    <div class="kicker"><span>Eastern Mediterranean University</span><span class="dot"></span><span>PSIR 101 · Introduction to Global Politics</span><span class="dot"></span><span>Autumn 2026–27</span></div>
+    <h1 class="title">Final <em>Review</em></h1>
+    <p class="deck">Everything from Week 1 to Week 12 in one place — the long study guide, per-topic mock quizzes, a team game show, and a PEEL studio for the essays.</p>
+    <nav class="tabs" role="tablist" aria-label="Sections">
+      <button class="tab" role="tab" data-view="brief" aria-selected="true"><span class="n">01</span>Brief</button>
+      <button class="tab" role="tab" data-view="modules" aria-selected="false"><span class="n">02</span>Study guide</button>
+      <button class="tab" role="tab" data-view="quiz" aria-selected="false"><span class="n">03</span>Mock quizzes</button>
+      <button class="tab" role="tab" data-view="game" aria-selected="false"><span class="n">04</span>Rapid fire</button>
+      <button class="tab" role="tab" data-view="essay" aria-selected="false"><span class="n">05</span>Essay lab</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- ============ BRIEF ============ -->
+  <section class="view active" id="view-brief" role="tabpanel">
+    <div class="brief-grid">
+      <div>
+        <h2>Twelve weeks, one argument.</h2>
+        <p class="lede">The final is cumulative and carries 40 per cent. It rewards the student who can move between cases with a single line of argument — who decides, on what basis, and with what limits — not the one who memorised twelve separate weeks.</p>
+        <hr class="hair">
+        <h4>How to use this</h4>
+        <ol class="plan">
+          <li><b>Read the study guide straight through once.</b> Two hours. Do not take notes yet — find the thread first.</li>
+          <li><b>Take each mock quiz cold.</b> Six questions per topic. Where you miss, read the explanation, then the module again.</li>
+          <li><b>Run Rapid Fire with the class.</b> Teams, timer, scoreboard. It surfaces the gaps that reading hides.</li>
+          <li><b>Write one full PEEL paragraph a day in the Essay Lab.</b> Four sentences, annotated, then diagnose it.</li>
+          <li><b>Do the timed plan last.</b> Six minutes of planning on an unseen prompt, three times. That is the skill the exam actually tests.</li>
+        </ol>
+      </div>
+      <div>
+        <div class="target">
+          <div class="big">40<span>%</span></div>
+          <p>The final examination's weight in the course. Midterm 30, final 40, lecture participation 10, tutorial participation 5, tutorial assignments 15.</p>
+          <div class="stat-row">
+            <div class="stat"><b>12</b><span>Modules</span></div>
+            <div class="stat"><b>66</b><span>Quiz items</span></div>
+            <div class="stat"><b>4</b><span>PEEL moves</span></div>
+          </div>
+        </div>
+        <div class="target" style="margin-top:18px">
+          <h4 style="color:var(--blue)">The one-line thesis</h4>
+          <p style="font-size:17px;color:var(--ink)">World politics is the contest over authority in a system that has no government — and every week of this course is a different site of that contest.</p>
+        </div>
+      </div>
+    </div>
+    <hr class="rule">
+    <h4>Coverage map</h4>
+    <p class="small" style="margin-top:0">Jump straight to a week. Weeks 1–5 were examined at the midterm; the final is cumulative, so they remain fair game.</p>
+    <div class="coverage" id="coverage"></div>
+  </section>
+
+  <!-- ============ MODULES ============ -->
+  <section class="view" id="view-modules" role="tabpanel">
+    <div class="mod-nav"><select id="mod-jump" aria-label="Jump to module"><option value="">Jump to a week…</option></select></div>
+    <div id="modules"></div>
+  </section>
+
+  <!-- ============ QUIZ ============ -->
+  <section class="view" id="view-quiz" role="tabpanel">
+    <h2>Mock quizzes</h2>
+    <p class="lede" style="margin-bottom:24px">Six items per topic, written in the register of the midterm paper. Answer, read the explanation, then retry only what you missed.</p>
+    <div class="quiz-wrap">
+      <div class="chips" id="quiz-chips"></div>
+      <div class="quiz-stage" id="quiz-stage"></div>
+    </div>
+  </section>
+
+  <!-- ============ GAME ============ -->
+  <section class="view" id="view-game" role="tabpanel">
+    <h2>Rapid fire</h2>
+    <p class="lede" style="margin-bottom:24px">A Kahoot-style team showdown for the last class. One screen, two to four teams, twenty seconds a question. Teams answer on paper, then the host reveals and awards.</p>
+    <div id="game-setup" class="setup">
+      <div class="setup-card">
+        <h4>Match setup</h4>
+        <div class="field"><label for="g-teams">Number of teams</label>
+          <select id="g-teams"><option value="2">2 teams</option><option value="3">3 teams</option><option value="4" selected>4 teams</option></select></div>
+        <div class="field"><label for="g-rounds">Rounds</label>
+          <select id="g-rounds"><option value="10">10 questions</option><option value="14">14 questions</option><option value="20" selected>20 questions</option></select></div>
+        <div class="field"><label for="g-time">Seconds per question</label>
+          <select id="g-time"><option value="10">10 seconds</option><option value="20" selected>20 seconds</option><option value="30">30 seconds</option></select></div>
+        <div class="field"><label>Team names</label><div class="team-inputs" id="team-inputs"></div></div>
+      </div>
+      <div class="setup-card">
+        <h4>Rules</h4>
+        <ul style="margin:0;padding-left:18px;color:var(--ink-soft);font-size:15px;line-height:1.5">
+          <li style="margin-bottom:9px">Teams write their answer on paper or a whiteboard, and lock it before the timer ends.</li>
+          <li style="margin-bottom:9px">Correct answer inside the time: <b>1,000 points</b>, less 40 for every second used. Correct but late: 400.</li>
+          <li style="margin-bottom:9px">Wrong answer: 0. No negative marking — guess.</li>
+          <li style="margin-bottom:9px">Host taps the teams that got it, then reveals. The explanation is the teaching moment — read it aloud.</li>
+          <li>Podium at the end. Winner sets the next revision topic.</li>
+        </ul>
+        <button class="btn" id="g-start" style="margin-top:18px">Start match</button>
+      </div>
+    </div>
+    <div id="game-arena" hidden></div>
+  </section>
+
+  <!-- ============ ESSAY ============ -->
+  <section class="view" id="view-essay" role="tabpanel">
+    <h2>The essay lab</h2>
+    <p class="lede" style="margin-bottom:24px">Part B is where the marks separate. The examiners are not counting facts — they are watching for a claim, evidence that supports it, a mechanism that explains it, and a link back to the question.</p>
+
+    <h4>PEEL, for political science</h4>
+    <div class="peel">
+      <div><div class="L">P</div><h4>Point</h4><p>One contestable claim that answers the question. Not a topic sentence — an argument. <em>“The veto is a design feature: enforcement was only accepted on condition it could not be turned on the P5.”</em></p></div>
+      <div><div class="L">E</div><h4>Evidence</h4><p>A specific case, text, article or number. Cite it precisely enough that a sceptic could check it. <em>“Article 108 requires P5 ratification; the Council has not been enlarged since 1965, and permanent membership has never changed.”</em></p></div>
+      <div><div class="L">E</div><h4>Explanation</h4><p>The mechanism. Why does the evidence support the point? This is where analysis lives — and where most answers stop too early. <em>“Because the P5 can veto the amendment that would dilute them, reform is structurally self-blocking.”</em></p></div>
+      <div><div class="L">L</div><h4>Link</h4><p>Return to the question and to your thesis. Signpost the next move. <em>“Weakness, then, is not accidental — which is why the UN's failures are predictable rather than surprising.”</em></p></div>
+    </div>
+
+    <h4>An annotated paragraph</h4>
+    <div class="model">
+      <p class="para" id="model-para">Human rights are universal in scope but selective in enforcement, and the gap is structural rather than moral. <span class="mark" data-a="0">The 1948 Declaration proclaims rights for all persons, yet the binding machinery runs through states</span>: the two 1966 covenants oblige governments, and the Security Council authorises coercion only when the P5 permit it. <span class="mark" data-a="1">The result is that the norm against atrocity is strongest where the geopolitics is cheapest — Kosovo and Libya produced action, Syria produced vetoes</span>. <span class="mark" data-a="2">This is not hypocrisy but architecture: a rights regime built inside sovereignty inherits sovereignty's distribution of power</span>. <span class="mark" data-a="3">The enforcement gap therefore limits the norm without destroying it — which is why R2P's third pillar remains a promise the system cannot reliably keep</span>.</p>
+      <div class="annotations" id="annotations">
+        <div><b>Evidence</b>Date and instrument — precise, checkable, and placed at the point of need.</div>
+        <div><b>Evidence</b>A comparative pair, not a list. Two cases chosen because they differ on the variable that matters.</div>
+        <div><b>Explanation</b>Names the mechanism: sovereignty distributes enforcement capacity. This is the sentence that earns analysis marks.</div>
+        <div><b>Link</b>Returns to the question's terms — ‘selective’ and ‘universal’ — and states a judgement.</div>
+      </div>
+      <button class="btn ghost small" id="toggle-ann" style="margin-top:14px">Show annotations</button>
+    </div>
+
+    <div class="sentences">
+      <div class="sent"><h4>Opening moves</h4><ul>
+        <li><em>“The claim that ___ is only partly right: it explains ___, but not ___.”</em></li>
+        <li><em>“To answer this, we need to separate two things that are usually conflated: ___ and ___.”</em></li>
+        <li><em>“The strongest version of the argument is not ___, but ___.”</em></li>
+        <li><em>“Judged by ___, the balance tilts towards ___.”</em></li>
+      </ul></div>
+      <div class="sent"><h4>Analysis moves</h4><ul>
+        <li><em>“The mechanism is ___: when ___, actors face an incentive to ___.”</em></li>
+        <li><em>“This is not merely ___; it changes the distribution of ___.”</em></li>
+        <li><em>“The evidence cuts both ways: it supports ___ while undermining ___.”</em></li>
+        <li><em>“The limit of this explanation is that it cannot account for ___.”</em></li>
+        <li><em>“If that were true, we would expect ___ — and we do not observe it.”</em></li>
+      </ul></div>
+    </div>
+
+    <hr class="rule">
+    <h4>Build a paragraph</h4>
+    <p class="small" style="margin-top:0">Write one PEEL paragraph for the prompt you have chosen below. The diagnosis is mechanical, not a grade — it checks for the moves, not the quality of your judgement.</p>
+    <div class="builder">
+      <div class="blk p1"><label>Point <span id="w-p">0 words</span></label><textarea id="t-p" placeholder="One contestable claim that answers the question…"></textarea></div>
+      <div class="blk"><label>Evidence <span id="w-e1">0 words</span></label><textarea id="t-e1" placeholder="A case, a text, a date, a number…"></textarea></div>
+      <div class="blk"><label>Explanation <span id="w-e2">0 words</span></label><textarea id="t-e2" placeholder="The mechanism: why does that evidence support the point?"></textarea></div>
+      <div class="blk p1"><label>Link <span id="w-l">0 words</span></label><textarea id="t-l" placeholder="Return to the question and to your thesis…"></textarea></div>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+      <button class="btn" id="diagnose">Diagnose paragraph</button>
+      <button class="btn ghost" id="clear-builder">Clear</button>
+    </div>
+    <div class="diagnosis" id="diagnosis">Your diagnosis will appear here. Aim for 90–140 words in total, with the explanation as the longest move.</div>
+
+    <hr class="rule">
+    <h4>Marking guide — 20 marks</h4>
+    <table class="rubric">
+      <thead><tr><th>Marks</th><th>Criterion</th><th>What it rewards</th></tr></thead>
+      <tbody>
+        <tr><td class="n">5</td><td>Knowledge</td><td>Accurate concepts, thinkers and cases used where they matter — not name-dropped.</td></tr>
+        <tr><td class="n">6</td><td>Analysis</td><td>A mechanism is named and defended; counter-arguments are met, not ignored.</td></tr>
+        <tr><td class="n">4</td><td>Evidence</td><td>Specific and checkable: article, date, ruling, case, figure. Comparison over enumeration.</td></tr>
+        <tr><td class="n">5</td><td>Structure and expression</td><td>Thesis in the first paragraph; each paragraph one move; a conclusion that answers, not summarises.</td></tr>
+      </tbody>
+    </table>
+
+    <hr class="rule">
+    <h4>Prompt bank</h4>
+    <div class="prompts" id="prompts"></div>
+
+    <hr class="rule">
+    <h4>Time on the day</h4>
+    <p class="small" style="margin-top:0">Scale this to the length of your paper. The proportions matter more than the minutes.</p>
+    <div class="timerplan">
+      <div><span>First</span><b>6 min</b><p>Read every question. Choose before you are committed. Underline the command word — evaluate, assess, discuss.</p></div>
+      <div><span>Then</span><b>8 min</b><p>Plan: thesis in one sentence, three body claims, one case each. Planning is the cheapest mark in the paper.</p></div>
+      <div><span>Then</span><b>~60 min</b><p>Write. One paragraph, one move. Do not stop to polish sentences — finish the argument first.</p></div>
+      <div><span>Last</span><b>10 min</b><p>Check: does the conclusion answer the question? Is every claim evidenced? Fix the verbs, not the font.</p></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>PSIR 101 — Final Review · Autumn 2026–27</span>
+  <span>Built for Erol Kaymak · content follows the course outline, Weeks 1–12</span>
+</footer>
+
+<script>
+/* PSIR 101 — content bank, part 1: modules 1-4 */
+const MODULES = [];
+
+MODULES.push({
+  id:"world-politics", week:"Weeks 1–2", title:"Introduction to World Politics",
+  sub:"What the discipline studies, and the lenses it uses",
+  flag:"Foundation",
+  idea:"World politics is wider than interstate relations: states still matter most, but corporations, NGOs, movements and financial networks now shape outcomes too — and every claim about them is made through a theory.",
+  terms:[
+    ["International Relations","The state-centric study of diplomacy, security, war and alliances between sovereign states."],
+    ["World politics","A broader frame that adds non-state actors, transnational networks and global economic structures."],
+    ["Anarchy","The absence of a central authority above states — not disorder, but a condition of self-help."],
+    ["Sovereignty","Legal equality of states and non-interference in domestic affairs; the organising fiction of the system."],
+    ["Levels of analysis","The choice of focus: individual leaders, domestic politics, or the international system."],
+    ["Multipolarity","Power distributed among three or more great powers; its opposite, unipolarity, means one."]
+  ],
+  say:[
+    "Realism explains continuity: self-help under anarchy makes survival the first interest. Liberalism explains cooperation: institutions reduce uncertainty and make mutual gains visible. Constructivism explains change: interests are not fixed, they are constituted by identities and norms.",
+    "The unipolarity debate is about measurement, not mood. Brooks and Wohlforth argue American primacy persists and ‘multipolarity’ mistakes the spread of capability for the return of peer competitors; Stubb's Foreign Affairs argument is that the West must actively build a new order rather than assume the old one holds.",
+    "Theories are instruments, not teams. A strong exam answer uses two lenses against one case and says what each reveals that the other misses."
+  ],
+  traps:[
+    "‘Anarchy means chaos.’ It means no overarching authority; order can be deep and institutionalised under anarchy.",
+    "Treating globalisation as a synonym for Americanisation, or interdependence as automatically peaceful.",
+    "Naming a theory without using it — a label is not an analysis."
+  ],
+  reads:"Baylis, Smith & Owens, pp. 5–18 · Stubb (2026), ‘The West's Last Chance’ · Brooks & Wohlforth (2023), ‘The Myth of Multipolarity’",
+  check:{q:"Why is ‘anarchy’ not the same as ‘chaos’?",
+    a:"Anarchy describes the absence of a higher authority above states, so states must provide for their own security. That condition is compatible with dense order: law, institutions, alliances, trade regimes and recognised sovereignty all operate without a world government."},
+  quiz:[
+    {q:"Which distinction best separates ‘International Relations’ from ‘world politics’ as the course uses them?",
+     o:["IR studies war; world politics studies peace","IR is state-centric; world politics adds non-state and transnational actors","IR is a theory; world politics is a method","IR is about Europe; world politics is about the Global South"],a:1,
+     w:"The course's opening move: IR's traditional object is sovereign states; world politics widens the cast to corporations, NGOs, movements and networks."},
+    {q:"In realist thought, anarchy produces self-help because:",
+     o:["States are naturally aggressive","No authority above states can guarantee their survival","International law is morally wrong","Leaders prefer bilateral diplomacy"],a:1,
+     w:"The mechanism is structural, not psychological: with no enforcer, each state must rely on its own capabilities, which generates security dilemmas."},
+    {q:"Brooks and Wohlforth's ‘myth of multipolarity’ argues that:",
+     o:["Power is now evenly distributed among five states","American primacy persists and is misread as multipolarity","Military power no longer matters","Globalisation has ended rivalry"],a:1,
+     w:"Their claim is about measurement: concentration of capability in the US remains high, so the multipolarity label overstates the return of peer competitors."},
+    {q:"Which claim is constructivist rather than realist or liberal?",
+     o:["Institutions reduce transaction costs","Survival drives balancing behaviour","Threats are produced by shared ideas and identities, not only capabilities","Trade creates mutual gains"],a:2,
+     w:"Constructivism locates the source of state interest in socially constructed identities and norms — hence ‘anarchy is what states make of it’."},
+    {q:"Choosing to explain a war through the beliefs of a single leader rather than the structure of the system is a choice of:",
+     o:["Level of analysis","Regime type","Method of ratification","Balance of power"],a:0,
+     w:"Individual, domestic and systemic levels are the classic three; each makes different things visible and hides others."},
+    {q:"Sovereignty in international law primarily means:",
+     o:["Untouchable military power","Legal equality of states and non-interference in domestic jurisdiction","Control of international organisations","Economic autarky"],a:1,
+     w:"Sovereignty is a legal status, which is why weak states still hold it and why intervention is argued about in legal terms."}
+  ]
+});
+
+MODULES.push({
+  id:"globalization", week:"Week 3", title:"Globalization of World Politics",
+  sub:"Interconnectedness, its unevenness, and the end of the rules-based order",
+  flag:"Foundation",
+  idea:"Globalisation is the widening, deepening and speeding up of worldwide interconnectedness — plural in its dimensions, uneven in its effects, and politically produced rather than natural.",
+  terms:[
+    ["Globalisation","Held's definition: the widening, deepening and speeding up of interconnectedness across political, economic, military and cultural life."],
+    ["Time–space compression","The shrinkage of distance as a constraint on communication, production and political action."],
+    ["Hyperglobalist / sceptic / transformationalist","Three readings: the state is finished; nothing much changed; the state is being re-made."],
+    ["Interdependence","Mutual sensitivity between economies and societies — compatible with sharply unequal gains."],
+    ["Rules-based order","Governance through agreed rules and institutions rather than raw bargaining power."],
+    ["Great-power competition","Rivalry among major states that subordinates rules to relative advantage."]
+  ],
+  say:[
+    "Globalisation is not one process but four: economic, military, cultural and political — which is why it can deepen trade while intensifying security competition.",
+    "The transformationalist position is the strongest exam default: sovereignty is not abolished but disaggregated — states pool, delegate and lose control of some instruments while gaining others.",
+    "Carney's Davos speech and Walt's great-power competition argument belong together: if the rules-based order is ending, the reason is distributive and geopolitical, not that globalisation ‘stopped’."
+  ],
+  traps:[
+    "Declaring globalisation ‘over’ because trade tensions rose — interdependence is being reorganised, not deleted.",
+    "Assuming interdependence pacifies. Asymmetric dependence is a source of leverage (see Week 6).",
+    "Describing globalisation as homogenisation; it also produces differentiation and backlash."
+  ],
+  reads:"Baylis et al., pp. 19–34 · Carney (Jan 2026), ‘The End of the Rules-Based Order’ · Walt (2021), ‘The Age of Great-Power Competition’",
+  check:{q:"Why is the ‘sceptic’ reading of globalisation not simply wrong?",
+    a:"Because it correctly observes that states remain the primary political units, that much economic activity is still domestic, and that globalisation has stalled or reversed before. Its weakness is underestimating how deeply production, finance and communication have been reorganised across borders."},
+  quiz:[
+    {q:"Globalisation is best defined as:",
+     o:["The spread of Western culture","The widening, deepening and speeding up of worldwide interconnectedness","The end of the sovereign state","Free trade agreements"],a:1,
+     w:"Held's definition is the course anchor: a process across multiple dimensions, with no single cause or direction."},
+    {q:"Which pairing is correct?",
+     o:["Hyperglobalists: the state is being re-made","Sceptics: the state remains central and globalisation is overstated","Transformationalists: globalisation is a myth","Sceptics: the state has ended"],a:1,
+     w:"The sceptic camp stresses continuity and the state's enduring primacy; transformationalists see states being restructured rather than replaced."},
+    {q:"Asymmetric interdependence is politically important because it:",
+     o:["Always produces cooperation","Creates leverage for the less dependent side","Eliminates security dilemmas","Makes institutions unnecessary"],a:1,
+     w:"Dependence is a bargaining resource: the side that can absorb disruption better can extract concessions — central to the Turkey–TRNC relationship in Week 6."},
+    {q:"The ‘rules-based order’ refers to:",
+     o:["A world government","Governance through agreed rules and institutions rather than pure power bargaining","A trade bloc","The UN Charter only"],a:1,
+     w:"It is a mode of ordering, not an organisation — which is why its erosion is argued about in terms of behaviour, not membership."},
+    {q:"Carney's 2026 Davos argument, as the course frames it, is that:",
+     o:["Globalisation never happened","The rules-based order is ending and must be rebuilt deliberately","Climate policy should be abandoned","States should adopt autarky"],a:1,
+     w:"The claim is about deliberate order-building: the post-1945 framework is being tested by power politics and needs renewal, not nostalgia."},
+    {q:"Which is the strongest evidence against the hyperglobalist thesis?",
+     o:["Growth of multinational firms","Persistence of borders, citizenship and national taxation","Rising internet use","Growth of global supply chains"],a:1,
+     w:"Hyperglobalism predicts the state's eclipse; borders, tax authority and citizenship rights remain state-controlled and politically decisive."}
+  ]
+});
+
+MODULES.push({
+  id:"ios", week:"Week 4", title:"International Organizations",
+  sub:"Why states delegate, and what IOs do that states cannot",
+  flag:"Institutions",
+  idea:"International organisations are not world government: they are instruments states create, which then acquire autonomy — information, monitoring, agenda-setting — and are only as strong as the rules states are willing to enforce.",
+  terms:[
+    ["International organisation","A formal entity created by treaty or agreement among states, with organs, rules and a secretariat."],
+    ["Delegation","States granting authority to an agent to act on their behalf — to gain credibility and reduce transaction costs."],
+    ["Principal–agent problem","The risk that an agent pursues its own preferences, or is blamed for outcomes principals designed."],
+    ["Regime","Principles, norms, rules and decision procedures around which expectations converge in an issue-area."],
+    ["Collective security","The commitment that aggression against one member is treated as aggression against all."],
+    ["Functional organisation","Agency organised around a technical task (health, aviation, trade) rather than general politics."]
+  ],
+  say:[
+    "IOs matter through three mechanisms: they generate and pool information, they monitor compliance, and they legitimise or delegitimise state conduct. None requires supranational power.",
+    "Delegation is a gamble: states accept short-term constraint to gain long-term credibility — which is why withdrawal and defunding are the sharpest weapons against an IO.",
+    "Hathaway and Shapiro's ‘Might Unmakes Right’ makes the IO debate urgent: if the norm against the use of force has collapsed, institutions built on that norm lose their foundation, not merely their funding."
+  ],
+  traps:[
+    "Calling the UN a world government — it has no independent enforcement capacity and its members are the principals.",
+    "Confusing an IO (treaty-based, state-created) with an NGO (private, voluntary).",
+    "Treating IO failure as proof that institutions never matter — failure is often designed in by the principals."
+  ],
+  reads:"Baylis et al., pp. 319–333 · Hathaway & Shapiro (2025), ‘Might Unmakes Right’ · CFR Backgrounder, ‘The UN Security Council’",
+  check:{q:"If states remain sovereign, why delegate to an organisation at all?",
+    a:"Because delegation solves problems states cannot solve alone: it makes commitments credible, pools information, reduces the cost of monitoring, and lends collective legitimacy. The cost is lost discretion — which is exactly why principals design agents with limited mandates."},
+  quiz:[
+    {q:"Delegation to an international organisation is best understood as:",
+     o:["A surrender of sovereignty","A calculated grant of authority to gain credibility and solve collective problems","A legal fiction with no effects","A requirement of the UN Charter"],a:1,
+     w:"States trade some discretion for credible commitment and lower transaction costs; the grant is usually narrow and revocable."},
+    {q:"The principal–agent problem in IOs refers to:",
+     o:["Rich states dominating poor ones","Agents pursuing their own preferences or being blamed for principals' designs","Judges overruling states","Secretariats writing treaties"],a:1,
+     w:"Both halves matter: agency slack (the agent drifts) and blame-shifting (the principals hide behind the agent)."},
+    {q:"Which is a genuine function of IOs that does not require enforcing power?",
+     o:["Taxing member states","Pooling and verifying information","Commanding national armies","Legislating domestic law"],a:1,
+     w:"Information, monitoring, agenda-setting and legitimation are the core currencies of institutional power."},
+    {q:"A ‘regime’ in IR theory means:",
+     o:["A authoritarian government","Principles, norms, rules and procedures around which expectations converge","A treaty organisation","A balance-of-power system"],a:1,
+     w:"Regimes can exist without a formal organisation — the climate regime long predates and exceeds any single body."},
+    {q:"Hathaway and Shapiro's argument implies that the UN's authority is most threatened by:",
+     o:["Budget shortfalls alone","The collapse of the norm against the use of force","The expansion of the Security Council","Regional organisations"],a:1,
+     w:"Institutions built to institutionalise a norm cannot substitute for the norm itself; if might no longer confront right, the charter's core premise weakens."},
+    {q:"Collective security differs from collective defence because it:",
+     o:["Applies only to democracies","Treats aggression anywhere as a concern for all members","Requires a formal alliance treaty","Relies on nuclear deterrence"],a:1,
+     w:"NATO is collective defence against a named threat; collective security is universal in principle — and therefore hostage to great-power agreement."}
+  ]
+});
+
+MODULES.push({
+  id:"un", week:"Week 5", title:"The United Nations",
+  sub:"Charter, organs, peacekeeping and the veto",
+  flag:"Institutions",
+  idea:"The UN is a club of sovereigns with an unequal core: the General Assembly gives each state one vote, the Security Council gives five states a veto, and that design explains most of what the organisation can and cannot do.",
+  terms:[
+    ["UN Charter (1945)","The founding treaty: sovereign equality, non-use of force (Art. 2(4)), and collective enforcement (Ch. VII)."],
+    ["General Assembly","193 members, one state one vote, resolutions largely recommendatory — but agenda-setting and legitimising."],
+    ["Security Council","15 members, 5 permanent with veto; the only organ that can authorise binding enforcement."],
+    ["Peacekeeping","Consent-based, impartial, minimum-force operations — not enforcement, and not a standing army."],
+    ["Chapter VII","The enforcement chapter: authorises sanctions and military action once a threat to peace is determined."],
+    ["ICJ","The principal judicial organ; hears disputes between states, not prosecutions of individuals."]
+  ],
+  say:[
+    "The veto is a design feature, not a malfunction: the P5 accepted enforcement only on condition they could not be enforced against. Reform therefore requires P5 concurrence twice over — through Charter amendment.",
+    "Peacekeeping's three principles (consent, impartiality, minimum use of force) explain its limits: missions fail where consent evaporates, not because soldiers lack courage.",
+    "Judge the UN by organ and mandate. The GA's voice, the SC's enforcement, the ICJ's judgments and the agencies' technical work are different instruments with different powers."
+  ],
+  traps:[
+    "Confusing the ICJ (state-to-state disputes) with the ICC (individual criminal responsibility — and not a UN organ).",
+    "Saying ‘the UN failed’ without naming which organ, under which chapter, with what mandate.",
+    "Treating a GA resolution as binding law; most are recommendations."
+  ],
+  reads:"Baylis et al., pp. 334–348 · International Crisis Group (2026), ‘10 Conflicts to Watch’ · UN Charter, Arts. 2(4), 39–42, 108",
+  check:{q:"Why is Security Council reform so difficult?",
+    a:"Because the Charter can only be amended with a two-thirds vote in the General Assembly and ratification by two-thirds of members including all five permanent members. The states that would lose relative power hold the key to their own dilution."},
+  quiz:[
+    {q:"The Security Council has how many members, and how many hold a veto?",
+     o:["15 and 5","10 and 5","20 and 10","15 and 10"],a:0,
+     w:"Fifteen seats: five permanent (China, France, Russia, UK, US) with veto, ten elected for two years."},
+    {q:"Article 2(4) of the Charter prohibits:",
+     o:["Trade discrimination","The threat or use of force against the territorial integrity or political independence of states","Membership in rival alliances","Espionage"],a:1,
+     w:"It is the charter's core prohibition and the norm whose collapse Hathaway and Shapiro describe."},
+    {q:"Peacekeeping is distinguished from enforcement by:",
+     o:["Its use of regional organisations","Consent of the parties and minimum use of force","It is always authorised under Chapter VII","Its reliance on air power"],a:1,
+     w:"The ‘holy trinity’ — consent, impartiality, minimum force — is what makes a mission a peace operation rather than a war."},
+    {q:"Which organ can adopt resolutions binding on all member states?",
+     o:["General Assembly","Security Council","Economic and Social Council","Secretariat"],a:1,
+     w:"Under Article 25 members agree to carry out SC decisions; GA resolutions are largely recommendations."},
+    {q:"The ICJ hears:",
+     o:["Criminal cases against individuals","Disputes between states","Appeals from national courts","Cases brought by individuals against states"],a:1,
+     w:"State-to-state disputes and advisory opinions — the ICC, a separate treaty body, handles individual criminal responsibility."},
+    {q:"Amending the UN Charter requires:",
+     o:["A unanimous Security Council vote","Two-thirds of the General Assembly and ratification by two-thirds of members including all P5","A decision of the Secretary-General","A referendum of member populations"],a:1,
+     w:"Article 108 — which is why enlargement of the Council is a P5 veto issue in practice."}
+  ]
+});
+
+/* PSIR 101 — content bank, part 2: modules 5-8 */
+MODULES.push({
+  id:"trnc", week:"Week 6", title:"Living in an Unrecognised State",
+  sub:"Recognition, patron–client dependence and the case of the North",
+  flag:"Case study",
+  idea:"A de facto state survives on two contradictory resources: an external patron that supplies security and money, and domestic institutions that keep the patron at arm's length. The North's politics is the management of that contradiction.",
+  terms:[
+    ["De facto state","An entity that controls territory and provides governance but lacks general international recognition."],
+    ["Recognition","The political-legal act by which states treat an entity as a state; constitutive in practice, declaratory in doctrine."],
+    ["Patron–client relation","A durable exchange of protection and resources for loyalty and alignment between unequal parties."],
+    ["Autonomy","Effective domestic decision-making capacity — distinct from legal sovereignty, and compatible with dependence."],
+    ["Leverage","The capacity to change another actor's choices through dependence — finance, security, energy, passports."],
+    ["Invisible labour","Work that sustains an economy while remaining unregulated and uncounted, often performed by migrants and students."]
+  ],
+  say:[
+    "Recognition is not a certificate of statehood but a political relationship. The North governs, taxes, educates and polices — and is excluded from the diplomatic and treaty system that recognition unlocks.",
+    "Dependence is not control. Grigoriadis and Konnai read the Turkey–North relationship through patron–client dynamics: the patron supplies security, finance and access, while the client preserves room for domestic manoeuvre, because the patron needs a functioning, loyal client more than a pliant administration.",
+    "The limits are real and testable: currency, budget support, security guarantees and citizenship/access arrangements give Ankara instruments that constrain the North's choices — especially when the patron's own regional interests shift.",
+    "Lariani and Dağtaş add the human layer: border and labour regimes make international students and migrant workers essential and invisible at once — the unrecognised state's economy runs on people it does not fully protect."
+  ],
+  traps:[
+    "Treating ‘unrecognised’ as ‘stateless’ or ‘failed’ — the North has institutions and control; what it lacks is recognition.",
+    "Assuming dependence explains everything: the exam rewards showing where autonomy persists, not just listing Ankara's leverage.",
+    "Careless naming. Use ‘the North’ (capitalised) for the actor, and ‘Southern Cyprus (the RoC)’ on first mention where legal precision matters."
+  ],
+  reads:"Grigoriadis & Konnai (2026), patron–client dynamics, Turkey and Northern Cyprus · Tartu, ‘Overview of 2025: De Facto States World’ · Lariani & Dağtaş (2026), ‘Living on the Edge’",
+  check:{q:"How can a de facto state be dependent and autonomous at the same time?",
+    a:"Because the two operate on different registers. Dependence is about the resources — security, budget, currency, access — that the patron supplies. Autonomy is about who decides within the territory: appointments, legislation, taxation, policing. A patron can fund a client and still fail to dictate its daily politics, especially where the patron needs stability and legitimacy on the ground."},
+  quiz:[
+    {q:"A de facto state is best defined as an entity that:",
+     o:["Has recognition but no territory","Controls territory and governs, but lacks general international recognition","Is a colony with internal self-rule","Has recognition but no army"],a:1,
+     w:"Effectiveness and recognition come apart — that gap is the whole subject."},
+    {q:"In a patron–client relationship, the client typically offers:",
+     o:["Military protection","Loyalty and alignment in exchange for resources and protection","Recognition","Territory"],a:1,
+     w:"The exchange is asymmetric but reciprocal: protection and rent on one side, political alignment and access on the other."},
+    {q:"Which is the strongest evidence of the North's domestic autonomy rather than its dependence?",
+     o:["Receipt of budget support","Use of the Turkish lira","Its own elected assembly, ministries and taxation","Its reliance on Turkish security guarantees"],a:2,
+     w:"Autonomy is decision-making capacity inside the territory; the other three are dependence instruments."},
+    {q:"Recognition matters materially because it controls access to:",
+     o:["Domestic policing","Treaty membership, international finance and diplomatic protection","Language policy","Local elections"],a:1,
+     w:"Non-recognition is not symbolic: it blocks treaties, courts, credit and travel regimes."},
+    {q:"Lariani and Dağtaş's ‘invisible labour’ argument directs attention to:",
+     o:["Military spending","Migrant and student work that sustains the economy without protection","Tourism advertising","Party financing"],a:1,
+     w:"The chapter shows how border and labour rules produce a workforce that is economically central and politically absent."},
+    {q:"The main limit of the patron–client framework is that it can:",
+     o:["Ignore culture","Overpredict control and underplay the client's agency","Only apply to empires","Explain recognition but not trade"],a:1,
+     w:"Use it as a lens on asymmetric exchange, then test it: where does the client actually refuse, delay or reshape the patron's preference?"}
+  ]
+});
+
+MODULES.push({
+  id:"gender", week:"Week 8", title:"Gender",
+  sub:"Whose security, whose labour, whose war",
+  flag:"Identity & power",
+  idea:"Gender is not a topic added to IR; it is a structure that organises who is protected, who fights, who is displaced and whose work counts — and the discipline's own categories were built on it.",
+  terms:[
+    ["Feminist IR","A body of theory arguing that IR's core concepts (state, security, power) are gendered and partial."],
+    ["Public / private divide","The split that treats war and diplomacy as masculine ‘high politics’ and household labour as apolitical."],
+    ["Gendered division of labour","The assignment of care, production and combat along gender lines, with unequal reward."],
+    ["Hegemonic masculinity","The socially dominant model of manhood that legitimises hierarchy and violence."],
+    ["WPS agenda","UN Security Council Resolution 1325 (2000) and successors: participation, protection, prevention, relief and recovery."],
+    ["Intersectionality","The interaction of gender with race, class and nationality in producing advantage and harm."]
+  ],
+  say:[
+    "Tickner's critique is methodological: IR claims to study ‘power’ while ignoring the power relations that allocate security, labour and voice — so its objectivity is partial.",
+    "Enloe's question — ‘where are the women?’ — is an analytical test. Apply it to peacekeeping, supply chains, migration and cabinets, and the structure becomes visible.",
+    "War is gendered twice: in who is conscripted and killed, and in who is left with care work, displacement and impunity. The WPS agenda names this, but implementation is voluntary and uneven.",
+    "The 2026 backlash is part of the topic: rights gains are reversible, and anti-gender mobilisation is itself a transnational political project."
+  ],
+  traps:[
+    "Reducing gender to ‘women's issues’ — masculinity, conscription and protection are equally part of the analysis.",
+    "Treating 1325 as binding law; it is a Security Council resolution with weak enforcement.",
+    "Adding a paragraph on women to an otherwise unchanged answer — that is ‘add women and stir’, the error feminist IR exists to correct."
+  ],
+  reads:"Baylis et al., pp. 271–286 · Foreign Affairs (Jan 2026), ‘How to Save the Fight for Women's Rights’ · UN Women (2026), International Women's Day statement",
+  check:{q:"What does it mean that IR's core concepts are ‘gendered’?",
+    a:"It means the categories the discipline treats as neutral were built on a division of labour and protection: states are imagined as protectors, citizens as soldiers, households as apolitical, and combat as the measure of seriousness. Each assumption distributes security and voice unequally, and each can be contested empirically."},
+  quiz:[
+    {q:"Feminist IR's central methodological criticism of the discipline is that:",
+     o:["It studies too few wars","Its supposedly neutral concepts rest on gendered distinctions between public and private","It ignores economics","It relies on quantitative data"],a:1,
+     w:"The claim is about the constitution of the field, not the addition of a new topic."},
+    {q:"Cynthia Enloe's ‘where are the women?’ functions as:",
+     o:["A demand for quotas","An analytical test that reveals gendered structures of power","A legal standard","A marketing slogan"],a:1,
+     w:"It is a method: ask the question of any institution, and the division of labour and protection becomes visible."},
+    {q:"UN Security Council Resolution 1325 (2000) established:",
+     o:["The ICC","The Women, Peace and Security agenda","The UN Women agency alone","A binding quota system for parliaments"],a:1,
+     w:"1325 is the founding WPS resolution; it is politically important and legally soft."},
+    {q:"‘Hegemonic masculinity’ refers to:",
+     o:["Male-dominated governments","The socially dominant model of manhood that legitimises hierarchy and violence","A biological trait","A type of electoral system"],a:1,
+     w:"It connects personal conduct to international hierarchy — toughness, control, and the devaluation of care."},
+    {q:"The gendered division of labour in global politics is visible in:",
+     o:["Only domestic politics","Supply chains, care work, peacekeeping economies and migration","Only military spending","Only election results"],a:1,
+     w:"Global production and security depend on labour that is coded feminine, informal and frequently uncounted."},
+    {q:"Which is the best example of ‘add women and stir’?",
+     o:["Analysing how conscription shapes masculinity","Adding a section on women's participation without changing the argument","Comparing gendered labour in two supply chains","Asking whose security is protected by a missile defence"],a:1,
+     w:"The phrase names token inclusion that leaves the analytical frame untouched."}
+  ]
+});
+
+MODULES.push({
+  id:"race", week:"Week 9", title:"Race in World Politics",
+  sub:"The global colour line and the making of international order",
+  flag:"Identity & power",
+  idea:"Race is not an attitude that happens inside international politics; it is one of the ordering principles through which sovereignty, civilization, development and intervention were distributed — and it still shapes who is protected and who is policed.",
+  terms:[
+    ["Global colour line","Du Bois's phrase for the racial division of the world into governing and governed peoples."],
+    ["Racial hierarchy","The ranking of peoples and states that justified empire, trusteeship and unequal sovereignty."],
+    ["‘Civilisation’ standard","The historical test used to deny sovereign equality to non-European polities."],
+    ["Postcolonialism","Theory examining how colonial power relations persist in knowledge, institutions and global governance."],
+    ["White supremacy (structural)","Institutional arrangements, not only beliefs, that reproduce racial advantage globally."],
+    ["Apartheid","Racial rule institutionalised by law (South Africa, 1948–1994) — and a crime against humanity in international law."]
+  ],
+  say:[
+    "Shilliam's chapter makes race constitutive: the international system's founding distinctions — civilised/uncivilised, sovereign/dependent, developed/underdeveloped — were racialised before they were legalised.",
+    "Sovereignty was distributed unevenly by race: the same ‘state’ that was sovereign in Europe was a trusteeship or a mandate elsewhere. That history explains the politics of intervention and recognition today.",
+    "Race survives in governance: who is rescued, whose refugees are admitted, which conflicts are called ‘tribal’, which economies are ‘emerging markets’. Naming the pattern is analysis, not accusation.",
+    "The anti-apartheid struggle and the US civil rights movement were international politics — sanctions, UN resolutions, transnational solidarity — which is why race cannot be confined to domestic history."
+  ],
+  traps:[
+    "Treating race as a domestic or US-only issue; the course's argument is explicitly global.",
+    "Reducing the chapter to a history lesson — connect it to recognition, intervention, development or human rights in the present.",
+    "Using ‘ethnicity’ as a synonym for race; the concepts overlap but are not identical."
+  ],
+  reads:"Baylis et al., pp. 287–302 (Shilliam) · Trinity College Dublin M.Phil handbook (2025) · ICERMediation conference materials",
+  check:{q:"How did racial thinking shape the legal structure of international order?",
+    a:"By deciding who counted as a sovereign equal. Non-European polities were classified as uncivilised, backward or dependent, which made trusteeship, mandate and colonial administration appear lawful. Formal decolonisation changed membership, but the classificatory habits survived in development policy, intervention and border regimes."},
+  quiz:[
+    {q:"The ‘global colour line’ refers to:",
+     o:["A border dispute","The racial division of the world into governing and governed peoples","A shipping route","A trade agreement"],a:1,
+     w:"Du Bois's phrase captures a global structure of rule, not a metaphor for inequality in general."},
+    {q:"Shilliam's central move in the chapter is to argue that race is:",
+     o:["A secondary cultural variable","Constitutive of international order, not incidental to it","Only relevant after 1945","A European domestic issue"],a:1,
+     w:"Race structures the categories — civilisation, sovereignty, development — through which the world was organised."},
+    {q:"The historical ‘standard of civilisation’ was used to:",
+     o:["Measure economic growth","Deny sovereign equality to non-European polities","Regulate warfare","Classify languages"],a:1,
+     w:"It was a legal-political test with racial content, justifying unequal treatment in international law."},
+    {q:"Which is the clearest example of racial hierarchy operating through global governance?",
+     o:["Equal voting in the General Assembly","Conditional sovereignty and trusteeship for colonised peoples","The ICJ's advisory jurisdiction","Regional trade blocs"],a:1,
+     w:"Governance reproduced the ranking: some peoples were prepared for self-government, others were presumed ready."},
+    {q:"Apartheid is significant in international politics because:",
+     o:["It was purely domestic","It was racial rule by law and became a case of transnational sanctions and solidarity","It ended colonialism in Asia","It created the UN"],a:1,
+     w:"It shows race as an international question — resisted through boycotts, UN action and cross-border movements."},
+    {q:"Postcolonial theory contributes to IR mainly by:",
+     o:["Defending empire","Showing how colonial relations persist in knowledge and institutions","Replacing realism","Measuring military power"],a:1,
+     w:"Its focus is the afterlife of empire in concepts, hierarchies and governance practices."}
+  ]
+});
+
+MODULES.push({
+  id:"humanrights", week:"Week 10", title:"Human Rights",
+  sub:"Universal claims, sovereign limits, and the responsibility to protect",
+  flag:"Law & norms",
+  idea:"Human rights are a universalist legal project inside a sovereign states system: the norms are strong, the enforcement is weak and selective, and that gap — not the absence of law — is the political problem.",
+  terms:[
+    ["UDHR (1948)","The Universal Declaration: civil-political and economic-social rights proclaimed, not a binding treaty."],
+    ["ICCPR / ICESCR (1966)","The two binding covenants that turned the Declaration into treaty obligations."],
+    ["Universality vs relativism","The dispute over whether rights are valid for all persons or only within cultural traditions."],
+    ["R2P","Responsibility to Protect (2005): the state protects its people; the international community assists; and responds if the state manifestly fails."],
+    ["Humanitarian intervention","Coercive action to stop mass atrocities — legally contested, politically selective."],
+    ["Enforcement gap","The distance between legal obligation and available remedies — why rights are violated with impunity."]
+  ],
+  say:[
+    "The architecture is layered: declaration (1948) → covenants (1966) → monitoring bodies → regional courts → the ICC for individuals. Each layer adds obligation and each adds a political limit.",
+    "R2P is three pillars, not a licence to invade: the state's primary responsibility, international assistance, and timely collective response — which the 2005 World Summit framed as going through the Security Council.",
+    "Selectivity is the central critique. Syria, Palestine and Ukraine are not evidence that the norm is meaningless; they are evidence that enforcement is geopolitical. Say both.",
+    "Universality is defensible without naivety: rights can be universal in scope while their interpretation is culturally contested — the burden of argument falls on those who would limit them."
+  ],
+  traps:[
+    "Confusing human rights law with international humanitarian law (the laws of war).",
+    "Saying R2P authorises unilateral intervention — the 2005 formulation is collective and Council-centred.",
+    "Treating the UDHR as a binding treaty; it is a declaration, the covenants are the treaties."
+  ],
+  reads:"Baylis et al., pp. 498–513 · Human Rights Watch, World Report 2026: Syria · Global Centre for R2P (2025) · UN Secretary-General, ‘R2P: 20 Years of Commitment’",
+  check:{q:"If human rights are universal, why does enforcement depend on the Security Council?",
+    a:"Because the rights system was built inside a sovereign order: obligations bind states, remedies run through states, and coercive enforcement requires collective authorisation — which the P5 can veto. Universality is a claim about the scope of the norms, not a description of the machinery."},
+  quiz:[
+    {q:"The Universal Declaration of Human Rights (1948) is:",
+     o:["A binding treaty","A General Assembly declaration, not itself a treaty","Part of the UN Charter","A European convention"],a:1,
+     w:"It proclaims rights but creates no treaty obligations; the 1966 covenants supply the binding law."},
+    {q:"The two 1966 covenants divide rights into:",
+     o:["National and international","Civil-political and economic-social","Individual and collective","Western and non-Western"],a:1,
+     w:"ICCPR and ICESCR — a division with Cold War politics baked in, and different enforcement machinery."},
+    {q:"R2P as adopted in 2005 rests on:",
+     o:["A right of unilateral intervention","Three pillars: state responsibility, international assistance, collective response","The ICC's jurisdiction","Economic sanctions only"],a:1,
+     w:"Pillar one is the state's own responsibility; pillar three is collective and framed through the Security Council."},
+    {q:"The ‘enforcement gap’ in human rights refers to:",
+     o:["Missing treaty text","The distance between legal obligation and effective remedy","A shortage of NGOs","Differences in translation"],a:1,
+     w:"Law exists; the machinery to apply it against powerful states is weak and politically selective."},
+    {q:"The strongest argument for universality against strong cultural relativism is that:",
+     o:["Western states wrote the treaties","Rights protect persons against their own governments, including minorities","All cultures agree on rights","The UN votes unanimously"],a:1,
+     w:"The function of rights is to constrain power, including majoritarian and patriarchal power — which no culture monopolises."},
+    {q:"Which pairing is correct?",
+     o:["ICJ: individual criminal responsibility","ICC: individual criminal responsibility","UNHRC: binding judgments","ECtHR: advisory opinions only"],a:1,
+     w:"The ICC tries individuals for genocide, crimes against humanity, war crimes and aggression; the ICJ hears states."}
+  ]
+});
+
+/* PSIR 101 — content bank, part 3: modules 9-11 and essay prompts */
+MODULES.push({
+  id:"environment", week:"Week 11", title:"Environmental Issues",
+  sub:"The Anthropocene, climate governance and pandemic risk",
+  flag:"Global commons",
+  idea:"Environmental problems are the clearest test of international cooperation: the harm is collective, the causes are sovereign, the costs fall unevenly, and the institutions have targets but weak enforcement.",
+  terms:[
+    ["Anthropocene","The proposed geological epoch in which human activity is the dominant force shaping the Earth system."],
+    ["Tragedy of the commons","Collective depletion of a shared resource when each actor's private incentive is to take more."],
+    ["UNFCCC (1992)","The framework treaty; its Kyoto (1997) and Paris (2015) agreements set the actual commitments."],
+    ["Common but differentiated responsibilities","The principle that all states share the obligation but not equally, given historic emissions and capacity."],
+    ["Climate justice","The claim that those least responsible for emissions bear the heaviest consequences and need remedy."],
+    ["Regime complex","A set of overlapping institutions rather than one hierarchy — the actual shape of climate governance."]
+  ],
+  say:[
+    "The Paris Agreement changed the architecture, not the physics: nationally determined contributions are voluntary in level, binding only in procedure — which is why the temperature target and the policy stock do not match.",
+    "Climate is a distributive conflict dressed as a technical problem: mitigation costs, adaptation finance, loss and damage, and the historic-emissions ledger decide who pays.",
+    "Environmental security widens the referent: not only states but populations, food systems and health. The pandemic reading of the same week makes the point — biological risk is a global commons problem too.",
+    "AI is now part of the environmental story: data centres and compute have material energy and water footprints, while AI is marketed as a climate solution — an empirical question, not a slogan."
+  ],
+  traps:[
+    "Saying the Paris Agreement is legally binding on emissions levels — it is not; the obligations are procedural.",
+    "Treating the environment as ‘low politics’. It is the issue-area where sovereignty is most directly at stake.",
+    "Assuming technological fixes are apolitical; deployment, ownership and financing are distributive choices."
+  ],
+  reads:"Baylis et al., pp. 387–404 · Tucker (2024), ‘The World Is Not Ready for the Next Pandemic’ · COP30 coverage (PBS, Nov 2025) · Stimson Center (2026) on the AI race",
+  check:{q:"Why is climate governance described as a ‘regime complex’ rather than a regime?",
+    a:"Because no single institution governs the issue. The UNFCCC, COPs, the IPCC, multilateral development banks, carbon markets, city networks and private standards all operate in overlapping and partly conflicting ways. The complex produces activity and legitimacy, but also fragmentation and weak accountability."},
+  quiz:[
+    {q:"The Anthropocene concept asserts that:",
+     o:["Nature determines politics","Human activity is now the dominant force shaping the Earth system","Climate change is natural only","States have solved environmental problems"],a:1,
+     w:"It is a claim about geological agency — and therefore about political responsibility."},
+    {q:"Under the Paris Agreement, emissions commitments are:",
+     o:["Binding in level for all parties","Nationally determined, with binding procedural obligations","Enforced by the Security Council","Set by the IPCC"],a:1,
+     w:"NDCs are pledged, not allocated; the binding element is reporting and revision, which is why ambition depends on domestic politics."},
+    {q:"‘Common but differentiated responsibilities’ reflects:",
+     o:["Equal obligations for all","Historic emissions and differing capacity","Only current emissions","A veto for large emitters"],a:1,
+     w:"It is the equity principle at the centre of climate negotiations — and the reason differentiation is contested."},
+    {q:"A tragedy of the commons arises when:",
+     o:["Resources are privately owned","Individual incentives to extract exceed collective interest in restraint","States cooperate too much","Technology is banned"],a:1,
+     w:"The structure, not the character of actors, generates depletion; institutions are the attempted fix."},
+    {q:"Climate justice arguments emphasise that:",
+     o:["All states emit equally","Those least responsible often face the greatest harm","Mitigation is unnecessary","Adaptation is a private good"],a:1,
+     w:"Vulnerability and responsibility are inversely related — which is why loss and damage became a negotiating bloc."},
+    {q:"Tucker's pandemic argument, applied to global politics, is that:",
+     o:["Pandemics are purely medical","Preparedness is a collective-action problem that states underinvest in","Only the WHO matters","Borders should be abolished"],a:1,
+     w:"The same commons logic as climate: the risk is shared, the incentives to prepare alone are weak, and the costs of failure are externalised."}
+  ]
+});
+
+MODULES.push({
+  id:"ai", week:"Week 12", title:"AI, Power and Inequality",
+  sub:"A general-purpose technology meets a fragmented order",
+  flag:"Technology & power",
+  idea:"AI is not one thing with one effect: it is a general-purpose technology whose consequences — for labour, democracy, military power and the distribution of capability — depend on ownership, governance and the political choices made around it.",
+  terms:[
+    ["General-purpose technology","A technology that transforms many sectors at once (steam, electricity, computing) — hence economy-wide effects."],
+    ["So-so automation","Automation that displaces labour without raising productivity enough to compensate — Acemoglu's warning."],
+    ["Compute and chips","The hardware bottleneck: advanced semiconductors and data centres are the material basis of AI power."],
+    ["Export controls","Restrictions on the sale of critical technologies — the main instrument of AI geopolitics so far."],
+    ["Dual-use","Technologies with both civilian and military applications, which frustrates arms control."],
+    ["AI governance gap","The mismatch between the speed of deployment and the speed of rule-making, nationally and internationally."]
+  ],
+  say:[
+    "Acemoglu's ‘Harms of AI’ shifts the question from capability to direction: the same technology can augment workers or substitute for them, and the choice is institutional — tax rules, labour bargaining, competition policy.",
+    "Kreps and colleagues locate AI in national security: it changes intelligence, command, targeting and the speed of decision, and it interacts with nuclear risk — which makes the governance gap a security problem, not only an economic one.",
+    "The geopolitics is material: chips, lithography, data centres and talent are concentrated, so export controls are the first real AI statecraft. Supply-chain chokepoints are the new balance of power.",
+    "Inequality runs on two tracks — between states (compute haves and have-nots) and within them (capital versus labour, and the data subjects who produce the training material)."
+  ],
+  traps:[
+    "Treating AI as either utopia or extinction — the exam wants mechanisms and distribution, not prophecy.",
+    "Ignoring the material base: models run on chips, electricity and water, and those have geography.",
+    "Assuming international institutions govern AI; the UN's role is still mostly convening and norm-setting."
+  ],
+  reads:"Acemoglu (2024), ‘Harms of AI’ · Kreps, Horowitz, Buchanan & Lonergan (2026), ‘AI: Geopolitics and National Security’ · CFR (2026), ‘The World Is Trying to Govern AI’ · World Bank (2026), generative AI and labour markets",
+  check:{q:"Why is ‘AI governance’ so difficult to achieve internationally?",
+    a:"Because the technology is dual-use, advances faster than treaty cycles, and concentrates advantage in the states that would have to accept constraints. Export controls are unilateral instruments, not a regime — and the main multilateral body, the UN, can convene and legitimise but not enforce."},
+  quiz:[
+    {q:"A general-purpose technology is one that:",
+     o:["Has a single military use","Transforms production and organisation across many sectors","Is only used by governments","Cannot be regulated"],a:1,
+     w:"The category matters because it predicts economy-wide and political effects, not just a new product."},
+    {q:"Acemoglu's ‘harms of AI’ argument focuses on:",
+     o:["The risk of robot rebellion","The direction of automation and its effects on labour, inequality and democracy","Only military applications","Copyright law alone"],a:1,
+     w:"His claim is that institutional choices determine whether AI augments or displaces — ‘so-so automation’ is the warning case."},
+    {q:"Export controls on advanced semiconductors are best described as:",
+     o:["A multilateral treaty regime","A unilateral instrument of technological statecraft","A UN Security Council sanction","A trade liberalisation measure"],a:1,
+     w:"They are national restrictions with extraterritorial reach, used to slow a rival's access to compute."},
+    {q:"AI's effect on military power is significant because it:",
+     o:["Replaces soldiers entirely","Changes intelligence, targeting, command speed and decision timelines","Eliminates nuclear weapons","Makes alliances irrelevant"],a:1,
+     w:"The security impact runs through information and decision speed — with escalation risks when both sides compress reaction time."},
+    {q:"The ‘AI governance gap’ refers to:",
+     o:["A shortage of AI researchers","The mismatch between rapid deployment and slow rule-making","A funding shortfall at the UN","The absence of data"],a:1,
+     w:"Governance cycles are slower than product cycles, and the main forums lack enforcement power."},
+    {q:"Which claim about AI and inequality is best supported?",
+     o:["AI automatically equalises access","Concentration in compute, data and talent can widen gaps between and within states","AI has no labour-market effects","Only wealthy states use AI"],a:1,
+     w:"The distributional story is the empirically defensible one: chokepoints and ownership concentrate gains."}
+  ]
+});
+
+MODULES.push({
+  id:"synthesis", week:"Week 13", title:"Synthesis: Reading the 2026 World",
+  sub:"Six debates, one exam strategy",
+  flag:"Revision",
+  idea:"Every module on this course is a version of one question: who has authority, on what basis, and with what limits — in a system where states are still sovereign, institutions are strained, and the harms are increasingly collective.",
+  terms:[
+    ["Order","The pattern of authority and constraint in international politics — not merely the absence of war."],
+    ["Legitimacy","The grounds on which authority is accepted: consent, law, performance, tradition, or output."],
+    ["Sovereignty as a bundle","The view that sovereignty is disaggregated into capacities that can be pooled, delegated or lost."],
+    ["Contestation","The normal condition of international norms — argued over, not merely obeyed or broken."],
+    ["Polycrisis","The interaction of simultaneous crises (security, climate, health, technology) so that each worsens the others."],
+    ["Analytical leverage","The value of a concept: how much of a case it explains, and what it misses."]
+  ],
+  say:[
+    "Order: unipolarity is militarily real and institutionally contested — the ‘rules-based order’ is being tested by the very states that built it.",
+    "Authority: IOs, the UN and human rights bodies all derive authority from states and then constrain them; the veto and the enforcement gap are the price of that origin.",
+    "Identity: gender and race are not additions to the list of topics but corrections to how the core concepts were built.",
+    "Planet and machine: climate and AI are the two issues where the mismatch between collective harm and sovereign decision is sharpest — and where the exam's ‘so what?’ question is easiest to answer."
+  ],
+  traps:[
+    "Writing five mini-essays, one per week — the exam rewards a single argument developed across cases.",
+    "Using ‘globalisation’ as a universal explanation. Specify the mechanism: finance, supply chains, norms, or coercion.",
+    "Avoiding judgement. A ‘critically evaluate’ question requires a position, defended with criteria."
+  ],
+  reads:"Re-read your own module notes and the essay lab model paragraph before the exam.",
+  check:{q:"What is the single thread that connects the twelve weeks?",
+    a:"The distribution of authority. Each week asks who decides — the state, the institution, the patron, the market, the norm — and what happens to those excluded from the decision. Answering that question consistently is what turns twelve topics into one argument."},
+  quiz:[
+    {q:"Which question best unifies the course?",
+     o:["Why do states fight?","Who has authority, on what basis, and with what limits?","How do economies grow?","Why did the Cold War end?"],a:1,
+     w:"Order, institutions, recognition, identity, rights, environment and technology are all versions of the authority question."},
+    {q:"‘Sovereignty as a bundle’ implies that:",
+     o:["Sovereignty is absolute or absent","Capacities can be pooled, delegated or lost separately","Only great powers are sovereign","Sovereignty is meaningless"],a:1,
+     w:"It explains how states can accept constraints (EU membership, treaties) without ceasing to be states."},
+    {q:"The strongest structure for a comparative essay is:",
+     o:["One paragraph per week of the course","One argument, developed through two or three cases that test it","A list of definitions","A summary of the readings"],a:1,
+     w:"Cases are evidence for a claim, not topics to be covered."},
+    {q:"‘Polycrisis’ is useful because it captures:",
+     o:["That crises are random","The interaction of simultaneous crises that amplify one another","That only one crisis matters","The end of history"],a:1,
+     w:"The concept's value is the interaction term: food, finance, conflict, climate and health reinforcing each other."},
+    {q:"When a question says ‘critically evaluate’, you must:",
+     o:["Describe both sides equally","Take a position and defend it with explicit criteria and evidence","Avoid judgement","Quote the textbook"],a:1,
+     w:"Balance is not neutrality: choose the better argument and say why the alternative is weaker."},
+    {q:"The main risk of a theory-first essay is:",
+     o:["Using too many examples","Explaining the theory instead of using it to explain the case","Citing too precisely","Choosing one case"],a:1,
+     w:"Theories earn marks when they do analytical work on evidence — otherwise they are decoration."}
+  ]
+});
+
+const ESSAYS = [
+  {src:"Weeks 1–3", q:"‘The international system is best described as partially unipolar rather than multipolar.’ Critically evaluate.",
+   must:["Define both positions and the measurement problem","Use capability concentration (military, financial, technological) against the multipolarity claim","Concede what multipolarity explains — regional balancing, coalition politics — then judge"]},
+  {src:"Weeks 4–5", q:"‘The United Nations is weak by design, not by accident.’ Discuss with reference to the Security Council and peacekeeping.",
+   must:["Explain the Charter bargain: sovereign equality plus great-power privilege","Show the veto as a design feature with effects on enforcement","Assess whether ‘weakness’ is a fair verdict — compare organs and mandates"]},
+  {src:"Week 6", q:"How does a de facto state reconcile dependence on a patron with domestic autonomy? Answer with reference to the North.",
+   must:["Distinguish dependence (resources) from autonomy (decision-making)","Identify at least three mechanisms of autonomy","Assess the limits, including the patron's leverage and shifting interests"]},
+  {src:"Week 8", q:"‘Gender is a structure of international politics, not a topic within it.’ Discuss.",
+   must:["Show how core concepts (security, state, labour) are gendered","Use at least two empirical sites: war, peacekeeping, supply chains, migration","Address the WPS agenda and its limits"]},
+  {src:"Week 9", q:"In what sense was race constitutive of the international order, and how does that history shape politics today?",
+   must:["Explain the civilisation standard and unequal sovereignty","Connect to a contemporary practice: recognition, intervention, development, borders","Avoid reducing the argument to attitudes"]},
+  {src:"Week 10", q:"‘Human rights are universal in principle but selective in practice.’ Assess the enforcement gap with reference to R2P.",
+   must:["Distinguish the legal architecture from the enforcement machinery","Explain R2P's three pillars and the Council's role","Judge whether selectivity destroys the norm or merely limits it"]},
+  {src:"Week 11", q:"Why has international cooperation on climate produced ambitious targets but modest outcomes?",
+   must:["Identify the collective-action structure and the equity conflict","Explain the Paris architecture and its binding limits","Assess the role of regime complexity and domestic politics"]},
+  {src:"Week 12", q:"‘Artificial intelligence is a geopolitical technology before it is an economic one.’ Discuss.",
+   must:["Explain the material base: compute, chips, data, talent","Show the security mechanisms: intelligence, command, escalation","Weigh the economic distributional argument (Acemoglu) against the geopolitical one"]},
+  {src:"Synthesis", q:"Which poses the greater challenge to international order in 2026: the return of great-power politics, or the failure of collective institutions?",
+   must:["Define ‘order’ and ‘challenge’ before comparing","Use at least three issue areas from the course","Reach a judgement — and state what would change your mind"]}
+];
+
+window.ESSAYS = ESSAYS;
+
+/* PSIR 101 Final Review — shell, modules, coverage, quiz engine */
+(function(){
+"use strict";
+const $=(s,c)=>(c||document).querySelector(s);
+const $$=(s,c)=>Array.from((c||document).querySelectorAll(s));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuffle=a=>{const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;};
+
+/* ---------- routing ---------- */
+function show(view){
+  $$(".view").forEach(v=>v.classList.toggle("active",v.id==="view-"+view));
+  $$(".tab").forEach(t=>t.setAttribute("aria-selected",String(t.dataset.view===view)));
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function scrollToId(id){
+  const el=document.getElementById(id);
+  if(el){window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-64,behavior:"smooth"});}
+}
+document.addEventListener("click",e=>{
+  const tab=e.target.closest(".tab");
+  if(tab){show(tab.dataset.view);}
+  const jump=e.target.closest("[data-goto]");
+  if(jump){show("modules");setTimeout(()=>scrollToId("mod-"+jump.dataset.goto),60);}
+});
+
+/* ---------- modules ---------- */
+function renderModules(){
+  const host=$("#modules");
+  host.innerHTML=MODULES.map((m,i)=>`
+  <article class="module" id="mod-${m.id}">
+    <div class="mod-head">
+      <div class="mod-no">Module<b>${String(i+1).padStart(2,"0")}</b>${esc(m.week)}</div>
+      <div><h3 class="mod-title">${esc(m.title)}</h3><p class="mod-sub">${esc(m.sub)}</p></div>
+      <div class="mod-flag">${esc(m.flag)}</div>
+    </div>
+    <div class="mod-body">
+      <div class="idea"><h4>The one idea</h4><p>${esc(m.idea)}</p></div>
+      <dl class="terms">${m.terms.map(t=>`<div class="term"><dt>${esc(t[0])}</dt><dd>${esc(t[1])}</dd></div>`).join("")}</dl>
+      <div class="two">
+        <div class="say"><h4>Say it in the exam</h4><ul>${m.say.map(s=>`<li>${esc(s)}</li>`).join("")}</ul></div>
+        <div class="trap"><h4>Traps</h4><ul>${m.traps.map(s=>`<li>${esc(s)}</li>`).join("")}</ul></div>
+      </div>
+      <div class="reads"><b>Readings</b>${esc(m.reads)}</div>
+      <div class="check"><p class="q">${esc(m.check.q)}</p><button type="button">Reveal answer</button><div class="a">${esc(m.check.a)}</div></div>
+    </div>
+    <div class="mod-foot">
+      <button type="button" data-quiz="${m.id}">Quiz me on this</button>
+      <button type="button" data-goto="${m.id}">Back to top</button>
+    </div>
+  </article>`).join("");
+  host.addEventListener("click",e=>{
+    const chk=e.target.closest(".check");
+    if(chk&&e.target.tagName==="BUTTON"){chk.classList.toggle("open");e.target.textContent=chk.classList.contains("open")?"Hide answer":"Reveal answer";}
+    const q=e.target.closest("[data-quiz]");
+    if(q){show("quiz");startSet(q.dataset.quiz);}
+  });
+  const sel=$("#mod-jump");
+  MODULES.forEach((m,i)=>{const o=document.createElement("option");o.value="mod-"+m.id;o.textContent=(i+1)+" · "+m.title;sel.appendChild(o);});
+  sel.addEventListener("change",()=>{if(sel.value){const v=sel.value;sel.value="";scrollToId(v);}});
+}
+function renderCoverage(){
+  const host=$("#coverage");
+  host.innerHTML=MODULES.map(m=>`<button class="cov" data-goto="${m.id}"><span class="w">${esc(m.week)}</span><span class="t">${esc(m.title)}</span></button>`).join("");
+}
+
+/* ---------- quiz ---------- */
+const QS={set:null,qs:[],i:0,score:0,missed:[],answered:false};
+function quizPool(id){
+  if(id==="mixed"){
+    const all=[];MODULES.forEach(m=>m.quiz.forEach(q=>all.push(Object.assign({mod:m.title,id:m.id},q))));
+    return shuffle(all).slice(0,15);
+  }
+  const m=MODULES.find(x=>x.id===id);
+  return m?shuffle(m.quiz.map(q=>Object.assign({mod:m.title,id:m.id},q))):[];
+}
+function renderChips(){
+  const host=$("#quiz-chips");
+  host.innerHTML=`<button class="chip" data-set="mixed" aria-pressed="false"><span>Mixed 15</span><span class="c">15</span></button>`+
+  MODULES.map(m=>`<button class="chip" data-set="${m.id}" aria-pressed="false"><span>${esc(m.title)}</span><span class="c">${m.quiz.length}</span></button>`).join("");
+  host.addEventListener("click",e=>{const b=e.target.closest(".chip");if(b)startSet(b.dataset.set);});
+}
+function startSet(id){
+  QS.set=id;QS.qs=quizPool(id);QS.i=0;QS.score=0;QS.missed=[];QS.answered=false;
+  $$("#quiz-chips .chip").forEach(c=>c.setAttribute("aria-pressed",String(c.dataset.set===id)));
+  drawQ();
+}
+function drawQ(){
+  const st=$("#quiz-stage");
+  if(!QS.qs.length){st.innerHTML='<p class="small">Choose a topic on the left to begin.</p>';return;}
+  if(QS.i>=QS.qs.length){return drawResult();}
+  const q=QS.qs[QS.i];
+  st.innerHTML=`
+    <div class="qmeta"><span>${esc(q.mod)}</span><span>${QS.i+1} / ${QS.qs.length}</span></div>
+    <div class="qbar"><i style="width:${(QS.i/QS.qs.length)*100}%"></i></div>
+    <p class="qtext">${esc(q.q)}</p>
+    <div class="opts">${q.o.map((o,k)=>`<button class="opt" type="button" data-k="${k}"><span class="k">${"ABCD"[k]}</span><span>${esc(o)}</span></button>`).join("")}</div>
+    <div class="explain" id="ex"><b>Why</b><span>${esc(q.w)}</span></div>
+    <div class="qfoot"><span class="score-line">Correct so far: ${QS.score} · question ${QS.i+1} of ${QS.qs.length}</span><button class="btn" id="qnext" disabled>${QS.i===QS.qs.length-1?"Finish":"Next"}</button></div>`;
+  QS.answered=false;
+  $$("#quiz-stage .opt").forEach(b=>b.addEventListener("click",()=>answer(parseInt(b.dataset.k,10))));
+  $("#qnext").addEventListener("click",()=>{QS.i++;drawQ();});
+}
+function answer(k){
+  if(QS.answered)return;QS.answered=true;
+  const q=QS.qs[QS.i];
+  $$("#quiz-stage .opt").forEach(b=>{
+    const kk=parseInt(b.dataset.k,10);b.disabled=true;
+    if(kk===q.a){b.classList.add("right");b.querySelector(".k").textContent="OK";}
+    else if(kk===k){b.classList.add("wrong");b.querySelector(".k").textContent="X";}
+  });
+  $("#ex").classList.add("show");
+  if(k===q.a){QS.score++;}else{QS.missed.push(q);}
+  const nx=$("#qnext");nx.disabled=false;nx.focus();
+}
+function drawResult(){
+  const st=$("#quiz-stage"),n=QS.qs.length,pct=Math.round(QS.score/n*100);
+  const band=pct>=90?"Locked in":pct>=75?"Strong":pct>=60?"Passing":"Needs another pass";
+  const col=pct>=75?"var(--teal)":pct>=60?"var(--gold)":"var(--red)";
+  st.innerHTML=`
+    <div class="result">
+      <div class="rbig">${QS.score}<span> / ${n}</span></div>
+      <div class="band" style="color:${col}">${band} · ${pct}%</div>
+      <p class="small" style="margin-top:14px">${QS.missed.length?`${QS.missed.length} to review. The explanation is the lesson — read it before retrying.`:"Clean sweep. Move to the next topic, or raise the difficulty in Rapid Fire."}</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+        <button class="btn" id="again">Retry this set</button>
+        ${QS.missed.length?'<button class="btn ghost" id="retry-missed">Retry missed only</button>':""}
+        <button class="btn ghost" id="next-set">Next topic</button>
+      </div>
+      ${QS.missed.length?`<div class="review">${QS.missed.map(q=>`<details><summary>${esc(q.q)}</summary><div class="rv"><b>${esc(q.o[q.a])}</b><br>${esc(q.w)}</div></details>`).join("")}</div>`:""}
+    </div>`;
+  $("#again").addEventListener("click",()=>startSet(QS.set));
+  const rm=$("#retry-missed");
+  if(rm)rm.addEventListener("click",()=>{QS.qs=shuffle(QS.missed);QS.missed=[];QS.i=0;QS.score=0;drawQ();});
+  $("#next-set").addEventListener("click",()=>{
+    const ids=["mixed"].concat(MODULES.map(m=>m.id));
+    startSet(ids[(ids.indexOf(QS.set)+1)%ids.length]);
+  });
+}
+
+/* ---------- boot ---------- */
+document.addEventListener("DOMContentLoaded",()=>{
+  renderModules();renderCoverage();renderChips();
+  startSet("mixed");
+  if(window.initGame)window.initGame();
+  if(window.initEssay)window.initEssay();
+});
+window.PSIR={show:show,esc:esc,shuffle:shuffle,MODULES:MODULES};
+})();
+
+/* PSIR 101 Final Review — rapid fire game show + essay lab */
+(function(){
+"use strict";
+const $=(s,c)=>(c||document).querySelector(s);
+const $$=(s,c)=>Array.from((c||document).querySelectorAll(s));
+const esc=window.PSIR.esc, shuffle=window.PSIR.shuffle, MODULES=window.PSIR.MODULES;
+
+/* ================= RAPID FIRE ================= */
+const G={teams:[],qs:[],i:0,timer:null,left:0,total:20,revealed:false,pool:[]};
+
+function teamInputs(){
+  const n=parseInt($("#g-teams").value,10),host=$("#team-inputs");
+  const old=$$("#team-inputs input").map(i=>i.value);
+  host.innerHTML="";
+  for(let k=0;k<n;k++){
+    const inp=document.createElement("input");
+    inp.type="text";inp.maxLength=24;inp.value=old[k]||["Seminar Room","The Realists","The Constructivists","Team Anarchy"][k];
+    inp.setAttribute("aria-label","Team "+(k+1)+" name");
+    host.appendChild(inp);
+  }
+}
+window.initGame=function(){
+  teamInputs();
+  $("#g-teams").addEventListener("change",teamInputs);
+  $("#g-start").addEventListener("click",startMatch);
+};
+function startMatch(){
+  const names=$$("#team-inputs input").map((i,k)=>i.value.trim()||("Team "+(k+1)));
+  G.teams=names.map(n=>({name:n,score:0}));
+  const rounds=parseInt($("#g-rounds").value,10);
+  G.total=parseInt($("#g-time").value,10);
+  const pool=[];MODULES.forEach(m=>m.quiz.forEach(q=>pool.push({q:q.q,o:q.o,a:q.a,w:q.w,mod:m.title})));
+  G.pool=shuffle(pool).slice(0,Math.min(rounds,pool.length));
+  G.qs=G.pool;G.i=0;
+  $("#game-setup").hidden=true;
+  const arena=$("#game-arena");arena.hidden=false;
+  round();
+  window.scrollTo({top:arena.getBoundingClientRect().top+window.scrollY-70,behavior:"smooth"});
+}
+function stopTimer(){if(G.timer){clearInterval(G.timer);G.timer=null;}}
+function round(){
+  stopTimer();
+  const arena=$("#game-arena");
+  if(G.i>=G.qs.length){return podium();}
+  const q=G.qs[G.i];G.revealed=false;G.left=G.total;
+  arena.innerHTML=`
+  <div class="arena">
+    <div class="arena-top"><span>Rapid fire · ${G.i+1} of ${G.qs.length}</span><span>${esc(q.mod)}</span><span id="clock">${G.total}s</span></div>
+    <div class="timer"><i id="tbar"></i></div>
+    <div class="qbox">
+      <p class="qtext">${esc(q.q)}</p>
+      <div class="opts">${q.o.map((o,k)=>`<button class="tile t${k}" type="button" data-k="${k}"><span class="shape">${["▲","◆","●","■"][k]}</span><span>${esc(o)}</span></button>`).join("")}</div>
+    </div>
+    <div class="reveal-note" id="note"><b style="font-family:var(--sans);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#e8d9b5">Why — </b>${esc(q.w)}</div>
+    <div class="award" id="award"></div>
+    <div class="scores" id="scores">${G.teams.map((t,k)=>`<span class="score-chip"><span>${esc(t.name)}</span><b id="sc-${k}">${t.score}</b></span>`).join("")}</div>
+    <div class="arena-foot">
+      <span style="font-family:var(--sans);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(244,239,226,.5)">Tap a tile to lock the class answer</span>
+      <span style="display:flex;gap:8px"><button class="btn ghost" id="reveal">Reveal</button><button class="btn" id="next" disabled>Next</button></span>
+    </div>
+  </div>`;
+  $$("#game-arena .tile").forEach(t=>t.addEventListener("click",()=>reveal(parseInt(t.dataset.k,10))));
+  $("#reveal").addEventListener("click",()=>reveal(-1));
+  $("#next").addEventListener("click",()=>{G.i++;round();});
+  G.timer=setInterval(tick,200);
+}
+function tick(){
+  G.left=Math.max(0,G.left-0.2);
+  const c=$("#clock"),b=$("#tbar");
+  if(c)c.textContent=Math.ceil(G.left)+"s";
+  if(b)b.style.width=(G.left/G.total*100)+"%";
+  if(G.left<=0){stopTimer();if(!G.revealed)reveal(-1,true);}
+}
+function reveal(sel,late){
+  if(G.revealed)return;G.revealed=true;stopTimer();
+  const q=G.qs[G.i];
+  $$("#game-arena .tile").forEach(t=>{
+    const k=parseInt(t.dataset.k,10);
+    if(k===q.a)t.classList.add("right");
+    else if(k===sel)t.classList.add("dim");
+  });
+  $("#note").classList.add("show");
+  const rv=$("#reveal");if(rv)rv.style.display="none";
+  const hint=$("#game-arena .arena-foot > span:first-child");
+  if(hint)hint.textContent="Award the teams that got it right";
+  const used=G.total-G.left;
+  const pts=late?400:Math.max(400,Math.round((1000-40*used)/10)*10);
+  const award=$("#award");
+  award.innerHTML=`<span style="font-family:var(--sans);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(244,239,226,.55);margin-right:4px">Award ${pts}:</span>`+
+    G.teams.map((t,k)=>`<button type="button" data-team="${k}" data-pts="${pts}">${esc(t.name)} +${pts}</button>`).join("");
+  $$("#award button").forEach(b=>b.addEventListener("click",()=>{
+    const k=parseInt(b.dataset.team,10),p=parseInt(b.dataset.pts,10);
+    if(b.classList.contains("on")){G.teams[k].score-=p;b.classList.remove("on");}
+    else{G.teams[k].score+=p;b.classList.add("on");}
+    const sc=$("#sc-"+k);if(sc)sc.textContent=G.teams[k].score;
+  }));
+  $("#next").disabled=false;
+}
+function podium(){
+  const arena=$("#game-arena");
+  const ranked=G.teams.map((t,k)=>Object.assign({k},t)).sort((a,b)=>b.score-a.score);
+  const max=Math.max(1,...G.teams.map(t=>t.score));
+  const h=ranked.map(t=>Math.max(6,Math.round(t.score/max*190)));
+  arena.innerHTML=`
+  <div class="arena">
+    <div class="arena-top"><span>Final</span><span>Rapid fire</span><span>${G.qs.length} questions</span></div>
+    <h2 style="color:#f4efe2;margin-top:14px">${esc(ranked[0].name)} take it.</h2>
+    <p style="color:rgba(244,239,226,.66);font-family:var(--sans);font-size:14px">${ranked[0].score} points. The rest of the room now knows what to revise.</p>
+    <div class="podium">${ranked.map((t,idx)=>`<div class="pod"><div class="bar" style="height:${h[idx]}px"><span>${t.score}</span></div><div class="nm">${idx+1}. ${esc(t.name)}</div></div>`).join("")}</div>
+    <div class="arena-foot"><button class="btn ghost" id="again-game">New match</button><button class="btn" id="to-guide">Back to the study guide</button></div>
+  </div>`;
+  $("#again-game").addEventListener("click",()=>{$("#game-arena").hidden=true;$("#game-setup").hidden=false;teamInputs();});
+  $("#to-guide").addEventListener("click",()=>window.PSIR.show("modules"));
+}
+document.addEventListener("keydown",e=>{
+  if(!$("#view-game").classList.contains("active"))return;
+  if(G.revealed||!$("#game-arena .tile"))return;
+  const k=parseInt(e.key,10);
+  if(k>=1&&k<=4){const t=$(`#game-arena .tile[data-k="${k-1}"]`);if(t)t.click();}
+});
+
+/* ================= ESSAY LAB ================= */
+window.initEssay=function(){
+  const host=$("#prompts");
+  host.innerHTML=window.ESSAYS.map((p,i)=>`
+    <div class="prompt">
+      <div class="src">Prompt ${String(i+1).padStart(2,"0")} · ${esc(p.src)}</div>
+      <p>${esc(p.q)}</p>
+      <p class="must"><b>A strong answer must</b>${p.must.map(x=>esc(x)).join(" · ")}</p>
+    </div>`).join("");
+
+  const annBox=$("#annotations");
+  $("#toggle-ann").addEventListener("click",()=>{
+    annBox.classList.toggle("show");
+    $("#toggle-ann").textContent=annBox.classList.contains("show")?"Hide annotations":"Show annotations";
+  });
+  $$("#model-para .mark").forEach(m=>m.addEventListener("click",()=>{
+    annBox.classList.add("show");
+    $("#toggle-ann").textContent="Hide annotations";
+    const target=$$("#annotations div")[parseInt(m.dataset.a,10)];
+    if(target){target.style.transition="background .3s";target.style.background="#fff6e2";setTimeout(()=>{target.style.background="";},1400);}
+  }));
+
+  const ids=[["p","t-p","w-p"],["e1","t-e1","w-e1"],["e2","t-e2","w-e2"],["l","t-l","w-l"]];
+  const count=s=>s.trim()?s.trim().split(/\s+/).length:0;
+  ids.forEach(([k,t,w])=>{
+    const ta=$("#"+t);
+    ta.addEventListener("input",()=>{$("#"+w).textContent=count(ta.value)+" words";});
+  });
+
+  $("#clear-builder").addEventListener("click",()=>{
+    ids.forEach(([k,t,w])=>{$("#"+t).value="";$("#"+w).textContent="0 words";});
+    $("#diagnosis").textContent="Cleared. Start with the Point — one sentence, one claim.";
+  });
+
+  $("#diagnose").addEventListener("click",()=>{
+    const P=$("#t-p").value.trim(),E1=$("#t-e1").value.trim(),E2=$("#t-e2").value.trim(),L=$("#t-l").value.trim();
+    const w=s=>count(s),np=w(P),ne1=w(E1),ne2=w(E2),nl=w(L),total=np+ne1+ne2+nl;
+    const year=/\b(19|20)\d{2}\b/.test(E1);
+    const cite=/\([^)]{2,60}\)/.test(E1)||/\b(Article|Art\.|Baylis|Charter|Resolution)\b/i.test(E1);
+    const mech=/(because|therefore|which means|mechanism|as a result|so that|produces|creates|explains|enables|constrains)/i.test(E2);
+    const link=/(question|therefore|thus|this shows|which is why|in short|overall|consequently)/i.test(L);
+    const claim=np>=12&&!/\?$/.test(P);
+    const rows=[];
+    rows.push([claim,"Point","A single contestable claim, at least a sentence long.","Write the claim you will defend — not the topic."]);
+    rows.push([year||cite,"Evidence","Needs a specific: a year, an article, a case, a citation.","Add one checkable detail: (Author, year), Article 2(4), 1948."]);
+    rows.push([ne2>=25&&mech,"Explanation","Needs the mechanism word — because, therefore, which means.","Say why the evidence supports the claim; this is the analysis mark."]);
+    rows.push([link,"Link","Must return to the question or the thesis.","End by answering the question, not by summarising."]);
+    rows.push([total>=80&&total<=190,"Length","A paragraph of 90–140 words is the sweet spot.","Trim repetition, not argument."]);
+    rows.push([ne2>=ne1,"Balance","The explanation should be at least as long as the evidence.","Most answers die here: too much evidence, too little explanation."]);
+    const html=rows.map(r=>`<li><span class="${r[0]?"ok":"bad"}">${r[0]?"OK":"FIX"}</span> <b style="font-size:10px;letter-spacing:.1em;text-transform:uppercase">${r[1]}</b> — ${r[0]?r[2]:r[3]}</li>`).join("");
+    $("#diagnosis").innerHTML=`<div style="font-family:var(--mono);font-size:11px;color:var(--muted);margin-bottom:4px">${total} words · P ${np} / E ${ne1} / E ${ne2} / L ${nl}</div><ul>${html}</ul>`;
+  });
+};
+})();
+
+</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
